@@ -23,6 +23,8 @@ interface Browser {
   place: Place
   web: WebState | null
   pointing: boolean
+  /** The keyboard is in the page itself. This window cannot see that from its own focus. */
+  keyboard: boolean
   /** A file the page wanted to save. */
   refused?: string
   /** Counts up when a page of a project should load again. */
@@ -32,7 +34,7 @@ interface Browser {
 const start: Place = { at: 'start' }
 const exists = (place: Place) => place.at !== 'project' || data.get().projects.some(p => p.id === place.id)
 const last = load<Place>('web', start)
-export const browser = createStore<Browser>({ place: exists(last) ? last : start, web: null, pointing: false, loads: 0 })
+export const browser = createStore<Browser>({ place: exists(last) ? last : start, web: null, pointing: false, keyboard: false, loads: 0 })
 export const useBrowser = <V,>(pick: (state: Browser) => V) => useSelect(browser, pick)
 onReset(() => go(start))
 data.subscribe(() => { if (!exists(browser.get().place)) go(start) })
@@ -62,7 +64,7 @@ export function go(place: Place) {
   wanted = false
   if (place.at === 'web') { asked = place.url; view()?.open(place.url) }
   else if (asked) { asked = ''; view()?.go('close') }
-  browser.set(s => ({ place, web: null, refused: undefined, loads: s.loads + 1 }))
+  browser.set(s => ({ place, web: null, refused: undefined, keyboard: false, loads: s.loads + 1 }))
   save('web', place)
 }
 
@@ -156,6 +158,10 @@ export function pointIn(project: string) {
 export function pageLoaded(load: number) {
   if (load !== browser.get().loads) return
   stopPointing()
+  const frame = document.querySelector<HTMLIFrameElement>('.browser-page iframe')
+  browser.set({ keyboard: !!frame && document.activeElement === frame })
+  frame?.contentWindow?.addEventListener('focus', () => browser.set({ keyboard: true }))
+  frame?.contentWindow?.addEventListener('blur', () => browser.set({ keyboard: false }))
   if (wanted) void startPointing()
   wanted = false
 }
@@ -175,11 +181,14 @@ export function connectBrowser() {
     }),
     host.onNote(({ download }) => browser.set({ refused: download })),
     host.onFocus(() => {
+      browser.set({ keyboard: true })
       const pane = tabsets(ui.get().layout?.root).find(p => p.selectedId === 'browser')
       if (pane) activatePane(pane.id)
     }),
     // A shortcut pressed while the keyboard was in the page.
     host.onKey(key => (document.querySelector('.browser') ?? document.body).dispatchEvent(new KeyboardEvent('keydown', { ...key, bubbles: true, cancelable: true }))),
   ]
-  return () => off.forEach(stop => stop())
+  const here = () => { if (browser.get().place.at === 'web') browser.set({ keyboard: false }) }
+  window.addEventListener('focus', here)
+  return () => { off.forEach(stop => stop()); window.removeEventListener('focus', here) }
 }

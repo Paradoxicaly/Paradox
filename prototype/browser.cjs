@@ -100,7 +100,13 @@ module.exports = function connectBrowser(windowNow) {
   })
   ipcMain.on('web-place', (event, box) => {
     if (!ours(event) || !view) return
-    if (!box) { view.setVisible(false); return }
+    if (!box) {
+      const typing = view.webContents.isFocused()
+      view.setVisible(false)
+      // Nobody can type into a page they do not see.
+      if (typing) focus(event.sender)
+      return
+    }
     const zoom = event.sender.getZoomFactor()
     const [x, y, right, bottom] = [box.x, box.y, box.x + box.width, box.y + box.height].map(n => Math.round(n * zoom))
     view.setBounds({ x, y, width: right - x, height: bottom - y })

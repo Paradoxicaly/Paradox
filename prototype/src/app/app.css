@@ -136,8 +136,8 @@ button.group-name:hover { color: var(--ink); text-decoration: underline; text-un
 [data-preset='console'] .pane:not(:focus-within) .tab[aria-selected='true'] { box-shadow: inset 0 2px var(--divider); }
 [data-preset='console'] .tab:is(:hover, [aria-selected='true']):not(:only-child) .tab-close { display: grid; }
 [data-preset='blend'] .tab:hover:not(:only-child) .tab-close { display: grid; }
-/* The pane you are in has the darkest title. A terminal and a review have no ring of their own, so their title gets a line. */
-:is([data-preset='instrument'], [data-preset='blend']) .pane:has([data-review]:focus-visible, .xterm-helper-textarea:focus) .tab[aria-selected='true']::before {
+/* The pane you are in has the darkest title. A terminal, a review and a page in the browser have no ring of their own, so their title gets a line. */
+:is([data-preset='instrument'], [data-preset='blend']) .pane:has([data-review]:focus-visible, .xterm-helper-textarea:focus, .browser[data-keyboard]) .tab[aria-selected='true']::before {
   content: ''; position: absolute; left: var(--edge); right: 10px; bottom: 0; height: 2px; background: var(--accent);
 }
 .panes:focus-within .pane:not(:focus-within) .tab[aria-selected='true'] { color: var(--ink-2); }

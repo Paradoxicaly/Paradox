@@ -11,7 +11,7 @@ export const shortcuts: { title: string; rows: [keys: string, what: string][] }[
     rows: [
       ['⌘K', 'Find anything, run a command'], ['⌘P', 'Open a file'], ['⌘N', 'New session, goal or note'], ['⌘I', 'Inbox'],
       ['⌘0', 'Orchestrator, with all projects'], ['⌘U', 'Your files, to click or drag into a message'],
-      ['⌘L', 'Browser, with the cursor in the address'],
+      ['⌘L', 'Browser'],
       ['⌘1  ⌘2  ⌘3', 'Workspace, Intelligence, Knowledge'], ['⌃⌘S', 'Show or hide the sidebar'], ['F6  ⇧F6', 'Next or previous region'],
       ['⌘,', 'Settings'], ['⌘/', 'Keyboard shortcuts'], ['⌘Q', 'Quit Paradox'],
     ],

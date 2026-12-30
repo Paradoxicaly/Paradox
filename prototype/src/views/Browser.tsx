@@ -123,7 +123,7 @@ function OwnPage({ project, load }: { project: string; load: number }) {
 }
 
 export function Browser() {
-  const { place, web, pointing, refused, loads } = useBrowser(s => s)
+  const { place, web, pointing, keyboard, refused, loads } = useBrowser(s => s)
   const field = useRef<HTMLInputElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const [text, setText] = useState<string | null>(null)
@@ -135,6 +135,14 @@ export function Browser() {
   useEffect(wake, [])
   useEffect(() => { if (failed) stopPointing() }, [failed])
 
+  const submit = () => {
+    const next = understand(text ?? address)
+    go(next)
+    setText(null)
+    // The keyboard goes on in the page. Without a page it stays in the address.
+    if (next.at === 'project') field.current?.blur()
+    else if (next.at === 'web') host?.go('focus')
+  }
   const keys = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key === 'Escape' && pointing) { e.stopPropagation(); stopPointing(); return }
     if (!e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return
@@ -146,12 +154,12 @@ export function Browser() {
     if (!e.nativeEvent.isTrusted) host?.go('focus')
   }
   return (
-    <div className="browser" onKeyDown={keys}>
+    <div className="browser" data-keyboard={keyboard || undefined} onKeyDown={keys}>
       <div className="browser-bar">
         <IconButton icon={ArrowLeft} label="Back" keys="⌘[" tip="top" disabled={place.at === 'start'} onClick={back} />
         <IconButton icon={ArrowRight} label="Forward" keys="⌘]" tip="top" className="browser-forward" disabled={!web?.forward} onClick={forward} />
         <IconButton icon={web?.loading ? X : RotateCw} label={web?.loading ? 'Stop loading' : 'Reload'} keys="⌘R" tip="top" disabled={place.at === 'start'} onClick={reload} />
-        <form className="browser-address" onSubmit={e => { e.preventDefault(); go(understand(text ?? address)); setText(null); field.current?.blur() }}>
+        <form className="browser-address" onSubmit={e => { e.preventDefault(); submit() }}>
           <input ref={field} className="field" data-focus aria-label="Address" placeholder="Search or type an address" spellCheck={false} autoCapitalize="off" autoCorrect="off"
             value={text ?? address} onChange={e => setText(e.target.value)} onFocus={e => { e.currentTarget.select() }} onBlur={() => setText(null)}
             onKeyDown={e => { if (e.key === 'Escape' && text !== null) { e.stopPropagation(); setText(null) } }} />

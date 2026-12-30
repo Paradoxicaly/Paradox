@@ -1027,6 +1027,7 @@ async function lesson() {
   })
   await step('Browser, web page', async () => {
     await key('Meta+KeyL')
+    await settle()
     await box('Address').fill('example.com')
     await key('Enter')
     await shown(page.getByText('Web pages open in the Mac window'))
