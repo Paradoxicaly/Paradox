@@ -172,7 +172,7 @@ The first implementation milestone. It puts the approved design into a real app 
 
 | | |
 |---|---|
-| **Technical choices** | The [recommended stack](TECH_STACK.md#recommendation), as amended by M1. Hooks and status reports are hints and never approvals. The preview is a separate browser view with its own session and no bridge. An untrusted repository is read through separate Git metadata that borrows its objects and ignores its config, with submodules skipped. Turning off `fsmonitor` is [not enough](TECH_STACK.md#observed-in-small-probes). A plan is a document with records behind it, and it never starts anything by itself. |
+| **Technical choices** | The [recommended stack](TECH_STACK.md#recommendation), as amended by M1. Hooks and status reports are hints and never approvals. The browser is a separate view with its own session and no bridge. An untrusted repository is read through separate Git metadata that borrows its objects and ignores its config, with submodules skipped. Turning off `fsmonitor` is [not enough](TECH_STACK.md#observed-in-small-probes). A plan is a document with records behind it, and it never starts anything by itself. |
 | **Tests** | [Deterministic suites](TESTING.md#evidence-levels-and-release-gates) on every change. All M1 and M2 scenarios on a packaged build. Live runs for Codex and Claude. The local workspace, native terminal and backup [gates](SECURITY.md#operational-gates-and-incident-handling). |
 | **Parallel work** | One main lane in the order below. Notes (10, 11) need only the vault from M1, so they are the best second lane. |
 
@@ -203,7 +203,7 @@ flowchart LR
 | M2-05 | E7, then snapshots and four diff scopes | 02 | WS-4 |
 | M2-06 | Line comments sent as one message, and open in your own editor | 05 | WS-8, WS-9 |
 | M2-07 | File tree, quick open and editor tabs with conflict protection | M1 | WS-13, WS-16 |
-| M2-08 | Preview for local sites, Markdown, images and HTML | M1 | WS-14 |
+| M2-08 | Browser for local sites, web pages, Markdown, images and HTML, with pointing | M1 | WS-14, WS-18 |
 | M2-09 | Named checks that expire with the next change, and how evidence looks everywhere | 05 | WS-10, UX-4 |
 | M2-10 | E6, then both save methods in full, revisions and conflict view | M1 | KN-1, KN-2, KN-6 |
 | M2-11 | Folders, links, backlinks, tags, rename preview and text index | 10 | KN-4, KN-5 |
@@ -239,6 +239,7 @@ flowchart LR
 | M3-08 | Import dry run, local graph and note timeline | M2 | KN-9, KN-10 |
 | M3-09 | Export of notes, transcripts and patches | M2 | HO-6 |
 | M3-10 | Install guide, known limits, security contact, diary form, and a diagnostic report the user reads before sharing | 02 | |
+| M3-11 | A browser for agents, without the user's sign-ins, whose pictures the user sees. Only if [Q35](OPEN_QUESTIONS.md#for-the-owner) says yes. | M2 | WS-19 |
 
 ## M4 · Public beta
 

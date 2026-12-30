@@ -36,7 +36,7 @@ The owner added [later decisions](VISION.md#decisions-from-discovery) on Decembe
 | December 29, later | The owner approved the ruler look and asked for the Blend layout around one orchestrator, with project tabs, files at hand and an inbox. It was built into the prototype. The check found one real fault on the way: xterm spreads the letters of rows it draws while hidden. `prototype/src/views/Term.tsx` holds the fix, and the app needs it too. |
 | December 30 | The owner found the window too full and too hard for people new to AI, and wants agents to work without asking by default. The prototype now starts empty, teaches the first task on a practice page, hides developer tools behind a switch, and has a setting for permissions. |
 | December 30, later | The owner liked it but found its finish and the practice page too plain, and showed Orca's dialogs as the level to reach. Type, colors, corners, dialogs and the bakery page were redone. The layout is the same. |
-| December 30, night | The owner asked to commit everything, to make it open source, and for a browser inside Paradox. Local paths were removed from the results, and a license, a front page and a [list of borrowed parts](../THIRD_PARTY.md) were added. |
+| December 30, night | The owner asked to commit everything, to make it open source, and for a browser inside Paradox. Local paths were removed from the results, and a license, a front page and a [list of borrowed parts](../THIRD_PARTY.md) were added. Then the [browser](DESIGN_PROTOTYPE.md#the-browser) was built into the prototype, with pointing at a part of a page. It is the first piece that really works, and [its rules](SECURITY.md#trusted-direct-sessions-and-unattended-execution) apply to the app as well. |
 
 ## What the review changed
 
@@ -68,13 +68,13 @@ The owner added [later decisions](VISION.md#decisions-from-discovery) on Decembe
 |---|---|
 | Internal links, anchors and table shape | December 29: 34 documents, and 533 links together with the experiment pages. No problems. |
 | External sources | All 347 pages responded on December 26, 2026. This shows that they exist, not that every older claim still matches them. |
-| Traceability | All 85 requirements have a proof, and a task in their milestone. No unknown or circular dependency among 79 tasks. |
+| Traceability | All 85 requirements have a proof, and a task in their milestone. No unknown or circular dependency among 79 tasks. On December 30 two requirements and one task were added for the browser. |
 | Mermaid diagrams | All 18 render in the Mermaid copy bundled with VS Code, checked by eye. Not checked on GitHub. |
 | Colors | Contrast and color-blindness distances calculated for both themes. [Values](DESIGN_SYSTEM.md#color-roles) |
 | Privacy | No personal name, address or local path in any file |
 | Small probes | SQLite, Git snapshots and untrusted Git configuration, on one Mac. [Results](TECH_STACK.md#observed-in-small-probes) |
 
-The planning documents were committed as a baseline. Prototype, experiments and later edits are not committed. The source of T3 Code was read and never run. From Orca only the terminal host was built and run, for the trial.
+Everything is committed and public since December 30. The source of T3 Code was read and never run. From Orca only the terminal host was built and run, for the trial.
 
 ## Remaining limits
 

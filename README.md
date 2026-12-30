@@ -6,7 +6,7 @@ Paradox is going to be a free Mac app for working with AI coding agents such as 
 
 ![A finished job: the changed web page beside the conversation, with the buttons “Keep it” and “Don’t keep it”](docs/images/result.webp)
 
-> **This is a design prototype, not a finished app.** Everything you see works, but the projects are invented and scripts play the agents. It does not run Claude Code or Codex yet. There is nothing to download.
+> **This is a design prototype, not a finished app.** You can click through everything, but the projects are invented and scripts play the agents. Only the built-in browser is real. It does not run Claude Code or Codex yet. There is nothing to download.
 
 ## Try it
 
@@ -28,8 +28,11 @@ Choose a look, then click “Show me how it works”. The tour takes about two m
 - **One place to ask.** Several projects can be worked on at the same time, from one conversation.
 - **One inbox.** Questions, permissions and finished work wait there until you have time.
 - **See it, don't read it.** A changed web page is shown as a page, before and after. The code is one click away.
+- **Point instead of describing.** Open a page in the built-in browser, click the part you mean and say what should change.
 - **Your own accounts.** The plan is to sign in with the Claude Code or Codex plan you already have, without an API key.
 - **Your Mac first.** Projects, notes and history stay on your computer.
+
+![The built-in browser: a heading on the bakery's page is outlined, ready to go into the next message](docs/images/browser.webp)
 
 ## What is in here
 

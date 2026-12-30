@@ -9,7 +9,7 @@
 [`prototype/`](../prototype/README.md) holds one working prototype that covers both rounds. `npm start` opens the Mac window. The README lists what to try.
 
 - **Three looks instead of two.** Besides Instrument and Console there is **Blend**: Instrument's look with Console's density, as the owner leaned before seeing it. ⌥⌘\ switches between them.
-- **Checked by script** in all looks, both themes and three window sizes: 860 views and 18 tasks without a finding on December 30, with every ruler in light and dark on the Blend layout. The Mac window passed 22 checks, among them the first start, the lesson, a folder, a file dropped from the Mac, closing, coming back and quitting. A script finds clipped text, weak contrast and lost keyboard focus. It cannot say whether the design is good.
+- **Checked by script** in all looks, both themes and three window sizes: 860 views and 18 tasks without a finding on December 30, with every ruler in light and dark on the Blend layout. That was before the [browser](#the-browser). Its own task passes, and the full run with its screens is still to be repeated. The Mac window passed 34 checks with the browser, among them the first start, the lesson, a folder, a file dropped from the Mac, a site that must not look around on this Mac, closing, coming back and quitting. A script finds clipped text, weak contrast and lost keyboard focus. It cannot say whether the design is good.
 - **Not checked:** VoiceOver by ear, and use by anyone but its builders.
 - **Rulers as the look.** Alexander, Qin Shi Huang, Caesar and Genghis Khan each bring an accent color and an engraving, in light and dark, to all three layouts. The first start asks for one, and “Something plainer” is an answer too. [Picture sources](../experiments/looks/rulers/SOURCES.md)
 - **Empty and simple since December 30.** [A tutorial](#a-simple-start) leads through the first task. The invented work described on this page appears with one switch in Settings.
@@ -47,6 +47,25 @@ Added on December 30. The owner found a lot of things already on the screen, ask
 
 **What only use can show.** Nobody new to AI has tried it. That is the test that counts ([UX-5](PRODUCT_REQUIREMENTS.md#design)).
 
+## The browser
+
+Added on December 30 at the owner's request. In the Mac window it is real: it opens any site. Everything else in the prototype stays invented.
+
+| Part | In the prototype |
+|---|---|
+| Where it is | “Browser” in the sidebar or ⌘L. It opens as a tab beside the orchestrator, or beside the session you are in. |
+| What it opens | Your project's pages, an address, or a few words, which go to DuckDuckGo |
+| Point | Click a part of the page, and it goes into your next message. “Make this bigger” is then enough. |
+| Seeing it change | On the practice page this works to the end: point, say it, look at Before and After, keep it, and the browser shows the new page. A script can change size, color and words, or remove the part. |
+| What a page can reach | Nothing of Paradox, no file, no camera and no download. A page from the internet cannot load from this Mac either. [The rules](SECURITY.md#trusted-direct-sessions-and-unattended-execution) |
+| Your sign-ins | Apart from your own browser. “Forget all sites” in Settings removes them. |
+
+Pointing at a page is not new. [Orca's Design Mode](https://orca.dev/docs/browser/design-mode) collects notes on several parts and sends them together. Here a part is a chip in the message you write anyway, so there is no second place to learn. The code is Paradox's own.
+
+**Built with.** Electron [advises against its `webview` tag](https://www.electronjs.org/docs/latest/tutorial/web-embeds) and offers `WebContentsView` for the most control. Such a view lies above the whole window. While a menu or a dialog covers it, a picture of the page takes its place. `browser.cjs` holds the window's part, and `src/browser/point.js` the pointing.
+
+**Not there yet:** more than one page at a time, a picture of the part in the message, agents that look at pages themselves, and passwords from the Mac's keychain. Some sites refuse sign-in inside other apps.
+
 ## The orchestrator
 
 Added on December 29 at the owner's request, on top of the Blend layout. The app opens on it, and ⌘0 returns to it.
@@ -69,7 +88,7 @@ Added on December 29 at the owner's request, on top of the Blend layout. The app
 
 No feature code is written before the owner approves a working prototype. Component trials run at the same time, because they change no screen.
 
-The prototype is a real interface on invented data, in a plain Electron window. It makes no network requests, starts no agent and reads no project files.
+The prototype is a real interface on invented data, in a plain Electron window. It starts no agent and reads no project files. Only the [browser](#the-browser) goes to the network, and only where the user sends it.
 
 ## Round 1 · choose a direction
 

@@ -218,7 +218,9 @@ The first release shows a list. From M4, managed runs add a board, a dependency 
 
 **Terminal.** A real shell in a named folder, with copy, search and scrollback. Ended and running look different. A restored layout shows the old terminal's folder and never repeats its commands.
 
-**Preview.** One local address you chose, with reload, back and address, in a browser session of its own. A server that stops shows an error you can act on. It also shows Markdown, images and HTML files. Other links go to your browser. Later, pointing at an element will attach it to a message.
+**Browser.** A tab beside your work, with back, forward, reload and one field for an address or a few words to search for. It starts with your own pages. A server that is not running shows an error you can act on. It also shows Markdown, images and HTML files. Links stay in the pane, and one button opens the page in your own browser. Its sign-ins are its own, and Settings forgets all of them at once.
+
+**Point.** Press Point and move over the page. The part under the pointer gets an outline and a name in plain words, such as Heading “Every morning”. A click puts it into your next message as a chip, and the cursor waits in the message box. Arrow keys and Return do the same, and Esc stops. Nobody has to describe where something is. The part goes to the orchestrator, or to the session the browser stands beside. [How it looks](DESIGN_PROTOTYPE.md#the-browser)
 
 **Git, from M3.** A commit lists its files first. A push or pull request names the remote, branch and destination before anything leaves. Paradox does not say that a pull request exists until the provider confirms it.
 
@@ -274,7 +276,7 @@ An error keeps what you entered and names the next step. A missing Git, a failed
 |---|---|
 | **Prototype, M0** | All three spaces on mock data, with [seven connected flows](DESIGN_PROTOTYPE.md#round-2--make-it-work) |
 | **First slice, M1** | The pair on live data. Codex conversation, Claude Code terminal, uncommitted diff, quick edit, one note |
-| **First release, M2** | Grid, Inbox, file tree, editor, preview, checks with the proof line, plans with supervised tasks, notes with links, tags, search and history |
+| **First release, M2** | Grid, Inbox, file tree, editor, browser, checks with the proof line, plans with supervised tasks, notes with links, tags, search and history |
 | **M3** | A second computer with all three spaces, a second window, combined branches, handoff, commit and push, local graph, timeline |
 | **M4** | Managed runs with board and dependency views, canvas, structured Claude chat where officially supported |
 | **M5 and later** | Windows and Linux, browser client, offline notes on several machines |

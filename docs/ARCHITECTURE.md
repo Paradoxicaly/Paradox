@@ -10,7 +10,7 @@ Words used below. A **project** is the user's grouping. An **environment** is th
 
 | Owner | Owns | Must never assume |
 |---|---|---|
-| **App main process** | App lifecycle, windows, menu bar, system dialogs, link checks, a separate browser view for each preview | That a window or a link may ask for any file |
+| **App main process** | App lifecycle, windows, menu bar, system dialogs, link checks, a separate view for the browser | That a window or a link may ask for any file |
 | **Window** (sandboxed) | Panes, keyboard focus, editing, drawing terminals and long lists, unsent drafts | That it owns an agent, that a write is saved before the host says so, or that it may see a credential |
 | **Host** (own process inside the app) | Permission checks, every state change, Git and worktrees, agents and terminals, notes and search | A visible window, a reliable network or a trustworthy project |
 | **Child processes** | Terminals, Codex's app-server, checks | That being separate makes them sandboxed |
