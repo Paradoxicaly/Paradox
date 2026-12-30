@@ -1,8 +1,9 @@
-import { BookOpen, CircleHelp, FlaskConical, LayoutGrid, SunMoon, Zap } from 'lucide-react'
+import { BookOpen, CircleHelp, FlaskConical, Globe, LayoutGrid, SunMoon, Zap } from 'lucide-react'
 import { useId, type KeyboardEvent, type ReactNode } from 'react'
 import { fill } from '../client'
 import { allowTerminals } from '../client/cli'
 import { allowAll } from '../client/turns'
+import { forget } from '../state/browser'
 import { startGuide } from '../state/guide'
 import { coin, rulerName, rulers } from '../state/rulers'
 import { settings, useSettings, type Settings as All } from '../state/settings'
@@ -80,6 +81,11 @@ export function SettingsPage({ finish }: { finish: (run: () => void) => void }) 
           <div className="grow"><h3>Help</h3><p>A short lesson and answers</p></div>
           <button type="button" className="btn" onClick={() => finish(() => ui.set({ dialog: 'help' }))}>Open help</button>
         </div>
+        <div className="setting">
+          <Tile icon={Globe} />
+          <div className="grow"><h3>Browser</h3><p>Sites keep you signed in here, apart from your own browser. Agents never see it.</p></div>
+          <button type="button" className="btn" onClick={() => finish(() => void forget())}>Forget all sites</button>
+        </div>
         <Switch id="examples" icon={FlaskConical} name="Fill with invented work" change={on => finish(() => fill(on))}>Only in this prototype. Shows three projects with many agents and starts over.</Switch>
       </div>
     </div>
@@ -90,8 +96,9 @@ const answers: { ask: string; say: ReactNode }[] = [
   { ask: 'What is an agent?', say: 'An AI that does a whole task by itself. It reads files, writes, runs programs and tells you when it is done. Paradox uses Codex from OpenAI and Claude Code from Anthropic.' },
   { ask: 'What do I write?', say: 'What should be different in the end, the way you would tell a person. “Put our opening hours on the page” is enough. The orchestrator splits the work and asks if something is missing.' },
   { ask: 'When do I have to do something?', say: 'When a number stands next to Inbox. There you answer questions, look at results and see what only you can do. Everything else goes on without you.' },
+  { ask: 'What is the browser for?', say: 'To look at your page, or any other, beside your work. Press Point, click the part you mean, and say what should be different. You do not have to describe where it is.' },
   { ask: 'Can it break something?', say: 'Agents work on a copy, and a result comes into your project only when you press Keep it. You can undo that. But a copy is not a wall. While all permissions are open, an agent can also reach other files and programs on your Mac. If you do not want that, let agents ask first. The switch is in Settings.' },
-  { ask: 'Is this real?', say: 'Not yet. This is a prototype. The agents follow a script, no AI is connected, and nothing on your Mac is read or changed.' },
+  { ask: 'Is this real?', say: 'Not yet. This is a prototype. The agents follow a script, no AI is connected, and nothing on your Mac is read or changed. Only the browser is real. It opens the sites you ask for.' },
 ]
 
 export function HelpPage({ finish }: { finish: (run: () => void) => void }) {

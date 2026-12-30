@@ -1,6 +1,7 @@
 import { focusIn, focusPane, paneElement, visible } from '../ui/focus'
 import { settings } from '../state/settings'
 import { toggleTray } from '../views/orchestra/Tray'
+import { focusAddress } from '../views/Browser'
 import { arrange, choosePreset, closePane, goToPane, isDark, make, open, showSidebar, splitPane, talkOrReview, toggleSidebar, toggleStudy, ui, type Preset, type Space } from '../state/ui'
 
 /** The list in the shortcuts window. Keep it next to the code that listens. */
@@ -10,6 +11,7 @@ export const shortcuts: { title: string; rows: [keys: string, what: string][] }[
     rows: [
       ['⌘K', 'Find anything, run a command'], ['⌘P', 'Open a file'], ['⌘N', 'New session, goal or note'], ['⌘I', 'Inbox'],
       ['⌘0', 'Orchestrator, with all projects'], ['⌘U', 'Your files, to click or drag into a message'],
+      ['⌘L', 'Browser, with the cursor in the address'],
       ['⌘1  ⌘2  ⌘3', 'Workspace, Intelligence, Knowledge'], ['⌃⌘S', 'Show or hide the sidebar'], ['F6  ⇧F6', 'Next or previous region'],
       ['⌘,', 'Settings'], ['⌘/', 'Keyboard shortcuts'], ['⌘Q', 'Quit Paradox'],
     ],
@@ -144,7 +146,7 @@ function handle(e: KeyboardEvent): boolean {
     case 'KeyJ': talkOrReview(); return true
     case 'KeyU': if (shift) return false; toggleTray(); return true
     case 'KeyB': if (inText(target)) return false; toggleSidebar(); return true
-    case 'KeyL': if (!shift) return false; flipTheme(); return true
+    case 'KeyL': if (shift) flipTheme(); else { open({ kind: 'browser' }); focusAddress() } return true
     case 'KeyW': if (shift) return false; if (!e.repeat) closePane(); return true
     case 'Backslash': if (!e.repeat) splitPane(shift ? 'bottom' : 'right'); return true
     case 'Slash': ui.set({ dialog: shift ? 'help' : 'keys' }); return true

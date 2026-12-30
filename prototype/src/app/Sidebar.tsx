@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, ChevronRight, CircleHelp, Crown, Diamond, FileText, Folder, FolderPlus, Inbox as InboxIcon, Paperclip, PanelLeft, Plus, Route, Search, Settings as SettingsIcon, SquareTerminal } from 'lucide-react'
+import { BookOpen, CalendarDays, ChevronRight, CircleHelp, Crown, Diamond, FileText, Folder, FolderPlus, Globe, Inbox as InboxIcon, Paperclip, PanelLeft, Plus, Route, Search, Settings as SettingsIcon, SquareTerminal } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { standing, useData, worktreeOf } from '../client'
 import { active, going, runState, undecided } from '../client/orchestra'
@@ -394,6 +394,9 @@ export function Sidebar({ done }: { done?: () => void }) {
           <span className="row-mark"><InboxIcon size={16} strokeWidth={1.7} /></span><span className="grow">Inbox</span>
           {waiting > 0 && <span className="waiting" aria-label={waiting + ' need you'}>{waiting}</span>}
         </button>
+        {(more || projects > 0) && <button type="button" data-row className="row" aria-current={chosen === 'browser' || undefined} onClick={() => { open({ kind: 'browser' }); done?.() }}>
+          <span className="row-mark"><Globe size={16} strokeWidth={1.7} /></span><span className="grow">Browser</span><span className="kbd">⌘L</span>
+        </button>}
         {more && <div className="spaces" role="group" aria-label="Spaces">
           {spaces.map(s => (
             <button type="button" key={s.id} data-row className="row space" aria-pressed={space === s.id} title={s.key} onClick={() => ui.set({ space: s.id })}>

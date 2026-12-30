@@ -32,7 +32,7 @@ function mark(text: string, words: string[]): ReactNode {
 }
 
 /** Without “Show more tools” the list has only what everybody needs. */
-const basic = new Set(['Orchestrator', 'Files', 'Add a project', 'Settings', 'Help', 'Choose a look', 'Light or dark', 'Show or hide the sidebar', 'Keyboard shortcuts', 'Quit Paradox'])
+const basic = new Set(['Orchestrator', 'Browser', 'Files', 'Add a project', 'Settings', 'Help', 'Choose a look', 'Light or dark', 'Show or hide the sidebar', 'Keyboard shortcuts', 'Quit Paradox'])
 
 function commands() {
   const list = everything()
@@ -48,6 +48,7 @@ function everything(): Omit<Hit, 'score' | 'group' | 'icon' | 'id'>[] {
   return [
     { label: 'Orchestrator', detail: 'All projects', keys: '⌘0', run: () => open({ kind: 'home' }) },
     { label: 'Files', detail: 'Click or drag one into a message', keys: '⌘U', run: toggleTray },
+    { label: 'Browser', detail: 'Open a page and point at it', keys: '⌘L', run: () => open({ kind: 'browser' }) },
     { label: 'Choose a look', detail: 'Four rulers, or plain', run: () => ui.set({ launch: true, tray: false }) },
     { label: 'Add a project', run: () => ui.set({ dialog: 'project' }) },
     { label: 'Settings', keys: '⌘,', run: () => ui.set({ dialog: 'settings' }) },

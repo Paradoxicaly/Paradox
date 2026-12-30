@@ -1,10 +1,10 @@
-import { ArrowUp, File, Folder, Image, X } from 'lucide-react'
+import { ArrowUp, File, Folder, Image, MousePointerClick, X } from 'lucide-react'
 import { useId, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { data, useData } from '../../client'
 import type { Attached } from '../../model'
 import { addChip, filesFrom, pastedPath, searchFiles, setChips, useChips } from '../../state/files'
 
-const icons = { file: File, image: Image, folder: Folder }
+const icons = { file: File, image: Image, folder: Folder, page: MousePointerClick }
 export function FileIcon({ kind, size = 13 }: { kind: Attached['kind']; size?: number }) {
   const Icon = icons[kind]
   return <Icon size={size} strokeWidth={1.7} />

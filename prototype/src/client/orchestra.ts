@@ -137,9 +137,10 @@ function start(run: Run, job: Job) {
   patchRun(run.id, { jobs: data.get().runs[run.id].jobs.map(j => (j.id === job.id ? { ...j, session: id } : j)) })
   const files = run.files.length ? ' Files from you: ' + run.files.map(f => f.path).join(', ') : ''
   const brief = (plan?.brief ?? job.title) + files
-  if (plan?.claude) { void cli(id).work(brief, plan.claude(run.question?.answer, run.files)); return }
+  const wish = { goal: run.goal, tree: treeOf(run) }
+  if (plan?.claude) { void cli(id).work(brief, plan.claude(run.question?.answer, run.files, wish)); return }
   data.set(d => ({ items: { ...d.items, [id]: [{ kind: 'notice', tone: 'plain', text: `The orchestrator gave Codex this job in ${name}: ${brief}` }] } }))
-  const beats = job.id === 'final' ? combine(run, id) : plan?.codex?.(run.question?.answer, run.files) ?? [{ wait: 1500 }, { say: HONEST }, { end: 'finished', summary: 'Changed nothing.' }]
+  const beats = job.id === 'final' ? combine(run, id) : plan?.codex?.(run.question?.answer, run.files, wish) ?? [{ wait: 1500 }, { say: HONEST }, { end: 'finished', summary: 'Changed nothing.' }]
   void play(id, beats)
 }
 
@@ -197,11 +198,15 @@ data.subscribe(() => {
 
 // Orders -----------------------------------------------------------------------
 
-export function order(project: string, goal: string, files: Attached[] = []): string {
-  const known = project === PRACTICE ? practiceOrders : orders
-  const plan = known.find(o => o.project === project && o.match.test(goal) && !o.there?.(treeOf({ project })) &&
+function planFor(project: string, goal: string, files: Attached[]) {
+  const tree = treeOf({ project })
+  return (project === PRACTICE ? practiceOrders : orders).find(o => o.project === project && o.match.test(goal) && (o.fits ? o.fits(files, { goal, tree }) : !o.there?.(tree) &&
     // The same script cannot run twice on the same files.
-    !Object.values(data.get().runs).some(r => plans.get(r.id) === o && !r.stopped && r.kept !== false))
+    !Object.values(data.get().runs).some(r => plans.get(r.id) === o && !r.stopped && r.kept !== false)))
+}
+
+export function order(project: string, goal: string, files: Attached[] = []): string {
+  const plan = planFor(project, goal, files)
   let n = data.get().runOrder.length + 1
   while (data.get().runs['run-' + n]) n++
   const id = 'run-' + n
@@ -330,7 +335,7 @@ function carryOut(list: { project: string; goal: string }[], files: Attached[]) 
     if (project.trust !== 'trusted') { words.push(`You have not decided whether agents may work in **${project.name}**. I opened it so that you can look first.`); return }
     if (project.offline) { words.push(`**${project.name}** cannot be reached: ${project.offline.toLowerCase()}. I can start when it is back.`); return }
     if (!goal) { words.push(`**${project.name}** is open.`); return }
-    if (id === PRACTICE && practiceOrders.some(o => o.match.test(goal) && o.there?.(treeOf({ project: id })))) { words.push(`That is already in **${project.name}**. Try something else, such as a price list or warmer colors.`); return }
+    if (id === PRACTICE && !planFor(id, goal, files) && practiceOrders.some(o => o.match.test(goal) && o.there?.(treeOf({ project: id })))) { words.push(`That is already in **${project.name}**. Try something else, such as a price list or warmer colors.`); return }
     const run = order(id, goal, files)
     runs.push(run)
     const { jobs, question } = data.get().runs[run]

@@ -25,6 +25,8 @@ import { Tray } from '../views/orchestra/Tray'
 import { NotePage, NoteTools } from '../views/NotePage'
 import { PlanPage, PlanTools } from '../views/PlanPage'
 import { Preview } from '../views/Preview'
+import { Browser } from '../views/Browser'
+import { connectBrowser } from '../state/browser'
 import { ProjectPage } from '../views/ProjectPage'
 import { SessionPane, SessionTools } from '../views/SessionPane'
 import { Shell, ShellTools } from '../views/Shell'
@@ -57,6 +59,7 @@ function Pane({ view }: { view: View }) {
     case 'history': return <History key={view.note} id={view.note} />
     case 'project': return <ProjectPage key={view.id} id={view.id} />
     case 'inbox': return <Inbox />
+    case 'browser': return <Browser />
     case 'home': return <Home />
     case 'board': return <Board />
     case 'team': return <Team key={view.id} id={view.id} />
@@ -90,7 +93,7 @@ const renderTab = (tab: TabNode<View>, props: TabRenderProps) => (
 const separator = (orientation: string) => <Separator className={'divider ' + orientation} aria-label={orientation === 'horizontal' ? 'Resize panes left or right' : 'Resize panes up or down'} />
 
 /** Panes keep running while you look at something else in the same place. */
-const hidden = (tab: TabNode<View>) => (['home', 'team', 'session', 'shell', 'preview', 'changes', 'files'].includes(tab.data.kind) ? 'keep-mounted' : 'unmount')
+const hidden = (tab: TabNode<View>) => (['home', 'team', 'session', 'shell', 'preview', 'browser', 'changes', 'files'].includes(tab.data.kind) ? 'keep-mounted' : 'unmount')
 
 const classNames = { tabset: 'pane', header: 'pane-head', tabList: 'tabs', toolbar: 'tools', tabPanels: 'pane-body', dropIndicator: 'drop', dragPreview: 'drag-tab' }
 
@@ -301,6 +304,7 @@ export function App() {
     stage.inbox = () => openInHome({ kind: 'inbox' }, { quietly: true })
   }, [])
   useEffect(connectWindow, [])
+  useEffect(connectBrowser, [])
   useEffect(rememberScroll, [])
   useEffect(() => { const timer = window.setTimeout(() => { startBackground(); if (settings.get().free) allowTerminals() }, 900); return () => clearTimeout(timer) }, [])
   useLayoutEffect(() => {

@@ -84,7 +84,33 @@ async function step(name, test) {
 // The old screens show a window full of invented work, with every tool and with agents that ask.
 const filled = { examples: true, more: true, free: false, strip: true, learned: true }
 
-async function visit(browser, url, look, theme, [width, height], test, ruler = 'Julius Caesar') {
+// With its lid closed a Mac sleeps for minutes in the middle of a wait, and the wait runs out while nothing could happen.
+let slept = 0
+let repeated = 0
+let lastTick = Date.now()
+const tick = () => { if (Date.now() - lastTick > 3000) slept++; lastTick = Date.now() }
+setInterval(tick, 500).unref()
+
+/** A visit with findings counts again from the start if the Mac slept during it. A real finding comes back. */
+async function visit(...all) {
+  for (let left = 40; ; left--) {
+    const before = { screens, tasks, slept, findings: [...findings].map(([cause, f]) => [cause, { ...f, examples: new Set(f.examples) }]) }
+    const size = () => [...findings.values()].reduce((sum, f) => sum + f.examples.size, 0)
+    const known = size()
+    let failure
+    try { await visitOnce(...all) } catch (error) { failure = error }
+    tick()
+    if (!failure && size() === known) return
+    if (slept === before.slept || !left) { if (failure) throw failure; return }
+    repeated++
+    screens = before.screens
+    tasks = before.tasks
+    findings.clear()
+    for (const [cause, f] of before.findings) findings.set(cause, f)
+  }
+}
+
+async function visitOnce(browser, url, look, theme, [width, height], test, ruler = 'Julius Caesar') {
   const own = ruler === 'Julius Caesar' ? '' : ruler.split(' ')[0]
   variant = `${look} ${theme} ${width}×${height} ${own}`.trim()
   folder = join(results, [look, theme, `${width}x${height}`, own].filter(Boolean).join('-'))
@@ -179,8 +205,8 @@ function focusIssue(inDialog) {
     if (s.overflowX !== 'visible') { left = Math.max(left, r.left); right = Math.min(right, r.right) }
     if (s.overflowY !== 'visible') { top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom) }
   }
-  // A terminal and a review have no ring of their own. Their tab carries a line instead.
-  const tab = el.matches('[data-review], .xterm-helper-textarea') && el.closest('.pane')?.querySelector('[role="tab"][aria-selected="true"]')
+  // A terminal, a review and a page have no ring of their own. Their tab carries a line instead.
+  const tab = el.matches('[data-review], .xterm-helper-textarea, .browser-page iframe') && el.closest('.pane')?.querySelector('[role="tab"][aria-selected="true"]')
   if (tab && (getComputedStyle(tab, '::before').height === '2px' || getComputedStyle(tab).boxShadow !== 'none')) return
   const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2)
   if (right <= left || bottom <= top || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return 'Focus is hidden on ' + label
@@ -971,9 +997,47 @@ async function lesson() {
     await companion('Projects')
     await audit()
   })
+  await step('Browser, start', async () => {
+    await key('Meta+KeyL')
+    await shown(role('heading', 'Open a page'))
+    await settle()
+    check(await focused(box('Address')), '⌘L does not put the keyboard into the address')
+    await audit()
+  })
+  await step('Browser, page', async () => {
+    await page.locator('.browser-start .choice').first().press('Enter')
+    await shown(inBrowser().getByText('7:00 to 15:00'))
+    await settle()
+    await audit()
+  })
+  await step('Browser, pointing', async () => {
+    await button('Point').press('Enter')
+    await shown(page.getByText('Click the part you mean.'))
+    await inBrowser().locator('h2').first().hover()
+    await audit()
+    await inBrowser().locator('h2').first().click()
+  })
+  await step('Browser, pointed', async () => {
+    await shown(page.locator('.composer .chip').filter({ hasText: 'Heading “Every morning”' }))
+    await settle()
+    check(await focused(message()), 'After pointing the keyboard is not in the message')
+    check(!await inBrowser().locator('[aria-hidden]').count(), 'The outline stayed on the page')
+    await audit()
+    await page.locator('.composer .chip button').press('Enter')
+  })
+  await step('Browser, web page', async () => {
+    await key('Meta+KeyL')
+    await box('Address').fill('example.com')
+    await key('Enter')
+    await shown(page.getByText('Web pages open in the Mac window'))
+    await audit()
+    await key('Meta+BracketLeft')
+    await shown(role('heading', 'Open a page'))
+  })
 }
 lesson.fresh = true
 
+const inBrowser = () => page.frameLocator('.browser-page iframe').locator('body')
 const bakery = () => page.frameLocator('.site iframe').first().locator('body')
 const kept = name => role('region', name)
 
@@ -1033,6 +1097,49 @@ async function ownProject() {
   await shown(sidebar().getByRole('button', { name: 'My Portfolio' }))
 }
 ownProject.fresh = true
+
+/** Point at a part, say what should be different, and see it on the page. Three times, and only with the keyboard. */
+async function pointAndSay() {
+  await welcome().press('Enter')
+  await card().getByRole('button', { name: 'Skip' }).press('Enter')
+  await settle()
+  const line = () => inBrowser().locator('header p')
+  const change = async (say, keys = ['ArrowDown', 'ArrowRight']) => {
+    await button('Point at something').first().press('Enter')
+    await shown(page.getByText('Click the part you mean.'))
+    // The first arrow takes the big heading, the next ones go on from there.
+    for (const k of keys) await key(k)
+    await key('Enter')
+    await shown(page.locator('.composer .chip'))
+    await settle()
+    check(await focused(message()), 'After pointing the keyboard is not in the message')
+    await page.keyboard.type(say)
+    await key('Enter')
+    await shown(page.locator('.result[data-open]'), 20000)
+    await page.locator('.result[data-open]').getByRole('button', { name: 'Keep it', exact: true }).press('Enter')
+    await settle()
+  }
+  await change('Make this bigger')
+  await key('Meta+KeyL')
+  check(await line().evaluate(el => getComputedStyle(el).zoom) === '1.4', 'The part did not get bigger')
+  await change('Change this to “Bread & rolls from Mill Lane”')
+  await key('Meta+KeyL')
+  await shown(inBrowser().getByText('Bread & rolls from Mill Lane', { exact: true }))
+  check(await line().evaluate(el => getComputedStyle(el).zoom) === '1.4', 'The second change took the first one away')
+  await change('Make this red', ['ArrowDown'])
+  await key('Meta+KeyL')
+  check(await inBrowser().locator('h1').evaluate(el => getComputedStyle(el).color) === 'rgb(200, 50, 31)', 'The heading is not red')
+  // Escape ends pointing and changes nothing.
+  await button('Point').press('Enter')
+  await key('ArrowDown')
+  await key('Escape')
+  await hidden(page.getByText('Click the part you mean.'))
+  check(!await page.locator('.composer .chip').count(), 'Escape chose something')
+  await page.reload()
+  await key('Meta+KeyL')
+  await shown(inBrowser().getByText('Bread & rolls from Mill Lane', { exact: true }))
+}
+pointAndSay.fresh = true
 
 /** Two results for one page. Both can stay, and one can go again without the other. */
 async function keepBoth() {
@@ -1294,6 +1401,7 @@ const tests = [
   ['The lesson by hand', byHand],
   ['Your own project', ownProject],
   ['Keep two results and undo one', keepBoth],
+  ['Point at a part and say what you want', pointAndSay],
   ['Agents that ask and agents that do not', permissions],
   ['More tools and invented work', moreTools],
   ['Two projects from one message', twoProjects],
@@ -1363,7 +1471,7 @@ async function main() {
     const extra = examples.size > 1 ? ` (+${examples.size - 1} more)` : ''
     console.log(`${[...examples][0]} · ${message}${extra}`)
   }
-  console.log(`${screens} views, ${tasks} tasks, ${findings.size} findings in ${Math.round((Date.now() - start) / 1000)}s · ${results}/`)
+  console.log(`${screens} views, ${tasks} tasks, ${findings.size} findings in ${Math.round((Date.now() - start) / 1000)}s${repeated ? `, ${repeated} visits repeated because the Mac slept` : ''} · ${results}/`)
   if (findings.size) process.exitCode = 1
 }
 

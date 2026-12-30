@@ -1,0 +1,25 @@
+.browser { height: 100%; display: flex; flex-direction: column; min-width: 0; }
+.browser-bar { flex: none; display: flex; align-items: center; gap: 2px; padding: 7px 8px; }
+.browser-address { flex: 1; min-width: 0; margin: 0 5px; }
+.browser-address .field { width: 100%; height: var(--control); padding: 0 12px; border-radius: 99px; text-overflow: ellipsis; }
+.browser-point { margin-left: 4px; gap: 6px; }
+.browser-point[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+.browser-hint { flex: none; padding: 7px 14px 9px; font-size: var(--text-ui); line-height: var(--lead-ui); color: var(--ink-2); }
+.browser-hint b { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.browser-refused { display: flex; align-items: center; gap: 6px; padding-right: 8px; }
+.browser-page { flex: 1; min-height: 0; position: relative; box-shadow: 0 -1px var(--divider-soft); overflow: hidden; }
+.browser-page iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; color-scheme: light; }
+.browser-page > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.browser-page .blank p + p { margin-top: 4px; }
+.browser-page .blank .btn { margin-top: 14px; }
+
+.browser-start { height: 100%; overflow: auto; }
+.browser-start-page { max-width: 520px; margin: 0 auto; padding: clamp(24px, 11vh, 110px) var(--pad) 32px; }
+.browser-start h2 { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; }
+.browser-start h2 + p { margin-top: 6px; font-size: 15px; line-height: 23px; max-width: 44ch; }
+.browser-start h3 { margin: 28px 2px 9px; font-size: var(--text-ui); font-weight: 500; color: var(--ink-2); }
+
+@container pane (max-width: 470px) {
+  .browser-forward, .browser-point span { display: none; }
+  .browser-point { padding: 0 9px; }
+}

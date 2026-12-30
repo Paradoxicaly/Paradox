@@ -2,7 +2,7 @@
 // an agent does here can be seen without reading code.
 
 import type { Attached, Project, Tree } from '../model'
-import type { OrderPlan } from './orders'
+import type { OrderPlan, Wish } from './orders'
 import { PICTURE } from './pictures'
 
 export const PRACTICE = 'corner-bakery'
@@ -86,6 +86,40 @@ export const tries = [
   { name: 'What is going on?', text: 'What is going on?' },
 ]
 
+/** Things to say about a part you pointed at. */
+export const pointedTries = [
+  { name: 'Make this bigger', text: 'Make this bigger.' },
+  { name: 'Make this red', text: 'Make this red.' },
+  { name: 'Write something else', text: 'Change this to “Fresh bread every day”.' },
+]
+
+const colors: Record<string, string> = { red: '#c8321f', orange: '#d9630b', yellow: '#f2b51d', green: '#1f7a45', blue: '#2456d6', pink: '#d63f86', white: '#ffffff', black: '#111111' }
+
+/** The one edit that does what you said to the part you pointed at. Nothing, if this script cannot do it. */
+function editFor(files: Attached[], { goal, tree }: Wish): [string, string, string] | undefined {
+  const part = files.find(f => f.part && f.project === PRACTICE)?.part
+  const [html, css] = [tree['index.html'], tree['style.css']]
+  if (!part || !html || !css) return undefined
+  const quoted = /[“"](.+?)[”"]/.exec(goal)?.[1]
+  const plain = /\b(?:change|turn|rename)\b.*?\b(?:to|into)\s+(.+)$/i.exec(goal)?.[1].replace(/[.\s]+$/, '')
+  const said = quoted ?? (plain && !(plain.toLowerCase() in colors) ? plain : undefined)
+  const color = Object.keys(colors).find(name => new RegExp('\\b' + name + '\\b', 'i').test(goal))
+  const rule = (style: string): [string, string, string] => {
+    const end = css.trimEnd().split('\n').slice(-3).join('\n')
+    return ['style.css', end, end + '\n\n/* You pointed at this and said: ' + goal.replaceAll('*/', '') + ' */\n' + part.path + ' { ' + style + ' }']
+  }
+  if (!said && /\b(big|bigger|larger|smaller|small)\b/i.test(goal)) {
+    const zoom = [...css.matchAll(/^(.+) \{ zoom: ([\d.]+); \}$/gm)].findLast(m => m[1] === part.path)?.[2] ?? '1'
+    return rule(`zoom: ${+(+zoom * (/small/i.test(goal) ? 0.8 : part.kind === 'h1' ? 1.1 : 1.4)).toFixed(2)};`)
+  }
+  const line = html.split('\n').findLast(l => l.includes('<' + part.kind) && l.includes('>' + part.words + '<'))
+  if (!said && color) return rule(`color: ${colors[color]};`)
+  if (!line) return undefined
+  if (/\b(remove|delete|take (this|it) (away|out))\b/i.test(goal)) return [PAGE, line + '\n', '']
+  if (said) return [PAGE, line, line.replace('>' + part.words + '<', () => '>' + said.replace(/[.\s]+$/, '').replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '<')]
+  return undefined
+}
+
 const times = [
   { say: 'Every day, 7:00 to 15:00', time: '7:00 to 15:00', days: 'Every day.' },
   { say: '7:00 to 15:00, closed on Sunday', time: '7:00 to 15:00', days: 'Monday to Saturday. Closed on Sunday.' },
@@ -99,6 +133,20 @@ const look = (path: string, ms: number) => ({ step: { do: 'read' as const, path 
 const check = { id: 'final', title: 'Check that everything works', agent: 'codex' as const, brief: 'Bring all parts into one copy and check the page.' }
 
 export const practiceOrders: OrderPlan[] = [
+  {
+    project: PRACTICE,
+    match: /./,
+    fits: (files, wish) => !!editFor(files, wish),
+    result: 'The part you pointed at has changed. Everything else is as it was.',
+    jobs: [
+      { id: 'part', title: 'Change the part you pointed at', agent: 'codex', after: [], brief: 'Change only the part the user pointed at.',
+        codex: (_, files = [], wish = { goal: '', tree: {} }) => {
+          const edit = editFor(files, wish)
+          return [look(PAGE, 1300), look('style.css', 1200), ...(edit ? [{ ms: 2200, edits: [edit] }] : []), { say: 'I changed only the part you pointed at.' }, { end: 'finished', summary: 'Changed one part of the page.' }]
+        } },
+      { ...check, after: ['part'] },
+    ],
+  },
   {
     project: PRACTICE,
     match: /\b(hours|open(s|ing)?|closed|times?|picture|photo|image|drawing)\b/i,

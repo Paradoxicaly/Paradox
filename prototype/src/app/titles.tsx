@@ -8,7 +8,7 @@ import { inboxCount } from '../views/Inbox'
 export const agentName = (agent: AgentId) => (agent === 'codex' ? 'Codex' : 'Claude Code')
 
 const names: Partial<Record<View['kind'], string>> = {
-  changes: 'Changes', files: 'Files', shell: 'Terminal', preview: 'Preview', proof: 'Evidence', links: 'Linked work', history: 'History', inbox: 'Inbox', home: 'Orchestrator', board: 'Projects',
+  changes: 'Changes', files: 'Files', shell: 'Terminal', preview: 'Preview', proof: 'Evidence', links: 'Linked work', history: 'History', inbox: 'Inbox', home: 'Orchestrator', board: 'Projects', browser: 'Browser',
 }
 
 export function titleOf(view: View): string {

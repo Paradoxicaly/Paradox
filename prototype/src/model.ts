@@ -40,7 +40,14 @@ export interface Session {
 }
 
 /** Something you gave to an agent. You see a name, the agent gets the path. */
-export interface Attached { name: string; path: string; kind: 'file' | 'image' | 'folder'; project?: string }
+export interface Attached {
+  name: string
+  path: string
+  kind: 'file' | 'image' | 'folder' | 'page'
+  project?: string
+  /** You pointed at this in the browser. The agent gets what stands there and where. */
+  part?: { kind: string; words: string; path: string; html: string }
+}
 
 /** One piece of an order. It starts when everything it waits for has finished. */
 export interface Job {

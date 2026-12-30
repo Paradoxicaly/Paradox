@@ -1,6 +1,7 @@
 // Drives the real Mac window: the first lesson, closing, coming back, quitting while agents work, and what the page may not do.
 // It uses a profile of its own. The window appears for a few seconds and never takes the keyboard.
 import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import electron from 'electron'
@@ -21,13 +22,29 @@ async function check(name, test) {
 }
 
 async function start(first = false) {
-  app = await _electron.launch({ executablePath: electron, args: ['.', '--user-data-dir=' + profile], env: { ...env, PARADOX_QUIET: '1' } })
+  app = await _electron.launch({ executablePath: electron, args: ['.', '--user-data-dir=' + profile, '--host-resolver-rules=MAP far.test 127.0.0.1'], env: { ...env, PARADOX_QUIET: '1' } })
   page = await app.firstWindow()
   page.setDefaultTimeout(5000)
   page.on('pageerror', error => problems.push('Page error · ' + error.message))
   page.on('console', msg => { if (msg.type() === 'error') problems.push('Console · ' + msg.text()) })
   await (first ? page.locator('.launch') : page.getByRole('main')).waitFor()
 }
+
+// A small site on this computer. Its rules forbid foreign styles and scripts, as on many real sites.
+const site = createServer((request, answer) => {
+  const page = { '/': `<h1>Harbor café</h1><p id="line">Coffee from seven</p><a id="two" href="/two">Menu</a> <a id="new" target="_blank" href="/three">Map</a> <a id="file" href="file:///etc/hosts">File</a> <a id="load" href="/list.zip" download>List</a>`, '/two': '<h1>Menu</h1>', '/free': '<h1>Free</h1>', '/three': '<h1>Map</h1>' }[request.url]
+  if (request.url === '/list.zip') { answer.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="list.zip"' }); answer.end('no'); return }
+  answer.writeHead(page ? 200 : 404, { 'Content-Type': 'text/html; charset=utf-8', ...(request.url !== '/free' && { 'Content-Security-Policy': "default-src 'none'" }), 'Access-Control-Allow-Origin': '*' })
+  answer.end('<!doctype html><title>Harbor</title><style></style>' + (page ?? 'Nothing here'))
+})
+await new Promise(ready => site.listen(0, '127.0.0.1', ready))
+const home = 'http://127.0.0.1:' + site.address().port + '/'
+/** Runs code inside the web page, the way its own scripts would after a click. Without the click, Back would skip a page. */
+const inWeb = code => app.evaluate(({ webContents }, code) => webContents.getAllWebContents().find(w => /^http/.test(w.getURL()))?.executeJavaScript(code, true), code)
+const web = () => app.evaluate(({ BrowserWindow }) => {
+  const view = BrowserWindow.getAllWindows()[0].contentView.children.find(v => /^http/.test(v.webContents?.getURL()))
+  return view ? { shown: view.getVisible(), box: view.getBounds(), url: view.webContents.getURL() } : null
+})
 
 const visible = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map(w => w.isVisible()).join())
 const until = async (value, read) => {
@@ -104,6 +121,113 @@ try {
     await page.getByRole('dialog').waitFor({ state: 'hidden' })
     await page.getByRole('region', { name: 'Work in Tide Tables' }).waitFor()
   })
+
+  const address = () => page.getByRole('textbox', { name: 'Address' })
+  const visit = async where => { await address().fill(where); await address().press('Enter') }
+  const shown = value => until(value, async () => (await web())?.shown ?? false)
+  const at = path => until(home + path, async () => (await web())?.url)
+  const empty = () => page.locator('.browser-page').boundingBox()
+  await check('A web page opens exactly in its pane', async () => {
+    await press('Meta+KeyL')
+    await visit(home)
+    await at('')
+    await shown(true)
+    await reachable('browser')
+    const [{ box }, room] = [await web(), await empty()]
+    return ['x', 'y', 'width', 'height'].every(side => Math.abs(box[side] - room[side]) <= 1) && await address().inputValue() === home.replace(/\/$/, '')
+  })
+  await check('A web page knows nothing of Paradox', async () => {
+    const seen = await inWeb(`({ bridge: typeof window.paradox, node: typeof require + typeof process, agent: navigator.userAgent })`)
+    if (/electron|paradox/i.test(seen.agent) || !/Chrome/.test(seen.agent)) throw new Error(seen.agent)
+    return seen.bridge === 'undefined' && seen.node === 'undefinedundefined'
+  })
+  await check('A web page gets no permission', () => inWeb(`Promise.all([
+    navigator.permissions.query({ name: 'geolocation' }).then(p => p.state), new Promise(r => navigator.geolocation.getCurrentPosition(() => r('found'), e => r('no'))),
+    navigator.mediaDevices ? navigator.mediaDevices.getUserMedia({ audio: true }).then(() => 'heard', () => 'no') : 'no']).then(all => !/granted|found|heard/.test(all.join()))`))
+  await check('A menu or a dialog lies over the page', async () => {
+    await press('Meta+Comma')
+    await shown(false)
+    const picture = await page.locator('.browser-page > img').evaluate(img => img.naturalWidth > 100)
+    await press('Escape')
+    await shown(true)
+    return picture
+  })
+  await check('A page in a hidden tab is not shown', async () => {
+    await page.getByRole('tab', { name: 'Inbox' }).click()
+    await shown(false)
+    await page.getByRole('tab', { name: 'Browser' }).click()
+    await shown(true)
+  })
+  await check('Links stay in the pane, also those for a new window', async () => {
+    await inWeb(`document.querySelector('#two').click()`)
+    await at('two')
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await at('')
+    await inWeb(`document.querySelector('#new').click()`)
+    await at('three')
+    const windows = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length)
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await at('')
+    return windows === 1
+  })
+  await check('A web page cannot open files or save any', async () => {
+    await inWeb(`document.querySelector('#file').click()`)
+    await inWeb(`document.querySelector('#load').click()`)
+    await page.getByText('“list.zip” was not downloaded', { exact: false }).waitFor()
+    return (await web()).url === home
+  })
+  await check('A site from the internet cannot look around on this Mac', async () => {
+    const look = `Promise.all(['${home}two', 'http://localhost:${site.address().port}/two', '/two'].map(url => fetch(url).then(() => 'seen', () => 'no'))).then(all => all.join())`
+    // This name stands for a site far away. The address behind it is the same small server.
+    await visit(home.replace('127.0.0.1', 'far.test') + 'free')
+    await page.waitForTimeout(600)
+    const far = await inWeb(look)
+    await visit(home + 'free')
+    await at('free')
+    await page.waitForTimeout(300)
+    const near = await inWeb(look)
+    await visit(home)
+    await at('')
+    if (far !== 'no,no,seen' || near !== 'seen,seen,seen') throw new Error(far + ' / ' + near)
+  })
+  await check('Pointing at a part puts it into the message', async () => {
+    await page.getByRole('button', { name: 'Point', exact: true }).click()
+    await page.getByText('Click the part you mean.').waitFor()
+    await page.waitForTimeout(500)
+    const spot = await inWeb(`(b => ({ x: Math.round(b.x + 20), y: Math.round(b.y + b.height / 2) }))(document.querySelector('h1').getBoundingClientRect())`)
+    await app.evaluate(({ webContents }, spot) => {
+      const w = webContents.getAllWebContents().find(w => /^http/.test(w.getURL()))
+      for (const event of [{ type: 'mouseMove' }, { type: 'mouseDown', button: 'left', clickCount: 1 }, { type: 'mouseUp', button: 'left', clickCount: 1 }]) w.sendInputEvent({ ...event, ...spot })
+    }, spot)
+    const chip = page.locator('.composer .chip').filter({ hasText: 'Heading “Harbor café”' })
+    await chip.waitFor()
+    return (await chip.getAttribute('title')).endsWith('› body > h1') && await inWeb(`document.querySelectorAll('[aria-hidden]').length`) === 0
+  })
+  await check('A shortcut works while the keyboard is in the page', async () => {
+    await app.evaluate(({ webContents }) => webContents.getAllWebContents().find(w => /^http/.test(w.getURL())).sendInputEvent({ type: 'keyDown', keyCode: ',', modifiers: ['meta'] }))
+    await page.getByRole('dialog', { name: 'Settings' }).waitFor()
+    await press('Escape')
+  })
+  await check('A server that is not running gets a clear answer', async () => {
+    const other = createServer()
+    await new Promise(ready => other.listen(0, '127.0.0.1', ready))
+    const { port } = other.address()
+    await new Promise(done => other.close(done))
+    await visit('localhost:' + port)
+    await page.getByText('Nothing is running at localhost:' + port).waitFor()
+    await visit(home)
+    await at('')
+    await shown(true)
+  })
+  await check('Forgetting all sites empties the browser', async () => {
+    await inWeb(`document.cookie = 'who=me; max-age=9999'`)
+    await press('Meta+Comma')
+    await page.getByRole('button', { name: 'Forget all sites' }).click()
+    await page.getByRole('heading', { name: 'Open a page' }).waitFor()
+    const left = await app.evaluate(({ session }) => session.fromPartition('persist:web').cookies.get({}).then(all => all.length))
+    return left === 0 && await web() === null
+  })
+
   for (const [name, keys] of [['settings', 'Meta+Comma'], ['help', 'Shift+Meta+Slash']]) {
     await press(keys)
     await reachable(name)
@@ -189,6 +313,7 @@ try {
 } catch (error) {
   problems.push('Stopped early · ' + error.message.split('\n')[0])
 } finally {
+  site.close()
   if (app) {
     const child = app.process()
     if (child.exitCode === null) child.kill('SIGKILL')

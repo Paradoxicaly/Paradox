@@ -1,8 +1,9 @@
-import { Maximize2 } from 'lucide-react'
+import { Maximize2, MousePointerClick } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { treeOf, useData } from '../../client'
 import { embedded } from '../../mock/pictures'
 import type { Change } from '../../model'
+import { pointIn } from '../../state/browser'
 import { combine } from '../../text/versions'
 import { Dialog } from '../../ui'
 
@@ -35,10 +36,22 @@ function build(files: Files, page = files[PAGE]) {
     .replace(/src="([^":]+)"/g, (all, path: string) => files[path] && embedded[path] ? `src="${embedded[path]}"` : all)
 }
 
+/** The page of a project as it is now. */
+export const pageOf = (project: string) => build(treeOf({ project }))
+
+/** A change of style leaves the text alone. Then the part you pointed at says where to look. */
+function markedAt(page: string, words?: string) {
+  if (!words) return page
+  const lines = page.split('\n')
+  const at = lines.findLastIndex(line => line.includes('>' + words + '<'))
+  if (at >= 0) lines[at] = lines[at].replace(/<\w+/, tag => tag + ' data-shown')
+  return lines.join('\n')
+}
+
 const NONE: Change[] = []
 
 /** The page as it was and as it would be, so that nobody has to read code to decide. */
-export function Site({ project, changes = NONE, name, kept: done }: { project: string; changes?: Change[]; name: string; kept?: boolean }) {
+export function Site({ project, changes = NONE, name, kept: done, words }: { project: string; changes?: Change[]; name: string; kept?: boolean; words?: string }) {
   const kept = useData(s => s.base[project])
   const [after, setAfter] = useState(true)
   const [large, setLarge] = useState(false)
@@ -53,8 +66,9 @@ export function Site({ project, changes = NONE, name, kept: done }: { project: s
     const old = done === undefined ? files : version(c => c.before)
     const now = version(after)
     const [a, b] = [old[PAGE] ?? '', now[PAGE] ?? '']
+    if (a === b) return { old: build(old, markedAt(a, words)), now: build(now, markedAt(b, words)) }
     return { old: build(old, marked(a, b, 'before')), now: build(now, marked(b, a, 'after')) }
-  }, [project, changes, kept, done])
+  }, [project, changes, kept, done, words])
   if (!now) return null
   const title = name + (!changes.length ? '' : after ? ', with the changes' : ', as it was')
   const bar = (inside: boolean) => (
@@ -70,6 +84,7 @@ export function Site({ project, changes = NONE, name, kept: done }: { project: s
         </div>
       ) : <span className="site-name">Your page now</span>}
       <span className="grow" />
+      {!inside && !changes.length && <button type="button" className="btn quiet" title="Click a part of the page, and it goes into your next message" onClick={() => pointIn(project)}><MousePointerClick size={14} strokeWidth={1.8} />Point at something</button>}
       {!inside && <button type="button" className="btn quiet" onClick={() => setLarge(true)}><Maximize2 size={14} strokeWidth={1.8} />Open large</button>}
     </div>
   )

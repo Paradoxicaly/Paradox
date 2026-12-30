@@ -1,10 +1,11 @@
-// The Mac window for the prototype. It shows the built page and nothing else:
-// no network, no new windows, no Node inside the page.
+// The Mac window for the prototype. Its own page has no network, no new windows and no Node.
+// Web pages live beside it in browser.cjs, apart from everything here.
 
 const { app, BrowserWindow, Menu, Tray, dialog, nativeImage, ipcMain, nativeTheme, protocol, session } = require('electron')
 const { homedir } = require('node:os')
 const { readFile } = require('node:fs/promises')
 const path = require('node:path')
+const connectBrowser = require('./browser.cjs')
 
 const DIST = path.join(__dirname, 'dist')
 const START = 'app://study/index.html'
@@ -24,6 +25,7 @@ let listening = false
 let pendingQuit = false
 let tray
 let main
+const web = connectBrowser(() => main)
 
 /** The check of this window runs while you work, so it must not take the keyboard. */
 const reveal = win => (process.env.PARADOX_QUIET ? win.showInactive() : win.show())
@@ -68,7 +70,7 @@ function createWindow() {
     },
   })
   main = win
-  win.webContents.on('did-start-loading', () => { listening = false })
+  win.webContents.on('did-start-loading', () => { listening = false; web.hide() })
   win.on('close', event => {
     if (quitting) return
     event.preventDefault()

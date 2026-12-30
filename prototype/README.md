@@ -4,7 +4,7 @@ Run `npm start` for the Mac window or `npm run dev` and open the local address i
 Use `npm run check` to build and check the prototype in headless Google Chrome on port 5217.
 Screenshots go in `check-results/`. To check a running copy, use `URL=http://127.0.0.1:5199 node check.mjs`.
 `ONLY=screens` checks one look and size, and `ONLY="part of a task name"` runs one task.
-`npm run check:window` drives the Mac window: the first start, the lesson, a folder, a dropped file, closing, coming back and quitting while agents work.
+`npm run check:window` drives the Mac window: the first start, the lesson, a folder, a dropped file, the browser, closing, coming back and quitting while agents work.
 `npm run memory` measures what the window needs, about four minutes. Both show the window without taking the keyboard.
 
 ## Start here
@@ -14,7 +14,8 @@ Screenshots go in `check-results/`. To check a running copy, use `URL=http://127
 3. Add a project of your own, or try the suggestions above the message box.
 4. Open Settings with ⌘, or the gear. “Agents work without asking” is on. Turn it off, ask for a price list, and the request waits in the inbox.
 5. “Show more tools” brings search, plans, notes, sessions and code.
-6. “Fill with invented work” shows three projects with many agents. Everything below needs both switches.
+6. Press ⌘L and open any site, or click “Point at something”. Click a part of the page and write “Make this bigger”.
+7. “Fill with invented work” shows three projects with many agents. Everything below needs both switches.
 
 ⌥⌘0 shows the comparison panel. “Reset” in it starts over.
 
@@ -24,6 +25,7 @@ Screenshots go in `check-results/`. To check a running copy, use `URL=http://127
 - ⌥⌘0 shows or hides the comparison panel.
 - ⌘0 returns to the orchestrator. ⌘U opens the files. ⌘I opens the inbox.
 - ⌥⌘1 opens Codex, ⌥⌘2 Claude Code, ⌥⌘3 four agents, ⌥⌘4 a plan, ⌥⌘5 a note, ⌥⌘6 the orchestrator and ⌥⌘7 the first start.
+- ⌘L opens the browser with the cursor in the address. ⌘[, ⌘] and ⌘R go back, forward and reload. With Point on, the arrow keys choose a part, ↩ takes it and Esc stops.
 - ⌘K searches and runs commands. ⌘P finds files. ⌘/ shows the shortcuts. ⌘, opens Settings and ⇧⌘/ Help.
 
 ## Try the orchestrator first
@@ -51,9 +53,10 @@ Screenshots go in `check-results/`. To check a running copy, use `URL=http://127
 
 ## What is simulated
 
+The browser is real in the Mac window. It opens any site, and words that are no address go to DuckDuckGo. It has its own sign-ins, which “Forget all sites” in Settings removes. Under `npm run dev` it shows only the pages of your projects.
 The projects, sessions and notes are invented. Scripts play the agents and terminals.
 The preview and checks use the example files. No real payments, commands or test suites run.
-Only these orders have a script: opening hours, price list and warmer colors on the practice page, changing the date of a ticket in Ferrywell, and showing the harvest in Potting Shed. Any other order goes through its steps and changes nothing.
+Only these orders have a script: opening hours, price list and warmer colors on the practice page, changing the date of a ticket in Ferrywell, and showing the harvest in Potting Shed. On the practice page you can also point at a part and ask for it to be bigger, smaller, another color, gone, or to say something else. Any other order goes through its steps and changes nothing.
 A project you add keeps its name and nothing else. Its folder is not opened or created.
 “Latest on this Mac” in the files is invented as well. A file you drag in is real, but only its name and path are used, and nothing reads it.
 You can edit, search, link notes and move panes. Treat edits as temporary.

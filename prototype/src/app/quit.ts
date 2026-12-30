@@ -3,6 +3,8 @@ import { cli } from '../client/cli'
 import { stop } from '../client/turns'
 import { saveCreated } from '../state/restore'
 import { open, tell, ui, type Theme } from '../state/ui'
+import type { Pointed } from '../browser/point'
+import type { WebState } from '../state/browser'
 
 declare global {
   interface Window {
@@ -18,6 +20,19 @@ declare global {
       pickFolder?: () => Promise<string | null>
       /** Where a file lies that you dropped on the window. */
       pathOf?: (file: File) => string
+      /** Real web pages. They lie above this window in a view of their own and know nothing of it. */
+      web?: {
+        open: (url: string) => void
+        place: (box: { x: number; y: number; width: number; height: number } | null) => void
+        go: (where: 'back' | 'forward' | 'reload' | 'stop' | 'close' | 'focus' | 'outside') => void
+        still: () => Promise<string | null>
+        point: (on: boolean) => Promise<Pointed | null>
+        forget: () => Promise<void>
+        onState: (receive: (state: WebState | null) => void) => () => void
+        onNote: (receive: (note: { download: string }) => void) => () => void
+        onKey: (receive: (key: KeyboardEventInit) => void) => () => void
+        onFocus: (receive: () => void) => () => void
+      }
     }
   }
 }

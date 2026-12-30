@@ -31,6 +31,7 @@ export type View =
   | { kind: 'home' }
   | { kind: 'board' }
   | { kind: 'team'; id: string }
+  | { kind: 'browser' }
 
 export type Frame = 'home' | 'session' | 'grid' | 'plan' | 'note' | 'alone'
 
@@ -182,7 +183,7 @@ export const isFollower = (view: View) => followers.has(view.kind)
 
 export function tabId(view: View): string {
   if (isFollower(view)) return 'side:' + view.kind
-  if (view.kind === 'inbox' || view.kind === 'home' || view.kind === 'board') return view.kind
+  if (view.kind === 'inbox' || view.kind === 'home' || view.kind === 'board' || view.kind === 'browser') return view.kind
   return view.kind + ':' + (view as { id: string }).id
 }
 const tab = (view: View, id = tabId(view)): TabNode<View> => ({ id, title: '', data: view })
@@ -262,7 +263,7 @@ function exists(view: View) {
     case 'note': return !!s.notes[item.id]
     case 'team':
     case 'project': return s.projects.some(p => p.id === item.id)
-    default: return ['inbox', 'home', 'board'].includes(item.kind)
+    default: return ['inbox', 'home', 'board', 'browser'].includes(item.kind)
   }
 }
 
@@ -378,7 +379,7 @@ export function layoutChanged(model: Model, { reason, isUserInteraction }: Works
   if (moved || reason === 'close') goToPane(next.id, true)
 }
 
-const spaceOf: Partial<Record<View['kind'], Space>> = { home: 'workspace', board: 'workspace', team: 'workspace', session: 'workspace', project: 'workspace', plan: 'intelligence', note: 'knowledge' }
+const spaceOf: Partial<Record<View['kind'], Space>> = { home: 'workspace', board: 'workspace', browser: 'workspace', team: 'workspace', session: 'workspace', project: 'workspace', plan: 'intelligence', note: 'knowledge' }
 
 function replaceLayout(model: Model, frame: Frame, pane: string, space: Space) {
   ui.set({ frame, pane, space, overlay: false, filled: false, talk: null })
@@ -400,7 +401,8 @@ function choose(pane: Pane, view: View, keep: boolean) {
 export function open(view: View, options: { space?: boolean; screen?: boolean } = {}) {
   const handle = workspace.current
   if (!handle || !exists(view)) return
-  if (view.kind === 'team' || view.kind === 'board' || view.kind === 'inbox' && ui.get().frame === 'home') { openInHome(view); return }
+  if (view.kind === 'browser' && ui.get().frame === 'session') { openBeside(view); return }
+  if (view.kind === 'team' || view.kind === 'board' || view.kind === 'browser' || view.kind === 'inbox' && ui.get().frame === 'home') { openInHome(view); return }
   const { preset, frame, space: current } = ui.get()
   const space = options.space === false ? current : spaceOf[view.kind] ?? current
   if (frame === 'grid' && view.kind === 'session' && !options.screen) {

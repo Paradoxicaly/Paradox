@@ -60,11 +60,14 @@ export interface Target { key: string; name: string; session?: string }
 
 function targetOf(view?: View): Target {
   const s = data.get()
+  // The browser beside a session belongs to that session.
+  if (view?.kind === 'browser' && ui.get().frame === 'session') view = { kind: 'session', id: ui.get().lastSession }
   if (view?.kind === 'team') return { key: 'team:' + view.id, name: s.projects.find(p => p.id === view.id)?.name ?? '' }
   const id = view?.kind === 'session' ? view.id : view && 'session' in view ? view.session : undefined
   const session = id ? s.sessions[id] : undefined
   return session ? { key: session.id, name: session.agent === 'codex' ? 'Codex' : 'Claude Code', session: session.id } : { key: 'home', name: 'the orchestrator' }
 }
+export const targetNow = () => targetOf(activeView(ui.get()))
 export const useTarget = () => {
   const view = useSelect(ui, activeView)
   return targetOf(view)
@@ -72,6 +75,7 @@ export const useTarget = () => {
 
 /** An agent in a project knows its own files by their short path. */
 function mention(file: Attached, session: string) {
+  if (file.part) return file.name + ' (' + file.path + ') '
   const { project } = data.get().sessions[session]
   const home = data.get().projects.find(p => p.id === project)?.path + '/'
   const path = file.path.startsWith(home) ? file.path.slice(home.length) : file.path

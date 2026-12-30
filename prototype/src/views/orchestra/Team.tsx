@@ -34,7 +34,7 @@ function Result({ run, latest }: { run: Run; latest: boolean }) {
   return (
     <div className="result" data-open={open_ || undefined}>
       <p className="order-result">{run.result}</p>
-      {(open_ || latest) && <Site project={run.project} changes={files} name={run.goal} kept={run.kept} />}
+      {(open_ || latest) && <Site project={run.project} changes={files} name={run.goal} kept={run.kept} words={run.files.find(f => f.part)?.part?.words} />}
       <div className="result-end" ref={end} tabIndex={-1} role="group" aria-label="Your decision">
         {open_ ? (
           <>

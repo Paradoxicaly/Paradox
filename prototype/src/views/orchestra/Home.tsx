@@ -1,10 +1,11 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { data, treeOf, useData } from '../../client'
 import { active, chooseProject, runState, tell, undecided, understand } from '../../client/orchestra'
-import { PRACTICE, practiceOrders, tries } from '../../mock/practice'
+import { PRACTICE, pointedTries, practiceOrders, tries } from '../../mock/practice'
 import type { Said } from '../../model'
 import { art } from '../../state/rulers'
-import { focusTarget } from '../../state/files'
+import { pointIn } from '../../state/browser'
+import { focusTarget, useChips } from '../../state/files'
 import { startGuide, useGuide } from '../../state/guide'
 import { useSettings } from '../../state/settings'
 import { openInHome, projectInView, ui, useUi } from '../../state/ui'
@@ -92,11 +93,19 @@ function Suggestions({ list }: { list: { name: string; text: string }[] }) {
 function Tries({ current }: { current?: string }) {
   const s = useData(x => x)
   const lesson = useGuide(g => g.step)
+  const pointed = useChips('home').some(f => f.part && f.project === PRACTICE)
   const busy = lesson || s.drafts.home || s.thinking || (current ?? s.projects[0]?.id) !== PRACTICE || !s.projects.some(p => p.id === PRACTICE) ||
     s.runOrder.some(id => s.runs[id].project === PRACTICE && (active(s.runs[id]) || undecided(s.runs[id], s)))
   if (busy) return null
   const files = treeOf({ project: PRACTICE })
-  return <div className="tries"><span className="quiet">Try</span><Suggestions list={tries.filter(t => !practiceOrders.some(o => o.match.test(t.text) && o.there?.(files)))} /></div>
+  if (pointed) return <div className="tries"><span className="quiet">Try</span><Suggestions list={pointedTries} /></div>
+  return (
+    <div className="tries">
+      <span className="quiet">Try</span>
+      <Suggestions list={tries.filter(t => !practiceOrders.some(o => o.match.test(t.text) && o.there?.(files))).slice(0, 2)} />
+      <button type="button" className="btn" title="Click a part of the page, and it goes into your next message" onClick={() => pointIn(PRACTICE)}>Point at something</button>
+    </div>
+  )
 }
 
 function Blank() {
@@ -126,8 +135,10 @@ function Blank() {
 function GoesTo({ current }: { current?: string }) {
   const text = useData(s => s.drafts.home) ?? ''
   const projects = useData(s => s.projects)
+  const files = useChips('home')
   const named = useMemo(() => [...new Set(understand(text).map(o => o.project))], [text])
-  const ids = named.length ? named : current ? [current] : []
+  const from = files.map(f => f.project).find(Boolean) ?? current
+  const ids = named.length ? named : from ? [from] : []
   const names = ids.map(id => projects.find(p => p.id === id)?.name).join(', ')
   return <span className="meta cut goes" role="status">{names ? 'For ' + names : 'Any project'}</span>
 }
@@ -137,6 +148,7 @@ export function Home() {
   const thinking = useData(s => s.thinking)
   const current = useUi(projectInView)
   const projects = useData(s => s.projects.length)
+  const pointed = useChips('home').some(f => f.part)
   const scroller = useRef<HTMLDivElement>(null)
   const follow = useRef(true)
   useLayoutEffect(() => {
@@ -157,7 +169,7 @@ export function Home() {
         </div>
       )}
       <Tries current={current} />
-      {(projects > 0 || said.length > 0) && <Ask id="home" label="Message the orchestrator" hint={projects > 1 ? 'What should get done, and in which project?' : 'What should get done?'} near={current}
+      {(projects > 0 || said.length > 0) && <Ask id="home" label="Message the orchestrator" hint={pointed ? 'What should happen with it?' : projects > 1 ? 'What should get done, and in which project?' : 'What should get done?'} near={current}
         submit={(text, files) => { follow.current = true; tell(text, files, current) }}>
         <GoesTo current={current ?? (projects === 1 ? data.get().projects[0].id : undefined)} />
       </Ask>}

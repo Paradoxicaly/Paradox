@@ -13,13 +13,18 @@ export interface JobPlan {
   asks?: boolean
   brief: string
   /** `answer` is what you chose, if the order had a question. */
-  codex?: (answer?: number, files?: Attached[]) => Beat[]
-  claude?: (answer?: number, files?: Attached[]) => CliBeat[]
+  codex?: (answer?: number, files?: Attached[], order?: Wish) => Beat[]
+  claude?: (answer?: number, files?: Attached[], order?: Wish) => CliBeat[]
 }
+
+/** What you said, and the files as they are. */
+export interface Wish { goal: string; tree: Tree }
 
 export interface OrderPlan {
   project: string
   match: RegExp
+  /** Only for a part you pointed at. The same script may run again for another part. */
+  fits?: (files: Attached[], wish: Wish) => boolean
   jobs: JobPlan[]
   question?: { text: string; why: string; options: string[] }
   /** Your own files have this already, so nobody has to do it again. */
