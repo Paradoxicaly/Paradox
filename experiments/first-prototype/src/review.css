@@ -1,0 +1,260 @@
+.review-pane {
+  --rv-pad: 16px;
+  --rv-code: 13px;
+  --rv-line: 22px;
+  --rv-file: 40px;
+  --rv-height: 44px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  container: review / inline-size;
+  color: var(--ink);
+  background: var(--canvas);
+  font-size: 13px;
+  line-height: 20px;
+}
+[data-layout=console] .review-pane {
+  --rv-pad: 12px;
+  --rv-code: 12px;
+  --rv-line: 19px;
+  --rv-file: 32px;
+  --rv-height: 36px;
+}
+.review-pane * { box-sizing: border-box }
+.review-pane button {
+  appearance: none;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 0;
+  -webkit-app-region: no-drag;
+}
+.review-pane button:focus-visible,
+.review-pane textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.review-pane svg { width: 15px; height: 15px; stroke-width: 1.65; flex: none }
+.review-pane strong { font-weight: 600 }
+.review-pane .rv-header, .review-pane .rv-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--rv-pad);
+  flex-shrink: 0;
+  gap: 4px;
+  min-width: 0;
+}
+.review-pane .rv-header {
+  height: var(--header, 44px);
+  border-bottom: 1px solid var(--divider);
+  padding-right: 10px;
+  color: var(--secondary);
+}
+.review-pane .rv-header strong { color: var(--ink); font-size: 14px }
+.review-pane .rv-total { margin-left: 4px; font-size: 12px }
+.review-pane .rv-scope { margin-left: auto; padding-right: 6px; font-size: 12px }
+.review-pane .rv-icon {
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--secondary);
+  border-radius: 5px;
+  flex: none;
+}
+.review-pane .rv-icon[aria-pressed=true] { background: var(--sidebar); color: var(--ink) }
+.review-pane .rv-icon:hover, .review-pane .rv-reset:hover { color: var(--ink); background: var(--hover) }
+.review-pane .rv-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 48px 0 8px;
+}
+.review-pane .rv-file { border-bottom: 1px solid var(--divider) }
+.review-pane .rv-filename {
+  width: 100%;
+  min-height: var(--rv-file);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 0 var(--rv-pad) 0 calc(var(--rv-pad) - 2px);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--canvas);
+}
+.review-pane .rv-filename:hover { background: var(--hover) }
+.review-pane .rv-filename svg { width: 14px; color: var(--secondary) }
+.review-pane .rv-filename strong { font: 600 13px/20px var(--mono); letter-spacing: -.22px }
+.review-pane .rv-edited { font-size: 12px; color: var(--secondary) }
+.review-pane .rv-totals {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  color: var(--secondary);
+  font: 12px/18px var(--mono);
+}
+.review-pane .rv-plus, .review-pane .rv-add .rv-sign { color: var(--added) }
+.review-pane .rv-minus, .review-pane .rv-del .rv-sign { color: var(--removed) }
+.review-pane .rv-clip { overflow-x: auto; margin: 0 0 12px var(--rv-pad); overscroll-behavior: contain }
+.review-pane .rv-lines { min-width: 100%; font: var(--rv-code)/var(--rv-line) var(--mono) }
+.review-pane .rv-row {
+  position: relative;
+  display: grid;
+  align-items: start;
+  grid-template-columns: 42px 17px minmax(0, 1fr);
+  min-height: var(--rv-line);
+  padding-right: var(--rv-pad);
+  letter-spacing: -.16px;
+}
+.review-pane .rv-row::before, .review-pane .rv-thread::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  pointer-events: none;
+}
+.review-pane[data-proof=passed] :is(.rv-row, .rv-thread)::before { background: var(--proof) }
+.review-pane[data-proof=stale] :is(.rv-row, .rv-thread)::before { border-left: 3px dashed var(--stale) }
+.review-pane[data-proof=stale] .rv-row.rv-break::before { border-left: 0 }
+.review-pane .rv-add { background: color-mix(in srgb, var(--added) 9%, var(--canvas)) }
+.review-pane .rv-del { background: color-mix(in srgb, var(--removed) 9%, var(--canvas)) }
+[data-theme=dark] .review-pane .rv-add { background: color-mix(in srgb, var(--added) 11%, var(--canvas)) }
+[data-theme=dark] .review-pane .rv-del { background: color-mix(in srgb, var(--removed) 11%, var(--canvas)) }
+.review-pane .rv-number {
+  color: var(--secondary);
+  font-size: 12px;
+  text-align: right;
+  padding: 0 6px 0 4px;
+  position: relative;
+  line-height: var(--rv-line);
+  width: 100%;
+  cursor: pointer;
+}
+.review-pane .rv-number svg { display: none; margin: auto 0 auto auto; color: var(--ink) }
+.review-pane .rv-number:is(:hover, :focus-visible) span { visibility: hidden }
+.review-pane .rv-number:is(:hover, :focus-visible) svg { display: block; position: absolute; inset: 0 6px 0 auto }
+.review-pane .rv-sign { align-self: start; text-align: center; user-select: none }
+.review-pane .rv-source, .review-pane .rv-editor {
+  display: block;
+  appearance: none;
+  font: inherit;
+  letter-spacing: inherit;
+  min-height: var(--rv-line);
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+  padding: 0;
+  cursor: text;
+  color: var(--ink);
+}
+.review-pane .rv-del .rv-source { cursor: pointer }
+.review-pane .rv-source:hover { background: color-mix(in srgb, var(--ink) 5%, transparent) }
+.review-pane .rv-editor {
+  border: 0;
+  margin: 0;
+  border-radius: 2px;
+  background: var(--canvas);
+  outline: 1.5px solid var(--ink);
+  outline-offset: 0;
+}
+.review-pane .rv-raw { width: max-content }
+.review-pane .rv-raw .rv-row { grid-template-columns: 42px 17px auto; min-width: 100% }
+.review-pane .rv-raw .rv-source { white-space: pre }
+.review-pane .rv-raw .rv-editor { min-width: 36ch }
+.review-pane .tok-keyword, .review-pane .tok-bool { font-weight: 600 }
+.review-pane :is(.tok-string, .tok-number, .tok-comment, .tok-typeName) { color: var(--secondary) }
+.review-pane .tok-comment { font-style: italic }
+.review-pane .rv-thread {
+  position: relative;
+  padding: 12px var(--rv-pad);
+  background: var(--sidebar);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+}
+.review-pane .rv-thread textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  min-height: 56px;
+  font: inherit;
+  margin: 6px 0 8px;
+  border: 1px solid var(--divider);
+  background: var(--canvas);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.review-pane .rv-actions { display: flex; gap: 12px; align-items: center; justify-content: flex-end }
+.review-pane .rv-primary {
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 4px 10px;
+  line-height: 19px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.review-pane .rv-primary:disabled { cursor: default; color: var(--secondary); background: var(--hover) }
+.review-pane .rv-primary:focus-visible { outline: 2px solid var(--canvas); outline-offset: -4px }
+.review-pane .rv-saved { display: flex; align-items: start; gap: 4px }
+.review-pane .rv-saved div { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.review-pane .rv-saved p { margin: 0; white-space: pre-wrap }
+.review-pane .rv-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  margin: 12px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.review-pane .rv-note:hover { color: var(--ink) }
+.review-pane .rv-note span { text-decoration: underline; text-underline-offset: 3px }
+.review-pane .rv-note svg:last-child { width: 12px; height: 12px }
+.review-pane .rv-toolbar {
+  min-height: var(--rv-height);
+  justify-content: space-between;
+  color: var(--secondary);
+  border-top: 1px solid var(--divider);
+  font-size: 12px;
+  line-height: 18px;
+}
+.review-pane .rv-reset { display: inline-flex; gap: 5px; padding: 4px 6px; align-items: center; border-radius: 4px; color: var(--ink) }
+[data-layout=console] .review-pane .rv-filename { background: var(--sidebar) }
+[data-layout=console] .review-pane .rv-filename:hover { background: var(--hover) }
+[data-layout=console] .review-pane .rv-clip { margin: 0 }
+[data-layout=console] .review-pane .rv-lines { padding: 5px 0 }
+[data-layout=console] .review-pane .rv-scope { font-family: var(--mono) }
+@container review (max-width: 405px) {
+  .review-pane .rv-row { grid-template-columns: 35px 14px minmax(0, 1fr); padding-right: 6px }
+  .review-pane .rv-clip { margin-left: 8px }
+  .review-pane .rv-lines { font-size: 12px }
+  .review-pane .rv-header { padding-left: 12px }
+  .review-pane .rv-toolbar { padding: 4px 10px }
+}
+@container review (max-width: 300px) {
+  .review-pane .rv-total { display: none }
+}
+.review-pane .rv-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--secondary);
+}
+.review-pane .rv-empty svg { width: 22px; height: 22px }

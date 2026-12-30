@@ -1,0 +1,254 @@
+{
+ "config": {
+  "n": 50000,
+  "variant": "trigram",
+  "extractor": "lezer",
+  "updates": true,
+  "tokenizer": false,
+  "inline": false,
+  "queries": 30,
+  "out": "./experiments/notes/results/index/50000-trigram-0.json",
+  "classes": [
+   "word1_prefix",
+   "words2",
+   "hot_prefix3",
+   "zh",
+   "arabic",
+   "infix_in_word"
+  ]
+ },
+ "runtime": {
+  "node": "26.15.0",
+  "electron": null
+ },
+ "fixture": {
+  "count": 50000,
+  "bytes": 101842537,
+  "avg": 2037,
+  "seed": 42,
+  "v": 2
+ },
+ "machine": {
+  "cpus": 14
+ },
+ "sqlite": {
+  "sqlite": "3.55.0"
+ },
+ "build": {
+  "wall_ms": 46135,
+  "notes_per_s": 1084,
+  "walk_ms": 97,
+  "read_ms": 4708,
+  "extract_ms": 9269,
+  "prep_ms": 69,
+  "sql_ms": 25851,
+  "main_thread_lag": {
+   "p50_ms": 6.3,
+   "p99_ms": 6.3,
+   "max_ms": 7.1
+  },
+  "peak_rss_mb": 190,
+  "rss_before_mb": 29,
+  "extra_peak_rss_mb": 161,
+  "max_rss_mb": 217
+ },
+ "stats": {
+  "notes": 50000,
+  "links": 103231,
+  "tags": 139265,
+  "headings": 199472,
+  "aliases": 50000,
+  "db_bytes": 550477824
+ },
+ "search": {
+  "word1_prefix": {
+   "n": 30,
+   "p50": 16.57,
+   "p95": 31.6,
+   "max": 53.35,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 30,
+   "p50": 25.41,
+   "p95": 65.23,
+   "max": 80.82,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 30,
+   "p50": 27.07,
+   "p95": 34.44,
+   "max": 34.76,
+   "zero_result_pct": 0
+  },
+  "zh": {
+   "n": 30,
+   "p50": 0.03,
+   "p95": 0.12,
+   "max": 5.64,
+   "zero_result_pct": 97
+  },
+  "arabic": {
+   "n": 30,
+   "p50": 3.7,
+   "p95": 7.04,
+   "max": 8.71,
+   "zero_result_pct": 0
+  },
+  "infix_in_word": {
+   "n": 30,
+   "p50": 23.35,
+   "p95": 44.39,
+   "max": 44.88,
+   "zero_result_pct": 0
+  },
+  "palette_title_alias_prefix": {
+   "n": 30,
+   "p50": 5.66,
+   "p95": 10.54,
+   "max": 11.45,
+   "zero_result_pct": 0
+  }
+ },
+ "search_main_thread_lag": {
+  "p50_ms": 6.3,
+  "p99_ms": 6.6,
+  "max_ms": 6.9
+ },
+ "graph": {
+  "backlinks_random": {
+   "n": 200,
+   "p50": 0.07,
+   "p95": 0.11,
+   "max": 0.2,
+   "mean_results": 2.2,
+   "max_results": 23
+  },
+  "backlinks_hubs": {
+   "n": 200,
+   "p50": 0.06,
+   "p95": 0.11,
+   "max": 0.52,
+   "mean_results": 5.4,
+   "max_results": 188
+  },
+  "outgoing": {
+   "n": 200,
+   "p50": 0.04,
+   "p95": 0.05,
+   "max": 0.1,
+   "mean_results": 2.1,
+   "max_results": 8
+  },
+  "unlinked_random": {
+   "n": 100,
+   "p50": 5.79,
+   "p95": 17.04,
+   "max": 24.34,
+   "mean_results": 4.7,
+   "max_results": 50
+  },
+  "unlinked_one_word_titles": {
+   "n": 60,
+   "p50": 2.28,
+   "p95": 2.97,
+   "max": 3.7,
+   "mean_results": 50,
+   "max_results": 50
+  },
+  "tag_notes": {
+   "n": 200,
+   "p50": 0.66,
+   "p95": 0.88,
+   "max": 2.69,
+   "mean_results": 462.9,
+   "max_results": 500
+  },
+  "tag_list": {
+   "n": 30,
+   "p50": 5.64,
+   "p95": 5.78,
+   "max": 6.37
+  }
+ },
+ "updates": {
+  "single_note_change": {
+   "n": 50,
+   "p50": 1.14,
+   "p95": 6.98,
+   "max": 16.79,
+   "visible_in_search": "50/50"
+  },
+  "unit": 100,
+  "batch_changes_ms": {
+   "runs": [
+    126,
+    121,
+    121
+   ],
+   "median": 121.17,
+   "main_thread_lag_max_ms": 6.3
+  },
+  "delete_batch_ms": {
+   "runs": [
+    70,
+    100,
+    71
+   ],
+   "median": 70.92
+  },
+  "rename_batch_index_only_ms": {
+   "runs": [
+    59,
+    73,
+    124
+   ],
+   "median": 73.09
+  },
+  "rename_with_backlink_rewrite_ms": {
+   "n": 20,
+   "p50": 124.67,
+   "p95": 887.15,
+   "max": 887.15,
+   "backlinks_mean": 104.8,
+   "backlinks_max": 423
+  },
+  "integrity": "skipped",
+  "after": {
+   "notes": 49700,
+   "links": 102959,
+   "tags": 138757,
+   "headings": 198293,
+   "aliases": 49700,
+   "db_bytes": 632438616
+  },
+  "files_on_disk": 49700
+ },
+ "optimize_ms": 3462,
+ "search_after_optimize": {
+  "word1_prefix": {
+   "n": 30,
+   "p50": 18.5,
+   "p95": 43.38,
+   "max": 49.47,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 30,
+   "p50": 29.87,
+   "p95": 35.67,
+   "max": 37.22,
+   "zero_result_pct": 0
+  }
+ },
+ "stats_after_optimize": {
+  "notes": 49700,
+  "links": 102959,
+  "tags": 138757,
+  "headings": 198293,
+  "aliases": 49700,
+  "db_bytes": 578330624
+ },
+ "peak_rss_mb": 203
+}

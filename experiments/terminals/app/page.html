@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>terminals</title>
+<link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
+  /* Terminals lie on top of each other in a small window. Each is shifted a little, so that a part of it shows
+     and none is skipped as covered. */
+  .view { position: absolute; background: #000; }
+  .view[hidden] { display: none; }
+</style>
+<script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+<script src="../node_modules/@xterm/addon-webgl/lib/addon-webgl.js"></script>
+<script src="../node_modules/@xterm/addon-unicode11/lib/addon-unicode11.js"></script>
+<script src="../lib/dump.js"></script>
+<script src="../lib/log.js"></script>
+<script src="page.js"></script>

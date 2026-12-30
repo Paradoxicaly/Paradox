@@ -1,0 +1,23 @@
+{
+  "name": "terminal-cost-experiment",
+  "version": "0.0.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "app/main.cjs",
+  "scripts": {
+    "setup": "node bench/setup.mjs",
+    "measure": "node bench/measure.mjs"
+  },
+  "dependencies": {
+    "@xterm/addon-serialize": "0.14.0",
+    "@xterm/addon-unicode11": "0.9.0",
+    "@xterm/addon-webgl": "0.19.0",
+    "@xterm/headless": "6.0.0",
+    "@xterm/xterm": "6.0.0",
+    "node-pty": "1.1.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

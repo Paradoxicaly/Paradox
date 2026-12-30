@@ -1,0 +1,537 @@
+{
+ "runtime": {
+  "node": "24.24.0",
+  "electron": "45.8.2"
+ },
+ "fixture": {
+  "count": 10000,
+  "bytes": 20300410,
+  "avg": 2030,
+  "seed": 42,
+  "v": 2
+ },
+ "accuracy_generated_1000": {
+  "scanner": {
+   "wiki": {
+    "tp": 1867,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "md": {
+    "tp": 286,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "tag": {
+    "tp": 2835,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "heading": {
+    "tp": 4038,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "alias": {
+    "tp": 1000,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   }
+  },
+  "lezer": {
+   "wiki": {
+    "tp": 1867,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "md": {
+    "tp": 286,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "tag": {
+    "tp": 2835,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "heading": {
+    "tp": 4038,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "alias": {
+    "tp": 1000,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   }
+  },
+  "sample_errors": {
+   "scanner": [],
+   "lezer": []
+  }
+ },
+ "cases": [
+  {
+   "name": "fence backticks",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "fence tildes",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "fence of four holds a three-fence",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "unclosed fence runs to the end",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "fence inside list item",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "inline code",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "double-backtick code holding a backtick",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "code span over two lines",
+   "scanner": {
+    "ok": false,
+    "missing": [],
+    "extra": [
+     "w:x"
+    ]
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "indented code block",
+   "scanner": {
+    "ok": false,
+    "missing": [],
+    "extra": [
+     "w:x",
+     "t:t"
+    ]
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "escaped brackets",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "escaped hash",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "escaped backslash then link",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "nested wiki links",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "wiki link inside md link text",
+   "scanner": {
+    "ok": false,
+    "missing": [
+     "m:u.md"
+    ],
+    "extra": []
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "wiki link split over two lines",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "empty wiki link",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "alias, heading, block ref",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "embed",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "md link forms",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "md link with escaped bracket in text",
+   "scanner": {
+    "ok": false,
+    "missing": [
+     "m:u.md"
+    ],
+    "extra": []
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "reference style and footnote",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "tags",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "tag at start of line is not a heading",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "heading forms",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "setext heading",
+   "scanner": {
+    "ok": false,
+    "missing": [
+     "h:1:Title",
+     "h:2:Sub"
+    ],
+    "extra": []
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "heading with link and tag",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "table",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "blockquote and callout",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "html comment",
+   "scanner": {
+    "ok": false,
+    "missing": [],
+    "extra": [
+     "w:x",
+     "t:t"
+    ]
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "html block",
+   "scanner": {
+    "ok": false,
+    "missing": [],
+    "extra": [
+     "w:x",
+     "t:t"
+    ]
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "url fragment, autolink",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "emphasis around link",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "frontmatter lists",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "frontmatter, comma string",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "rule then text is a setext heading, not frontmatter",
+   "scanner": {
+    "ok": false,
+    "missing": [
+     "h:2:tags: [no]"
+    ],
+    "extra": []
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "CRLF and BOM",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": true
+   }
+  },
+  {
+   "name": "lone CR line breaks",
+   "scanner": {
+    "ok": true
+   },
+   "lezer": {
+    "ok": false,
+    "missing": [
+     "h:1:H"
+    ],
+    "extra": [
+     "h:1:H\r[[x]]\r#t"
+    ]
+   }
+  },
+  {
+   "name": "math and dollar",
+   "scanner": {
+    "ok": false,
+    "missing": [],
+    "extra": [
+     "w:1"
+    ]
+   },
+   "lezer": {
+    "ok": false,
+    "missing": [],
+    "extra": [
+     "w:1"
+    ]
+   }
+  }
+ ],
+ "cases_summary": {
+  "total": 38,
+  "scanner_ok": 29,
+  "lezer_ok": 36
+ },
+ "speed": {
+  "scanner": {
+   "notes": 10000,
+   "total_ms_runs": [
+    256,
+    241,
+    241
+   ],
+   "total_ms_median": 241,
+   "per_note_us_p50": 23,
+   "per_note_us_p95": 37
+  },
+  "lezer_parse_only": {
+   "notes": 10000,
+   "total_ms_runs": [
+    1484,
+    1480,
+    1580
+   ],
+   "total_ms_median": 1484,
+   "per_note_us_p50": 189,
+   "per_note_us_p95": 312
+  },
+  "lezer_extract": {
+   "notes": 10000,
+   "total_ms_runs": [
+    1986,
+    1604,
+    1576
+   ],
+   "total_ms_median": 1604,
+   "per_note_us_p50": 148,
+   "per_note_us_p95": 241
+  },
+  "one_note_1MB": {
+   "scanner": {
+    "bytes": 1018408,
+    "ms_median": 13.3
+   },
+   "lezer_extract": {
+    "bytes": 1018408,
+    "ms_median": 85.2
+   }
+  }
+ }
+}

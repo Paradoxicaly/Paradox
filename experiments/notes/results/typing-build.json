@@ -1,0 +1,9 @@
+{
+ "cmRoot": "./prototype",
+ "ext": "./prototype/src/markdown/live.ts",
+ "variants": [
+  "plain",
+  "live"
+ ],
+ "root": "/private/tmp/paradox-experiments/exp-notes/d-build"
+}

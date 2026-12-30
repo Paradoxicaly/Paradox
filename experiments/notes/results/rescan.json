@@ -1,0 +1,134 @@
+{
+ "runtime": {
+  "node": "26.15.0"
+ },
+ "reps": 5,
+ "cost": {
+  "10000": {
+   "readdir_recursive_plus_stat_sync": {
+    "files": 10000,
+    "ms_runs": [
+     67,
+     64,
+     65,
+     62,
+     58
+    ],
+    "ms_median": 64.5,
+    "ms_p95": 67.4,
+    "rss_delta_mb": 38
+   },
+   "manual_walk_stat_sync": {
+    "files": 10000,
+    "ms_runs": [
+     47,
+     47,
+     46,
+     46,
+     51
+    ],
+    "ms_median": 46.6,
+    "ms_p95": 51.2,
+    "rss_delta_mb": 8
+   },
+   "manual_walk_stat_sync_bigint_ns": {
+    "files": 10000,
+    "ms_runs": [
+     51,
+     52,
+     52,
+     50,
+     48
+    ],
+    "ms_median": 51.1,
+    "ms_p95": 52.2,
+    "rss_delta_mb": 9
+   },
+   "manual_walk_async_stat_x64": {
+    "files": 10000,
+    "ms_runs": [
+     63,
+     66,
+     66,
+     66,
+     61
+    ],
+    "ms_median": 65.6,
+    "ms_p95": 66.3,
+    "rss_delta_mb": 11
+   },
+   "diff_two_maps_ms_median": 0.6,
+   "read_and_sha1_every_file_ms_median": 208.1
+  },
+  "50000": {
+   "readdir_recursive_plus_stat_sync": {
+    "files": 50000,
+    "ms_runs": [
+     249,
+     264,
+     258,
+     249,
+     248
+    ],
+    "ms_median": 249,
+    "ms_p95": 263.8,
+    "rss_delta_mb": 33
+   },
+   "manual_walk_stat_sync": {
+    "files": 50000,
+    "ms_runs": [
+     205,
+     198,
+     209,
+     214,
+     188
+    ],
+    "ms_median": 205.1,
+    "ms_p95": 213.9,
+    "rss_delta_mb": 36
+   },
+   "manual_walk_stat_sync_bigint_ns": {
+    "files": 50000,
+    "ms_runs": [
+     203,
+     199,
+     207,
+     196,
+     205
+    ],
+    "ms_median": 202.8,
+    "ms_p95": 207.1,
+    "rss_delta_mb": -12
+   },
+   "manual_walk_async_stat_x64": {
+    "files": 50000,
+    "ms_runs": [
+     299,
+     299,
+     298,
+     295,
+     291
+    ],
+    "ms_median": 298.3,
+    "ms_p95": 299.2,
+    "rss_delta_mb": 2
+   },
+   "diff_two_maps_ms_median": 2.2,
+   "read_and_sha1_every_file_ms_median": 1289.7
+  }
+ },
+ "detection": {
+  "edit_changes_size": "50/50 detected",
+  "edit_same_size_new_mtime": "50/50 detected",
+  "edit_same_size_mtime_restored_to_the_millisecond": "50/50 detected (content really changed; a JS Date drops the sub-millisecond part)",
+  "edit_same_size_mtime_restored_exact": "0/50 detected (content really changed; timestamp put back with touch -r)",
+  "touch_only": "50/50 reported changed (content is identical: needs a hash to dismiss)",
+  "atomic_replace_by_rename_same_bytes": "50/50 reported changed; inode kept in 0/50",
+  "rename_same_folder": "50/50 new path seen, 50/50 old path gone; inode links old to new in 50/50",
+  "copy_new_file": "50/50 seen as new",
+  "delete": "50/50 seen as deleted",
+  "extra_changed_not_in_any_class": 0,
+  "back_to_back_same_size_writes_with_equal_mtime_ns": "0/2000",
+  "back_to_back_same_size_writes_with_equal_mtimeMs_float": "0/2000"
+ }
+}

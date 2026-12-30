@@ -1,0 +1,1044 @@
+{
+ "perf": {
+  "2 KB": {
+   "bytes": 3393,
+   "naive_open_ms": 0.01,
+   "layer_open_ms": 0.04,
+   "naive_save_ms": 0.01,
+   "layer_save_ms": 0.02
+  },
+  "100 KB": {
+   "bytes": 106999,
+   "naive_open_ms": 0.18,
+   "layer_open_ms": 0.6,
+   "naive_save_ms": 0.15,
+   "layer_save_ms": 0.71
+  },
+  "1024 KB": {
+   "bytes": 1088873,
+   "naive_open_ms": 1.71,
+   "layer_open_ms": 5.84,
+   "naive_save_ms": 1.35,
+   "layer_save_ms": 5.7
+  }
+ },
+ "runtime": {
+  "node": "26.15.0",
+  "electron": null
+ },
+ "seed": 3,
+ "files": 1000,
+ "categories": [
+  "lf",
+  "crlf",
+  "mixed_lf_crlf",
+  "lone_cr",
+  "mixed_all_three",
+  "bom_lf",
+  "bom_crlf",
+  "no_final_newline",
+  "no_final_newline_crlf",
+  "many_trailing_blank_lines",
+  "tabs",
+  "trailing_spaces",
+  "emoji_zwj_flags",
+  "rtl_and_bidi_marks",
+  "invalid_stray_continuation",
+  "invalid_truncated_at_end",
+  "invalid_overlong_ff_fe",
+  "invalid_cesu_surrogate",
+  "latin1_bytes",
+  "utf16le_with_bom",
+  "line_separators_u2028_nel",
+  "nul_and_controls",
+  "tiny_files",
+  "one_long_line",
+  "combining_nfd_jamo",
+  "realistic_crlf_notes"
+ ],
+ "per_category_count": 40,
+ "summary": {
+  "naive_fs_utf8": {
+   "files": 1000,
+   "roundtrip": 488,
+   "edit_one_transaction": 489,
+   "edit_sequential": 489,
+   "undo_restores": 488,
+   "edits_skipped_lossy": 228,
+   "categories_with_any_failure": [
+    "crlf",
+    "mixed_lf_crlf",
+    "lone_cr",
+    "mixed_all_three",
+    "bom_crlf",
+    "no_final_newline_crlf",
+    "invalid_stray_continuation",
+    "invalid_truncated_at_end",
+    "invalid_overlong_ff_fe",
+    "invalid_cesu_surrogate",
+    "latin1_bytes",
+    "utf16le_with_bom",
+    "tiny_files",
+    "realistic_crlf_notes"
+   ]
+  },
+  "naive_textdecoder": {
+   "files": 1000,
+   "roundtrip": 442,
+   "edit_one_transaction": 446,
+   "edit_sequential": 446,
+   "undo_restores": 442,
+   "edits_skipped_lossy": 228,
+   "categories_with_any_failure": [
+    "crlf",
+    "mixed_lf_crlf",
+    "lone_cr",
+    "mixed_all_three",
+    "bom_lf",
+    "bom_crlf",
+    "no_final_newline_crlf",
+    "invalid_stray_continuation",
+    "invalid_truncated_at_end",
+    "invalid_overlong_ff_fe",
+    "invalid_cesu_surrogate",
+    "latin1_bytes",
+    "utf16le_with_bom",
+    "tiny_files",
+    "realistic_crlf_notes"
+   ]
+  },
+  "lineSeparator_LF_only": {
+   "files": 1000,
+   "roundtrip": 772,
+   "edit_one_transaction": 772,
+   "edit_sequential": 772,
+   "undo_restores": 772,
+   "edits_skipped_lossy": 228,
+   "categories_with_any_failure": [
+    "invalid_stray_continuation",
+    "invalid_truncated_at_end",
+    "invalid_overlong_ff_fe",
+    "invalid_cesu_surrogate",
+    "latin1_bytes",
+    "utf16le_with_bom"
+   ]
+  },
+  "layer": {
+   "files": 1000,
+   "roundtrip": 1000,
+   "edit_one_transaction": 1000,
+   "edit_sequential": 1000,
+   "undo_restores": 1000,
+   "edits_skipped_lossy": 0,
+   "categories_with_any_failure": []
+  }
+ },
+ "per_category": {
+  "naive_fs_utf8": {
+   "lf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_lf_crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "lone_cr": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_all_three": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "bom_lf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "bom_crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline_crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "many_trailing_blank_lines": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "tabs": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "trailing_spaces": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "emoji_zwj_flags": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "rtl_and_bidi_marks": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "invalid_stray_continuation": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_truncated_at_end": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_overlong_ff_fe": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_cesu_surrogate": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "latin1_bytes": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "utf16le_with_bom": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "line_separators_u2028_nel": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "nul_and_controls": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "tiny_files": {
+    "files": 38,
+    "roundtrip": 26,
+    "edit_one_transaction": 27,
+    "edit_sequential": 27,
+    "undo_restores": 26,
+    "edits_skipped_lossy": 0
+   },
+   "one_long_line": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "combining_nfd_jamo": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "realistic_crlf_notes": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   }
+  },
+  "naive_textdecoder": {
+   "lf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_lf_crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "lone_cr": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_all_three": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "bom_lf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "bom_crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline_crlf": {
+    "files": 39,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   },
+   "many_trailing_blank_lines": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "tabs": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "trailing_spaces": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "emoji_zwj_flags": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "rtl_and_bidi_marks": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "invalid_stray_continuation": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_truncated_at_end": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_overlong_ff_fe": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_cesu_surrogate": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "latin1_bytes": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "utf16le_with_bom": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "line_separators_u2028_nel": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "nul_and_controls": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "tiny_files": {
+    "files": 38,
+    "roundtrip": 19,
+    "edit_one_transaction": 23,
+    "edit_sequential": 23,
+    "undo_restores": 19,
+    "edits_skipped_lossy": 0
+   },
+   "one_long_line": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "combining_nfd_jamo": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "realistic_crlf_notes": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 0
+   }
+  },
+  "lineSeparator_LF_only": {
+   "lf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_lf_crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "lone_cr": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_all_three": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "bom_lf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "bom_crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline_crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "many_trailing_blank_lines": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "tabs": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "trailing_spaces": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "emoji_zwj_flags": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "rtl_and_bidi_marks": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "invalid_stray_continuation": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_truncated_at_end": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_overlong_ff_fe": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "invalid_cesu_surrogate": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "latin1_bytes": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "utf16le_with_bom": {
+    "files": 38,
+    "roundtrip": 0,
+    "edit_one_transaction": 0,
+    "edit_sequential": 0,
+    "undo_restores": 0,
+    "edits_skipped_lossy": 38
+   },
+   "line_separators_u2028_nel": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "nul_and_controls": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "tiny_files": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "one_long_line": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "combining_nfd_jamo": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "realistic_crlf_notes": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   }
+  },
+  "layer": {
+   "lf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_lf_crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "lone_cr": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "mixed_all_three": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "bom_lf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "bom_crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "no_final_newline_crlf": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "many_trailing_blank_lines": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "tabs": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "trailing_spaces": {
+    "files": 39,
+    "roundtrip": 39,
+    "edit_one_transaction": 39,
+    "edit_sequential": 39,
+    "undo_restores": 39,
+    "edits_skipped_lossy": 0
+   },
+   "emoji_zwj_flags": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "rtl_and_bidi_marks": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "invalid_stray_continuation": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "invalid_truncated_at_end": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "invalid_overlong_ff_fe": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "invalid_cesu_surrogate": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "latin1_bytes": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "utf16le_with_bom": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "line_separators_u2028_nel": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "nul_and_controls": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "tiny_files": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "one_long_line": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "combining_nfd_jamo": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   },
+   "realistic_crlf_notes": {
+    "files": 38,
+    "roundtrip": 38,
+    "edit_one_transaction": 38,
+    "edit_sequential": 38,
+    "undo_restores": 38,
+    "edits_skipped_lossy": 0
+   }
+  }
+ },
+ "first_failure_examples": {
+  "naive_fs_utf8/crlf": "no-edit round trip differs at byte 3 (file 1, 724 bytes -> 712)",
+  "naive_fs_utf8/crlf/edit": "edit changed bytes outside it (file 1)",
+  "naive_fs_utf8/mixed_lf_crlf": "no-edit round trip differs at byte 3 (file 2, 1329 bytes -> 1321)",
+  "naive_fs_utf8/mixed_lf_crlf/edit": "edit changed bytes outside it (file 2)",
+  "naive_fs_utf8/lone_cr": "no-edit round trip differs at byte 3 (file 3, 617 bytes -> 617)",
+  "naive_fs_utf8/lone_cr/edit": "edit changed bytes outside it (file 3)",
+  "naive_fs_utf8/mixed_all_three": "no-edit round trip differs at byte 3 (file 4, 1071 bytes -> 1064)",
+  "naive_fs_utf8/mixed_all_three/edit": "edit changed bytes outside it (file 4)",
+  "naive_fs_utf8/bom_crlf": "no-edit round trip differs at byte 6 (file 6, 1886 bytes -> 1860)",
+  "naive_fs_utf8/bom_crlf/edit": "edit changed bytes outside it (file 6)",
+  "naive_fs_utf8/no_final_newline_crlf": "no-edit round trip differs at byte 3 (file 8, 1483 bytes -> 1456)",
+  "naive_fs_utf8/no_final_newline_crlf/edit": "edit changed bytes outside it (file 8)",
+  "naive_fs_utf8/invalid_stray_continuation": "no-edit round trip differs at byte 304 (file 14, 1088 bytes -> 1094)",
+  "naive_fs_utf8/invalid_truncated_at_end": "no-edit round trip differs at byte 1780 (file 15, 1782 bytes -> 1783)",
+  "naive_fs_utf8/invalid_overlong_ff_fe": "no-edit round trip differs at byte 349 (file 16, 931 bytes -> 939)",
+  "naive_fs_utf8/invalid_cesu_surrogate": "no-edit round trip differs at byte 247 (file 17, 1507 bytes -> 1519)",
+  "naive_fs_utf8/latin1_bytes": "no-edit round trip differs at byte 43 (file 18, 1823 bytes -> 1827)",
+  "naive_fs_utf8/utf16le_with_bom": "no-edit round trip differs at byte 0 (file 19, 802 bytes -> 806)",
+  "naive_fs_utf8/tiny_files": "no-edit round trip differs at byte 0 (file 22, 1 bytes -> 1)",
+  "naive_fs_utf8/tiny_files/edit": "edit changed bytes outside it (file 22)",
+  "naive_fs_utf8/realistic_crlf_notes": "no-edit round trip differs at byte 6 (file 25, 777 bytes -> 751)",
+  "naive_fs_utf8/realistic_crlf_notes/edit": "edit changed bytes outside it (file 25)",
+  "naive_textdecoder/crlf": "no-edit round trip differs at byte 3 (file 1, 724 bytes -> 712)",
+  "naive_textdecoder/crlf/edit": "edit changed bytes outside it (file 1)",
+  "naive_textdecoder/mixed_lf_crlf": "no-edit round trip differs at byte 3 (file 2, 1329 bytes -> 1321)",
+  "naive_textdecoder/mixed_lf_crlf/edit": "edit changed bytes outside it (file 2)",
+  "naive_textdecoder/lone_cr": "no-edit round trip differs at byte 3 (file 3, 617 bytes -> 617)",
+  "naive_textdecoder/lone_cr/edit": "edit changed bytes outside it (file 3)",
+  "naive_textdecoder/mixed_all_three": "no-edit round trip differs at byte 3 (file 4, 1071 bytes -> 1064)",
+  "naive_textdecoder/mixed_all_three/edit": "edit changed bytes outside it (file 4)",
+  "naive_textdecoder/bom_lf": "no-edit round trip differs at byte 0 (file 5, 1161 bytes -> 1158)",
+  "naive_textdecoder/bom_lf/edit": "edit changed bytes outside it (file 5)",
+  "naive_textdecoder/bom_crlf": "no-edit round trip differs at byte 0 (file 6, 1886 bytes -> 1857)",
+  "naive_textdecoder/bom_crlf/edit": "edit changed bytes outside it (file 6)",
+  "naive_textdecoder/no_final_newline_crlf": "no-edit round trip differs at byte 3 (file 8, 1483 bytes -> 1456)",
+  "naive_textdecoder/no_final_newline_crlf/edit": "edit changed bytes outside it (file 8)",
+  "naive_textdecoder/invalid_stray_continuation": "no-edit round trip differs at byte 304 (file 14, 1088 bytes -> 1094)",
+  "naive_textdecoder/invalid_truncated_at_end": "no-edit round trip differs at byte 1780 (file 15, 1782 bytes -> 1783)",
+  "naive_textdecoder/invalid_overlong_ff_fe": "no-edit round trip differs at byte 349 (file 16, 931 bytes -> 939)",
+  "naive_textdecoder/invalid_cesu_surrogate": "no-edit round trip differs at byte 247 (file 17, 1507 bytes -> 1519)",
+  "naive_textdecoder/latin1_bytes": "no-edit round trip differs at byte 43 (file 18, 1823 bytes -> 1827)",
+  "naive_textdecoder/utf16le_with_bom": "no-edit round trip differs at byte 0 (file 19, 802 bytes -> 806)",
+  "naive_textdecoder/tiny_files": "no-edit round trip differs at byte 0 (file 22, 1 bytes -> 1)",
+  "naive_textdecoder/realistic_crlf_notes": "no-edit round trip differs at byte 0 (file 25, 777 bytes -> 748)",
+  "naive_textdecoder/realistic_crlf_notes/edit": "edit changed bytes outside it (file 25)",
+  "naive_textdecoder/tiny_files/edit": "edit changed bytes outside it (file 48)",
+  "lineSeparator_LF_only/invalid_stray_continuation": "no-edit round trip differs at byte 304 (file 14, 1088 bytes -> 1094)",
+  "lineSeparator_LF_only/invalid_truncated_at_end": "no-edit round trip differs at byte 1780 (file 15, 1782 bytes -> 1783)",
+  "lineSeparator_LF_only/invalid_overlong_ff_fe": "no-edit round trip differs at byte 349 (file 16, 931 bytes -> 939)",
+  "lineSeparator_LF_only/invalid_cesu_surrogate": "no-edit round trip differs at byte 247 (file 17, 1507 bytes -> 1519)",
+  "lineSeparator_LF_only/latin1_bytes": "no-edit round trip differs at byte 43 (file 18, 1823 bytes -> 1827)",
+  "lineSeparator_LF_only/utf16le_with_bom": "no-edit round trip differs at byte 0 (file 19, 802 bytes -> 806)"
+ },
+ "parser_effect_of_kept_CR": {
+  "crlf_files": 77,
+  "parse_tree_differs": 49,
+  "node_types_that_differ": {
+   "Table": 49,
+   "TableHeader": 49,
+   "TableDelimiter": 49,
+   "TableCell": 49,
+   "TableRow": 49,
+   "Paragraph": 19
+  }
+ }
+}

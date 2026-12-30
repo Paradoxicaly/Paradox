@@ -1,0 +1,56 @@
+{
+ "config": {
+  "n": 1000,
+  "variant": "u61cjk_p23",
+  "extractor": "lezer",
+  "updates": false,
+  "tokenizer": false,
+  "inline": true,
+  "queries": 60,
+  "out": "./experiments/notes/results/index/1000-u61cjk_p23-1.json"
+ },
+ "runtime": {
+  "node": "26.15.0",
+  "electron": null
+ },
+ "fixture": {
+  "count": 1000,
+  "bytes": 2067311,
+  "avg": 2067,
+  "seed": 42,
+  "v": 2
+ },
+ "machine": {
+  "cpus": 14
+ },
+ "sqlite": {
+  "sqlite": "3.55.0"
+ },
+ "build": {
+  "wall_ms": 490,
+  "notes_per_s": 2039,
+  "walk_ms": 1,
+  "read_ms": 31,
+  "extract_ms": 202,
+  "prep_ms": 7,
+  "sql_ms": 223,
+  "main_thread_lag": {
+   "p50_ms": 0,
+   "p99_ms": 0,
+   "max_ms": 0
+  },
+  "peak_rss_mb": 19,
+  "rss_before_mb": 19,
+  "extra_peak_rss_mb": 0,
+  "max_rss_mb": 77
+ },
+ "stats": {
+  "notes": 1000,
+  "links": 2153,
+  "tags": 2835,
+  "headings": 4038,
+  "aliases": 1000,
+  "db_bytes": 7069696
+ },
+ "inline": true
+}

@@ -1,0 +1,790 @@
+{
+ "when": "2026-12-26T18:03:25.438Z",
+ "host": {
+  "cpus": 14,
+  "model": "Apple M3 Max",
+  "node": "v26.15.0",
+  "git": "git version 2.55.0",
+  "os": "25.6.0",
+  "fs": "APFS (scratch under /private/tmp)"
+ },
+ "reps": 3,
+ "tests": {
+  "exit": 0,
+  "pass": 23,
+  "fail": 0,
+  "seconds": 31.122
+ },
+ "situations": [
+  {
+   "id": "create",
+   "situation": "Create from new branch, existing branch, commit",
+   "git": "works; refuses a branch already checked out elsewhere",
+   "paradox": "journal, add, copy includes",
+   "pass": true
+  },
+  {
+   "id": "include",
+   "situation": ".worktreeinclude",
+   "git": "no such feature",
+   "paradox": "ls-files -o -i --exclude-from, then check-ignore; copy with clonefile, skip symlinks, never overwrite",
+   "pass": true
+  },
+  {
+   "id": "kill",
+   "situation": "git worktree add killed (SIGKILL to process group) at 3/20/50/120/300 ms in a 3,000-file repo",
+   "git": "Early kill: nothing. Mid-checkout: half-filled folder, admin dir locked \"initializing\", new branch left behind, index.lock in admin dir; `worktree remove` and `prune` both refuse a locked entry",
+   "paradox": "journal written first; recover() deletes folder + admin dir + the branch it created (only if still at the start commit); retry succeeds; fsck clean",
+   "pass": true,
+   "detail": [
+    {
+     "killAfterMs": 3,
+     "before": {
+      "dir": false,
+      "admin": false,
+      "locked": null,
+      "branch": false,
+      "list": 1
+     }
+    },
+    {
+     "killAfterMs": 20,
+     "before": {
+      "dir": true,
+      "admin": true,
+      "locked": "initializing",
+      "branch": true,
+      "list": 3
+     }
+    },
+    {
+     "killAfterMs": 50,
+     "before": {
+      "dir": true,
+      "admin": true,
+      "locked": "initializing",
+      "branch": true,
+      "list": 4
+     }
+    },
+    {
+     "killAfterMs": 120,
+     "before": {
+      "dir": true,
+      "admin": true,
+      "locked": "initializing",
+      "branch": true,
+      "list": 5
+     }
+    },
+    {
+     "killAfterMs": 300,
+     "before": {
+      "dir": true,
+      "admin": true,
+      "locked": "initializing",
+      "branch": true,
+      "list": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "term",
+   "situation": "git worktree add receives SIGTERM mid-checkout",
+   "git": "observed: {\"dir\":false,\"admin\":false,\"branch\":true}",
+   "paradox": "recover() handles whatever is left",
+   "pass": true
+  },
+  {
+   "id": "lock",
+   "situation": "Leftover index.lock (main repo and inside a linked worktree)",
+   "git": "every command that writes the index fails with \"Unable to create index.lock: File exists\"; Git never clears it",
+   "paradox": "remove only if older than 10 s and no git process has its cwd in the repo or any worktree",
+   "pass": true
+  },
+  {
+   "id": "concurrent",
+   "situation": "Ten `worktree add -b` at once (3 rounds, 2,000-file repo)",
+   "git": "failures per round of 10 with plain git: [0,0,0]; same branch name from 10 callers: 1 wins, the rest fail",
+   "paradox": "create() retries on *.lock for up to 20 tries; failures per round via module: [0,0,0]",
+   "pass": true
+  },
+  {
+   "id": "deleted",
+   "situation": "Folder deleted by hand",
+   "git": "`worktree list` marks it prunable; nothing is repaired; uncommitted and ignored files are gone for good",
+   "paradox": "recover() re-adds from the branch; commits intact; warns that uncommitted files are lost",
+   "pass": true
+  },
+  {
+   "id": "moved",
+   "situation": "Worktree folder moved by hand",
+   "git": "works from inside, but the main repo still lists the old path as prunable; a later `prune` drops its metadata",
+   "paradox": "`worktree repair <new path>` after finding the folder by its .git file; uncommitted file kept",
+   "pass": true
+  },
+  {
+   "id": "mainmoved",
+   "situation": "Main repository moved",
+   "git": "every worktree fails (\"not a git repository\"); the main repo still lists them",
+   "paradox": "`worktree repair <each path>` from the new location; uncommitted file kept",
+   "pass": true
+  },
+  {
+   "id": "branch",
+   "situation": "Branch deleted / renamed / checked out elsewhere",
+   "git": "`branch -D` and a second checkout are refused; rename is followed by every worktree; `update-ref -d` silently leaves an unborn branch with all files staged",
+   "paradox": "create() surfaces git's refusal (never --force); remove() refuses branch-missing; recover() recreates the branch from the worktree HEAD reflog",
+   "pass": true
+  },
+  {
+   "id": "locked",
+   "situation": "Locked worktree (also with folder gone)",
+   "git": "`remove` refuses; `prune` keeps it; `remove -f -f` would delete it",
+   "paradox": "remove() refuses (locked); recover() leaves it alone",
+   "pass": true
+  },
+  {
+   "id": "stash",
+   "situation": "Stash made in the worktree",
+   "git": "refs/stash is shared by all worktrees: it survives `worktree remove` and can be applied in the main checkout",
+   "paradox": "reported as a note, not a block",
+   "pass": true
+  },
+  {
+   "id": "hostile",
+   "situation": "Hostile repository (hooks, fsmonitor, filters, textconv, external diff, gpg)",
+   "git": "see hostile-matrix.json",
+   "paradox": "neutral flags + per-filter overrides, or a separate git dir for reads",
+   "pass": true
+  },
+  {
+   "id": "rm-uncommitted",
+   "situation": "Remove with edited tracked file",
+   "git": "refuses: fatal: '/private/tmp/paradox-experiments/exp-repos/worktrees/rm-uncommitt",
+   "paradox": "refused (uncommitted); with the check disabled the call deletes it",
+   "pass": true
+  },
+  {
+   "id": "rm-untracked",
+   "situation": "Remove with untracked file",
+   "git": "refuses: fatal: '/private/tmp/paradox-experiments/exp-repos/worktrees/rm-untracked",
+   "paradox": "refused (untracked); with the check disabled the call deletes it",
+   "pass": true
+  },
+  {
+   "id": "rm-ignored-changed",
+   "situation": "Remove with new .env and secrets/ (ignored)",
+   "git": "removes without complaint",
+   "paradox": "refused (ignored-changed); with the check disabled the call deletes it",
+   "pass": true
+  },
+  {
+   "id": "rm-unique-commits",
+   "situation": "Remove with commit on a detached HEAD",
+   "git": "removes without complaint",
+   "paradox": "refused (unique-commits); with the check disabled the call deletes it",
+   "pass": true
+  },
+  {
+   "id": "rm-unique-commits-branch",
+   "situation": "Remove with commit on a branch that removal also deletes",
+   "git": "removes without complaint",
+   "paradox": "refused (unique-commits); with the check disabled the call deletes it",
+   "pass": true
+  },
+  {
+   "id": "rm-process",
+   "situation": "Remove with a running process whose cwd is inside",
+   "git": "removes without complaint",
+   "paradox": "refused (process); with the check disabled the call deletes it",
+   "pass": true
+  },
+  {
+   "id": "rm-locked",
+   "situation": "Remove with locked worktree",
+   "git": "refuses: fatal: cannot remove a locked working tree;",
+   "paradox": "refused (locked); with the check disabled the call deletes it",
+   "pass": true
+  }
+ ],
+ "mutation": [
+  {
+   "check": "(control: nothing disabled)",
+   "exit": 0,
+   "expected": "pass (0)"
+  },
+  {
+   "check": "uncommitted",
+   "disabled": "uncommitted,git-own-check",
+   "exit": 1,
+   "testFailsWithoutCheck": true
+  },
+  {
+   "check": "untracked",
+   "disabled": "untracked,git-own-check",
+   "exit": 1,
+   "testFailsWithoutCheck": true
+  },
+  {
+   "check": "ignored-changed",
+   "disabled": "ignored-changed",
+   "exit": 1,
+   "testFailsWithoutCheck": true
+  },
+  {
+   "check": "unique-commits",
+   "disabled": "unique-commits",
+   "exit": 1,
+   "testFailsWithoutCheck": true
+  },
+  {
+   "check": "unique-commits-branch",
+   "disabled": "unique-commits",
+   "exit": 1,
+   "testFailsWithoutCheck": true
+  },
+  {
+   "check": "process",
+   "disabled": "process",
+   "exit": 1,
+   "testFailsWithoutCheck": true
+  },
+  {
+   "check": "locked",
+   "disabled": "locked",
+   "exit": 1,
+   "testFailsWithoutCheck": true
+  }
+ ],
+ "readiness": {
+  "5000": {
+   "files": 5000,
+   "nodeModulesFiles": 20000,
+   "add": {
+    "n": 3,
+    "median": 578.4,
+    "p95": 653.9,
+    "min": 560,
+    "max": 653.9,
+    "raw": [
+     653.9,
+     560,
+     578.4
+    ]
+   },
+   "createEnvOnly": {
+    "n": 3,
+    "median": 629.6,
+    "p95": 711.2,
+    "min": 611.2,
+    "max": 711.2,
+    "raw": [
+     711.2,
+     611.2,
+     629.6
+    ]
+   },
+   "includeScan": {
+    "n": 3,
+    "median": 35.5,
+    "p95": 36.8,
+    "min": 32.9,
+    "max": 36.8,
+    "raw": [
+     35.5,
+     32.9,
+     36.8
+    ]
+   },
+   "inspectClean": {
+    "n": 3,
+    "median": 352.5,
+    "p95": 355.7,
+    "min": 261.6,
+    "max": 355.7,
+    "raw": [
+     355.7,
+     352.5,
+     261.6
+    ]
+   },
+   "removeClean": {
+    "n": 3,
+    "median": 758.1,
+    "p95": 761.7,
+    "min": 616.2,
+    "max": 761.7,
+    "raw": [
+     761.7,
+     758.1,
+     616.2
+    ]
+   },
+   "depCopy": {
+    "cp -R": {
+     "n": 3,
+     "median": 5619.3,
+     "p95": 6800.5,
+     "min": 5403.5,
+     "max": 6800.5,
+     "raw": [
+      5403.5,
+      5619.3,
+      6800.5
+     ]
+    },
+    "cp -cR (APFS clone)": {
+     "n": 3,
+     "median": 4470.4,
+     "p95": 4600.7,
+     "min": 3510.5,
+     "max": 4600.7,
+     "raw": [
+      3510.5,
+      4470.4,
+      4600.7
+     ]
+    },
+    "node copyFile FICLONE per file": {
+     "n": 3,
+     "median": 2510,
+     "p95": 3042.1,
+     "min": 2473.7,
+     "max": 3042.1,
+     "raw": [
+      3042.1,
+      2510,
+      2473.7
+     ]
+    }
+   },
+   "cloneVsCopy": {
+    "plainCopyKB": 87304,
+    "cloneKB": 19724,
+    "note": "df delta, noisy when the machine is busy"
+   },
+   "readyWithNodeModules": {
+    "n": 3,
+    "median": 3361.2,
+    "p95": 3747.4,
+    "min": 3350.6,
+    "max": 3747.4,
+    "raw": [
+     3747.4,
+     3361.2,
+     3350.6
+    ]
+   }
+  },
+  "25000": {
+   "files": 25000,
+   "nodeModulesFiles": 20000,
+   "add": {
+    "n": 3,
+    "median": 2933.3,
+    "p95": 6016,
+    "min": 2842.2,
+    "max": 6016,
+    "raw": [
+     6016,
+     2933.3,
+     2842.2
+    ]
+   },
+   "createEnvOnly": {
+    "n": 3,
+    "median": 2996.3,
+    "p95": 6174.6,
+    "min": 2911.2,
+    "max": 6174.6,
+    "raw": [
+     6174.6,
+     2996.3,
+     2911.2
+    ]
+   },
+   "includeScan": {
+    "n": 3,
+    "median": 46.6,
+    "p95": 61,
+    "min": 43,
+    "max": 61,
+    "raw": [
+     61,
+     43,
+     46.6
+    ]
+   },
+   "inspectClean": {
+    "n": 3,
+    "median": 363.5,
+    "p95": 710.2,
+    "min": 331.6,
+    "max": 710.2,
+    "raw": [
+     710.2,
+     363.5,
+     331.6
+    ]
+   },
+   "removeClean": {
+    "n": 3,
+    "median": 2033.6,
+    "p95": 2196.4,
+    "min": 1824,
+    "max": 2196.4,
+    "raw": [
+     2196.4,
+     2033.6,
+     1824
+    ]
+   },
+   "depCopy": {
+    "cp -R": {
+     "n": 3,
+     "median": 6135.6,
+     "p95": 6736.7,
+     "min": 5855,
+     "max": 6736.7,
+     "raw": [
+      6736.7,
+      6135.6,
+      5855
+     ]
+    },
+    "cp -cR (APFS clone)": {
+     "n": 3,
+     "median": 3378,
+     "p95": 3463.2,
+     "min": 3273.9,
+     "max": 3463.2,
+     "raw": [
+      3273.9,
+      3378,
+      3463.2
+     ]
+    },
+    "node copyFile FICLONE per file": {
+     "n": 3,
+     "median": 3202.5,
+     "p95": 4986.3,
+     "min": 3202.2,
+     "max": 4986.3,
+     "raw": [
+      3202.5,
+      4986.3,
+      3202.2
+     ]
+    }
+   },
+   "cloneVsCopy": {
+    "plainCopyKB": 160196,
+    "cloneKB": 56076,
+    "note": "df delta, noisy when the machine is busy"
+   },
+   "readyWithNodeModules": {
+    "n": 3,
+    "median": 6354.3,
+    "p95": 8011.8,
+    "min": 6306.4,
+    "max": 8011.8,
+    "raw": [
+     8011.8,
+     6354.3,
+     6306.4
+    ]
+   }
+  }
+ },
+ "tenAtOnce": {
+  "files": 5000,
+  "waves": [
+   {
+    "ms": 2673,
+    "failures": 0
+   },
+   {
+    "ms": 2738,
+    "failures": 0
+   },
+   {
+    "ms": 2796,
+    "failures": 0
+   }
+  ],
+  "msStats": {
+   "n": 3,
+   "median": 2738,
+   "p95": 2796,
+   "min": 2673,
+   "max": 2796,
+   "raw": [
+    2673,
+    2738,
+    2796
+   ]
+  },
+  "singleCreateMs": {
+   "n": 3,
+   "median": 631.7,
+   "p95": 680.1,
+   "min": 608,
+   "max": 680.1,
+   "raw": [
+    680.1,
+    631.7,
+    608
+   ]
+  }
+ },
+ "hostile": [
+  {
+   "command": "status --porcelain=v2",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor",
+    "hook-post-index-change"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "diff --raw",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "diff (patch)",
+   "none": [
+    "diff-driver",
+    "diff-external",
+    "filter-clean",
+    "filter-process",
+    "filter-smudge",
+    "fsmonitor"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "diff-driver",
+    "diff-external",
+    "filter-clean",
+    "filter-process",
+    "filter-smudge"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [
+    "diff-driver",
+    "diff-external"
+   ],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "diff --no-ext-diff --no-textconv",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "diff-files -p",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "diff-index --raw HEAD",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "ls-files -o -m",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "log -1 -p",
+   "none": [
+    "textconv"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "textconv"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [
+    "textconv"
+   ],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "log -1 -p --no-textconv --no-ext-diff",
+   "none": [],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "snapshot: read-tree + add -A + write-tree (own index)",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor",
+    "hook-post-index-change"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": [],
+   "separate git dir exit": 0
+  },
+  {
+   "command": "update-ref",
+   "none": [
+    "hook-reference-transaction"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": null
+  },
+  {
+   "command": "commit -m (hooks, gpg)",
+   "none": [
+    "filter-clean",
+    "filter-process",
+    "fsmonitor",
+    "gpg",
+    "hook-post-index-change",
+    "hook-pre-commit"
+   ],
+   "none exit": 128,
+   "hooksPath+fsmonitor off": [
+    "filter-clean",
+    "filter-process",
+    "gpg"
+   ],
+   "hooksPath+fsmonitor off exit": 128,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": null
+  },
+  {
+   "command": "worktree add -b",
+   "none": [
+    "filter-process",
+    "filter-smudge",
+    "fsmonitor",
+    "hook-post-checkout",
+    "hook-post-index-change",
+    "hook-reference-transaction"
+   ],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [
+    "filter-process",
+    "filter-smudge"
+   ],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": null
+  },
+  {
+   "command": "worktree list / rev-parse HEAD",
+   "none": [],
+   "none exit": 0,
+   "hooksPath+fsmonitor off": [],
+   "hooksPath+fsmonitor off exit": 0,
+   "+ filters off, no gpg": [],
+   "+ filters off, no gpg exit": 0,
+   "separate git dir": null
+  }
+ ]
+}

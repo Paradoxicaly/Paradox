@@ -1,0 +1,11 @@
+{
+  "name": "paradox-experiment-providers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "trust": "node trust.mjs",
+    "models": "node models.mjs",
+    "turns": "node turns.mjs",
+    "stops": "node stops.mjs"
+  }
+}

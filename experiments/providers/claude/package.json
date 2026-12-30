@@ -1,0 +1,14 @@
+{
+  "name": "claude-terminal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "try": "node try.mjs",
+    "watch": "node watch.mjs",
+    "test": "node --test terminal.test.mjs"
+  },
+  "dependencies": {
+    "@xterm/headless": "^6.0.0",
+    "node-pty": "^1.1.0"
+  }
+}

@@ -1,0 +1,244 @@
+{
+ "config": {
+  "n": 1000,
+  "variant": "u61cjk",
+  "extractor": "lezer",
+  "updates": false,
+  "tokenizer": false,
+  "inline": false,
+  "queries": 60,
+  "out": "./experiments/notes/results/index/1000-u61cjk-2.json"
+ },
+ "runtime": {
+  "node": "26.15.0",
+  "electron": null
+ },
+ "fixture": {
+  "count": 1000,
+  "bytes": 2067311,
+  "avg": 2067,
+  "seed": 42,
+  "v": 2
+ },
+ "machine": {
+  "cpus": 14
+ },
+ "sqlite": {
+  "sqlite": "3.55.0"
+ },
+ "build": {
+  "wall_ms": 409,
+  "notes_per_s": 2446,
+  "walk_ms": 2,
+  "read_ms": 34,
+  "extract_ms": 206,
+  "prep_ms": 8,
+  "sql_ms": 138,
+  "main_thread_lag": {
+   "p50_ms": 6.3,
+   "p99_ms": 6.3,
+   "max_ms": 6.3
+  },
+  "peak_rss_mb": 50,
+  "rss_before_mb": 29,
+  "extra_peak_rss_mb": 21,
+  "max_rss_mb": 82
+ },
+ "stats": {
+  "notes": 1000,
+  "links": 2153,
+  "tags": 2835,
+  "headings": 4038,
+  "aliases": 1000,
+  "db_bytes": 5324800
+ },
+ "search": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 1.31,
+   "p95": 7.66,
+   "max": 7.8,
+   "zero_result_pct": 0
+  },
+  "word1_full": {
+   "n": 60,
+   "p50": 0.89,
+   "p95": 1.85,
+   "max": 3.65,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 1.79,
+   "p95": 8.38,
+   "max": 9.54,
+   "zero_result_pct": 2
+  },
+  "words3": {
+   "n": 60,
+   "p50": 0.84,
+   "p95": 10.78,
+   "max": 12.56,
+   "zero_result_pct": 12
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 6.13,
+   "p95": 9.31,
+   "max": 9.72,
+   "zero_result_pct": 0
+  },
+  "prefix2chars": {
+   "n": 60,
+   "p50": 5.27,
+   "p95": 32.61,
+   "max": 33.07,
+   "zero_result_pct": 0
+  },
+  "zh": {
+   "n": 60,
+   "p50": 1.4,
+   "p95": 1.86,
+   "max": 2.25,
+   "zero_result_pct": 0
+  },
+  "zh_two_words": {
+   "n": 60,
+   "p50": 2.34,
+   "p95": 3.21,
+   "max": 3.37,
+   "zero_result_pct": 0
+  },
+  "arabic": {
+   "n": 60,
+   "p50": 1.01,
+   "p95": 1.1,
+   "max": 1.21,
+   "zero_result_pct": 0
+  },
+  "infix_in_word": {
+   "n": 60,
+   "p50": 0.06,
+   "p95": 3.39,
+   "max": 5.37,
+   "zero_result_pct": 67
+  },
+  "palette_title_alias_prefix": {
+   "n": 60,
+   "p50": 0.27,
+   "p95": 2.47,
+   "max": 2.82,
+   "zero_result_pct": 15
+  }
+ },
+ "search_main_thread_lag": {
+  "p50_ms": 5.4,
+  "p99_ms": 6.5,
+  "max_ms": 6.8
+ },
+ "search_naive_snippets": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 1.36,
+   "p95": 2.53,
+   "max": 3.12,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 0.61,
+   "p95": 1.76,
+   "max": 2.15,
+   "zero_result_pct": 3
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 2.45,
+   "p95": 3.5,
+   "max": 3.75,
+   "zero_result_pct": 0
+  }
+ },
+ "graph": {
+  "backlinks_random": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.08,
+   "max": 0.52,
+   "mean_results": 2,
+   "max_results": 17
+  },
+  "backlinks_hubs": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.08,
+   "max": 0.14,
+   "mean_results": 4.7,
+   "max_results": 72
+  },
+  "outgoing": {
+   "n": 200,
+   "p50": 0.04,
+   "p95": 0.05,
+   "max": 0.13,
+   "mean_results": 2.2,
+   "max_results": 7
+  },
+  "unlinked_random": {
+   "n": 100,
+   "p50": 0.14,
+   "p95": 0.85,
+   "max": 0.91,
+   "mean_results": 7.9,
+   "max_results": 50
+  },
+  "unlinked_one_word_titles": {
+   "n": 60,
+   "p50": 0.53,
+   "p95": 0.9,
+   "max": 1.4,
+   "mean_results": 30.3,
+   "max_results": 50
+  },
+  "tag_notes": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.07,
+   "max": 0.17,
+   "mean_results": 15.1,
+   "max_results": 87
+  },
+  "tag_list": {
+   "n": 30,
+   "p50": 0.3,
+   "p95": 0.32,
+   "max": 0.32
+  }
+ },
+ "optimize_ms": 15,
+ "search_after_optimize": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 1.09,
+   "p95": 7.72,
+   "max": 8.95,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 3.55,
+   "p95": 8.11,
+   "max": 8.73,
+   "zero_result_pct": 0
+  }
+ },
+ "stats_after_optimize": {
+  "notes": 1000,
+  "links": 2153,
+  "tags": 2835,
+  "headings": 4038,
+  "aliases": 1000,
+  "db_bytes": 6623232
+ },
+ "peak_rss_mb": 60
+}

@@ -1,0 +1,3485 @@
+{
+ "began": "2026-12-26T19:43:01.366Z",
+ "machine": {
+  "model": "Mac15,10",
+  "chip": "Apple M3 Max",
+  "cores": 14,
+  "memoryGB": 36,
+  "macOS": "26.6.2 (25G83)",
+  "power": "Battery Power",
+  "lowPowerMode": false,
+  "node": "v26.15.0",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "electron": "45.8.2",
+  "packages": {
+   "@xterm/xterm": "6.0.0",
+   "@xterm/addon-webgl": "0.19.0",
+   "node-pty": "1.1.0"
+  },
+  "display": {
+   "size": {
+    "width": 1512,
+    "height": 982
+   },
+   "scale": 2,
+   "hz": 120
+  }
+ },
+ "load": {
+  "before": 10.562,
+  "after": 71.218
+ },
+ "kills": [
+  {
+   "owner": "helper",
+   "rounds": [
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      684,
+      329,
+      168,
+      555
+     ],
+     "mainGoneMs": 28,
+     "allGoneMs": 28,
+     "launchMs": 1375,
+     "printedWhileAway": [
+      537640,
+      337770,
+      357954,
+      201619
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 10475580,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      277,
+      130,
+      97,
+      268
+     ],
+     "mainGoneMs": 13,
+     "allGoneMs": 206,
+     "launchMs": 765,
+     "printedWhileAway": [
+      185413,
+      241094,
+      296172,
+      221299
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 3046295,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      125,
+      140,
+      206,
+      116
+     ],
+     "mainGoneMs": 14,
+     "allGoneMs": 36,
+     "launchMs": 604,
+     "printedWhileAway": [
+      76719,
+      181617,
+      59107,
+      121849
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 4587472,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      140,
+      195,
+      100,
+      118
+     ],
+     "mainGoneMs": 32,
+     "allGoneMs": 219,
+     "launchMs": 481,
+     "printedWhileAway": [
+      157916,
+      279813,
+      157815,
+      178098
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2981988,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      204,
+      194,
+      101,
+      82
+     ],
+     "mainGoneMs": 19,
+     "allGoneMs": 40,
+     "launchMs": 663,
+     "printedWhileAway": [
+      279858,
+      286797,
+      268979,
+      124836
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2167310,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      205,
+      111,
+      45,
+      129
+     ],
+     "mainGoneMs": 32,
+     "allGoneMs": 32,
+     "launchMs": 986,
+     "printedWhileAway": [
+      175816,
+      258264,
+      328311,
+      212215
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2372316,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      156,
+      153,
+      211,
+      263
+     ],
+     "mainGoneMs": 14,
+     "allGoneMs": 35,
+     "launchMs": 457,
+     "printedWhileAway": [
+      113331,
+      145907,
+      206171,
+      30551
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1293860,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      156,
+      45,
+      80,
+      123
+     ],
+     "mainGoneMs": 9,
+     "allGoneMs": 30,
+     "launchMs": 431,
+     "printedWhileAway": [
+      149362,
+      77598,
+      265802,
+      125815
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2232556,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      372,
+      175,
+      154,
+      176
+     ],
+     "mainGoneMs": 11,
+     "allGoneMs": 32,
+     "launchMs": 563,
+     "printedWhileAway": [
+      187992,
+      104952,
+      232410,
+      225023
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 3839974,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      230,
+      80,
+      58,
+      23
+     ],
+     "mainGoneMs": 11,
+     "allGoneMs": 31,
+     "launchMs": 849,
+     "printedWhileAway": [
+      329319,
+      181140,
+      407067,
+      238259
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1474494,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      182,
+      203,
+      105,
+      251
+     ],
+     "mainGoneMs": 22,
+     "allGoneMs": 77,
+     "launchMs": 1162,
+     "printedWhileAway": [
+      261682,
+      268763,
+      281606,
+      367843
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 6590326,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      190,
+      59,
+      54,
+      108
+     ],
+     "mainGoneMs": 14,
+     "allGoneMs": 35,
+     "launchMs": 475,
+     "printedWhileAway": [
+      106163,
+      43737,
+      247670,
+      139622
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2014204,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      192,
+      147,
+      153,
+      133
+     ],
+     "mainGoneMs": 18,
+     "allGoneMs": 40,
+     "launchMs": 425,
+     "printedWhileAway": [
+      99652,
+      105296,
+      83233,
+      187023
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2095260,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      213,
+      88,
+      103,
+      80
+     ],
+     "mainGoneMs": 14,
+     "allGoneMs": 35,
+     "launchMs": 498,
+     "printedWhileAway": [
+      101407,
+      119901,
+      240510,
+      115748
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 3111711,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      191,
+      90,
+      132,
+      117
+     ],
+     "mainGoneMs": 17,
+     "allGoneMs": 39,
+     "launchMs": 524,
+     "printedWhileAway": [
+      350245,
+      91914,
+      57154,
+      127803
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1880478,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      160,
+      116,
+      120,
+      156
+     ],
+     "mainGoneMs": 13,
+     "allGoneMs": 35,
+     "launchMs": 406,
+     "printedWhileAway": [
+      105560,
+      99117,
+      168271,
+      311145
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2064873,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      204,
+      77,
+      71,
+      123
+     ],
+     "mainGoneMs": 20,
+     "allGoneMs": 42,
+     "launchMs": 435,
+     "printedWhileAway": [
+      232929,
+      174911,
+      216231,
+      137238
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1217374,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      175,
+      161,
+      114,
+      127
+     ],
+     "mainGoneMs": 17,
+     "allGoneMs": 39,
+     "launchMs": 450,
+     "printedWhileAway": [
+      288223,
+      97143,
+      215150,
+      216719
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 937008,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      191,
+      135,
+      78,
+      59
+     ],
+     "mainGoneMs": 13,
+     "allGoneMs": 34,
+     "launchMs": 435,
+     "printedWhileAway": [
+      95863,
+      240844,
+      339290,
+      278151
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1053800,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      162,
+      111,
+      85,
+      42
+     ],
+     "mainGoneMs": 11,
+     "allGoneMs": 33,
+     "launchMs": 371,
+     "printedWhileAway": [
+      40170,
+      66252,
+      65285,
+      150613
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 873056,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      181,
+      68,
+      116,
+      78
+     ],
+     "mainGoneMs": 3205,
+     "allGoneMs": 3205,
+     "launchMs": 559,
+     "printedWhileAway": [
+      916611,
+      645791,
+      930935,
+      509397
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1765167,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      277,
+      85,
+      49,
+      144
+     ],
+     "mainGoneMs": 3543,
+     "allGoneMs": 3543,
+     "launchMs": 334,
+     "printedWhileAway": [
+      849749,
+      919736,
+      815561,
+      720061
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1154780,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      127,
+      79,
+      134,
+      63
+     ],
+     "mainGoneMs": 2975,
+     "allGoneMs": 2975,
+     "launchMs": 343,
+     "printedWhileAway": [
+      783029,
+      796861,
+      858030,
+      540561
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1859288,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      161,
+      72,
+      127,
+      25
+     ],
+     "mainGoneMs": 156,
+     "allGoneMs": 156,
+     "launchMs": 382,
+     "printedWhileAway": [
+      244756,
+      99716,
+      206451,
+      111566
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1275809,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    }
+   ],
+   "pidChanged": 0,
+   "electronLeft": 0,
+   "examples": [],
+   "frozen": {
+    "screens": 4,
+    "identical": 4,
+    "visible": 4,
+    "wrongBytes": 0,
+    "liveBytes": 4095710,
+    "same": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "differ": {}
+   },
+   "longAbsence": {
+    "how": "SIGKILL",
+    "restoreMs": [
+     103,
+     53,
+     68,
+     26
+    ],
+    "mainGoneMs": 11,
+    "allGoneMs": 32,
+    "launchMs": 350,
+    "printedWhileAway": [
+     5841273,
+     5795624,
+     5843259,
+     5877941
+    ],
+    "screens": 4,
+    "identical": 4,
+    "visible": 4,
+    "wrongBytes": 0,
+    "liveBytes": 1967521,
+    "same": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "differ": {}
+   },
+   "totals": [
+    {
+     "written": 36407862,
+     "arrived": 36407862
+    },
+    {
+     "written": 36132918,
+     "arrived": 36132918
+    },
+    {
+     "written": 37544792,
+     "arrived": 37544792
+    },
+    {
+     "written": 34710284,
+     "arrived": 34710284
+    }
+   ],
+   "survivors": 0,
+   "programsLeft": 0,
+   "ownerEnded": true
+  },
+  {
+   "owner": "rust+checkpoints",
+   "rounds": [
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      219,
+      132,
+      207,
+      247
+     ],
+     "mainGoneMs": 38,
+     "allGoneMs": 38,
+     "launchMs": 1558,
+     "printedWhileAway": [
+      317285,
+      144474,
+      431579,
+      275841
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 13022463,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      191,
+      70,
+      90,
+      163
+     ],
+     "mainGoneMs": 222,
+     "allGoneMs": 222,
+     "launchMs": 1119,
+     "printedWhileAway": [
+      297545,
+      315071,
+      158392,
+      147088
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 3615711,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      245,
+      73,
+      92,
+      196
+     ],
+     "mainGoneMs": 23,
+     "allGoneMs": 45,
+     "launchMs": 1164,
+     "printedWhileAway": [
+      227260,
+      304356,
+      139743,
+      188337
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 3448041,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      196,
+      123,
+      49,
+      33
+     ],
+     "mainGoneMs": 17,
+     "allGoneMs": 101,
+     "launchMs": 818,
+     "printedWhileAway": [
+      116158,
+      160742,
+      114453,
+      122375
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2760348,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      171,
+      111,
+      128,
+      160
+     ],
+     "mainGoneMs": 110,
+     "allGoneMs": 110,
+     "launchMs": 862,
+     "printedWhileAway": [
+      181167,
+      166142,
+      214360,
+      200553
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 5247154,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      157,
+      135,
+      113,
+      176
+     ],
+     "mainGoneMs": 174,
+     "allGoneMs": 174,
+     "launchMs": 952,
+     "printedWhileAway": [
+      286176,
+      157042,
+      312436,
+      326417
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1377355,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      197,
+      93,
+      84,
+      57
+     ],
+     "mainGoneMs": 13,
+     "allGoneMs": 35,
+     "launchMs": 647,
+     "printedWhileAway": [
+      125733,
+      397804,
+      245727,
+      270610
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2969452,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      192,
+      90,
+      92,
+      137
+     ],
+     "mainGoneMs": 14,
+     "allGoneMs": 35,
+     "launchMs": 703,
+     "printedWhileAway": [
+      139403,
+      153126,
+      134220,
+      96935
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2089703,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      165,
+      102,
+      103,
+      70
+     ],
+     "mainGoneMs": 154,
+     "allGoneMs": 154,
+     "launchMs": 878,
+     "printedWhileAway": [
+      172544,
+      271461,
+      416566,
+      207187
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2151263,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      182,
+      89,
+      216,
+      333
+     ],
+     "mainGoneMs": 22,
+     "allGoneMs": 164,
+     "launchMs": 1229,
+     "printedWhileAway": [
+      247747,
+      365757,
+      378459,
+      339292
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 9345071,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      194,
+      50,
+      108,
+      159
+     ],
+     "mainGoneMs": 12,
+     "allGoneMs": 120,
+     "launchMs": 798,
+     "printedWhileAway": [
+      144977,
+      172329,
+      58394,
+      127567
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1987453,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      185,
+      83,
+      126,
+      204
+     ],
+     "mainGoneMs": 16,
+     "allGoneMs": 37,
+     "launchMs": 719,
+     "printedWhileAway": [
+      218886,
+      307792,
+      255379,
+      208202
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1795677,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      203,
+      123,
+      52,
+      116
+     ],
+     "mainGoneMs": 30,
+     "allGoneMs": 30,
+     "launchMs": 880,
+     "printedWhileAway": [
+      261349,
+      166369,
+      197695,
+      380633
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1962079,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      171,
+      92,
+      108,
+      184
+     ],
+     "mainGoneMs": 17,
+     "allGoneMs": 39,
+     "launchMs": 957,
+     "printedWhileAway": [
+      191571,
+      200861,
+      191976,
+      218475
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1917696,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      147,
+      105,
+      195,
+      93
+     ],
+     "mainGoneMs": 37,
+     "allGoneMs": 37,
+     "launchMs": 854,
+     "printedWhileAway": [
+      211669,
+      237160,
+      282480,
+      409448
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1931225,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      173,
+      106,
+      193,
+      150
+     ],
+     "mainGoneMs": 18,
+     "allGoneMs": 39,
+     "launchMs": 669,
+     "printedWhileAway": [
+      99349,
+      146481,
+      354602,
+      397280
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 971830,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      191,
+      108,
+      85,
+      38
+     ],
+     "mainGoneMs": 14,
+     "allGoneMs": 35,
+     "launchMs": 767,
+     "printedWhileAway": [
+      219522,
+      161463,
+      260342,
+      261500
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 571930,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      139,
+      107,
+      44,
+      162
+     ],
+     "mainGoneMs": 12,
+     "allGoneMs": 33,
+     "launchMs": 728,
+     "printedWhileAway": [
+      270737,
+      106350,
+      191151,
+      308372
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1156050,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      168,
+      41,
+      90,
+      116
+     ],
+     "mainGoneMs": 21,
+     "allGoneMs": 42,
+     "launchMs": 616,
+     "printedWhileAway": [
+      33385,
+      170011,
+      194843,
+      64446
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1007016,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      173,
+      120,
+      50,
+      117
+     ],
+     "mainGoneMs": 24,
+     "allGoneMs": 52,
+     "launchMs": 786,
+     "printedWhileAway": [
+      128984,
+      327620,
+      275724,
+      406286
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 1103877,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      174,
+      89,
+      231,
+      67
+     ],
+     "mainGoneMs": 6283,
+     "allGoneMs": 6283,
+     "launchMs": 1008,
+     "printedWhileAway": [
+      1704398,
+      1680209,
+      1672091,
+      1507600
+     ],
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 1691389,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      133,
+      69,
+      136,
+      117
+     ],
+     "mainGoneMs": 164,
+     "allGoneMs": 164,
+     "launchMs": 623,
+     "printedWhileAway": [
+      149622,
+      218005,
+      157653,
+      143331
+     ],
+     "screens": 4,
+     "identical": 0,
+     "visible": 1,
+     "wrongBytes": 0,
+     "liveBytes": 2673195,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "cursor",
+       "hidden",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      165,
+      138,
+      100,
+      108
+     ],
+     "mainGoneMs": 153,
+     "allGoneMs": 153,
+     "launchMs": 636,
+     "printedWhileAway": [
+      325102,
+      279279,
+      204044,
+      140039
+     ],
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 1756625,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      160,
+      100,
+      66,
+      24
+     ],
+     "mainGoneMs": 8560,
+     "allGoneMs": 8560,
+     "launchMs": 625,
+     "printedWhileAway": [
+      1911359,
+      2117790,
+      1841230,
+      2425763
+     ],
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 753349,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    }
+   ],
+   "pidChanged": 0,
+   "electronLeft": 0,
+   "examples": [
+    {
+     "label": "round 21, quit",
+     "kind": "wild",
+     "offset": 28240165,
+     "detail": [
+      "normal: 1030 vs 1030 lines, first at 282\n   want {0:-1,0:-1,,0,0,0,0,0,0,0,0}*#00178900 {0:-1,0:-1,4:7953754,0,0,0,0,0,0,0,0}lint {0:-1,0:-1,2:6391424,0,0,0,0,0,0,0,0}漢字 {33554432:228,0:-1,2:6391424,0,0,0,0,0,0,0,0}表示 beta {0:-1,0:-1,,0,0,0,0,0,0,0,0}branch → ＡＢＣ beta ✅ lint alpha {0:-1,50331648:310480,,0,0,0,0,0,0,0,0}한국어 {0:-1,50331648:6659703,,0,0,0,0,0,0,0,0}“quoted” {33554432:5,50331648:6659703,,0,0,0,0,0,0,0,0}ＡＢＣ → commit de\n   got  {0:-1,0:-1,,0,0,0,0,0,0,0,0}* #00178900 {0:-1,0:-1,4:7953754,0,0,0,0,0,0,0,0}lint {0:-1,0:-1,2:6391424,0,0,0,0,0,0,0,0}漢字 {33554432:228,0:-1,2:6391424,0,0,0",
+      "active: want {\"x\":81,\"y\":22,\"top\":4,\"bottom\":23,\"savedX\":0,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,6 got {\"x\":81,\"y\":22,\"top\":4,\"bottom\":23,\"savedX\":0,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,2,3,5,8,10,14,16,24,30,32,33,34,38,40,41,48,49,53,56,58,60,62,63,64,66,69,70,71,72,73,76,79,80,82,84,85,88,90,91,94,95,96\"}"
+     ]
+    },
+    {
+     "label": "round 21, quit",
+     "kind": "wild",
+     "offset": 28565496,
+     "detail": [
+      "normal: 1030 vs 1030 lines, first at 0\n   want {33554432:13,33554432:5,,0,0,0,0,0,0,0,0}⎽├ {33554432:5}·································································································\n   got  {0:-1,0:-1,,0,0,0,0,0,0,0,0}#00179961 かな 😀 表示 ␍␊┌├▒ “─┤⎺├␊␍” ┌␋┼├ ─ ┬⎺⎼┐␊⎼ ┌␋┼├ ┬⎺⎼┐␊⎼ {50331648:525862,0:-1,,0,0,0,0,0,0,0,0}␉␊├▒ “─┤⎺├␊␍” ␍␊┌├▒ 表示 {0:-1,0:-1,,0,0,0,0,0,0,0,0}▒┌⎻␤▒ ␉┤␋┌␍",
+      "saved: want {\"x\":0,\"y\":23,\"top\":4,\"bottom\":23,\"savedX\":0,\"savedY\":23,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,6 got {\"x\":0,\"y\":23,\"top\":4,\"bottom\":23,\"savedX\":0,\"savedY\":23,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,5,7,8,9,11,13,16,19,24,26,32,33,37,38,40,44,47,48,53,55,56,59,61,62,64,67,70,71,72,80,81,85,87,88,92,94,96,98\"}"
+     ]
+    },
+    {
+     "label": "round 21, quit",
+     "kind": "app",
+     "offset": 29349354,
+     "detail": [
+      "hidden: want true got false",
+      "style: want \"bar\" got undefined",
+      "blink: want true got undefined",
+      "bracketedPasteMode: want true got false",
+      "mouseTrackingMode: want \"drag\" got \"none\"",
+      "sendFocusMode: want true got false",
+      "mouseEncoding: want \"SGR\" got \"DEFAULT\"",
+      "title: want \"agent\" got \"\""
+     ]
+    },
+    {
+     "label": "round 21, quit",
+     "kind": "fullscreen",
+     "offset": 27584707,
+     "detail": [
+      "normal: 30 vs 197 lines, first at 0\n   want {0:-1}····································································································\n   got  {0:-1,0:-1,,0,0,0,0,0,0,0,0}#00172671 {33554432:0,0:-1,,0,0,0,0,0,0,0,0}✅ ＡＢＣ {0:-1,0:-1,,0,0,0,0,0,0,0,0}✅ {0:-1}·············································································",
+      "alternate: want [\"{0:-1,0:-1,,0,0,0,0,0,0,0,0}#00183407 gamma 表示 wo#00183408 {0:-1,0:-1,1:,0,0,0,0,0,0,0,0}🚀 {0:-1,33554432:153,1:,0,0,0,0,0,0,0,0}beta worker {33554432:38,33554432:153,1:,0,0,0,0,0,0,0,0}✅ delta {33554432:12,33554432:2,1:,0,0,0,0,0,0,0,0}branch ─ beta branch {33554432:12,33554432:158,1:,0,0,0,0,0, got null",
+      "hidden: want true got false",
+      "style: want \"bar\" got undefined",
+      "blink: want true got undefined",
+      "active: want \"alternate\" got \"normal\"",
+      "bracketedPasteMode: want true got false",
+      "mouseTrackingMode: want \"drag\" got \"none\"",
+      "sendFocusMode: want true got false",
+      "mouseEncoding: want \"SGR\" got \"DEFAULT\"",
+      "saved: want {\"x\":0,\"y\":0,\"top\":0,\"bottom\":29,\"savedX\":0,\"savedY\":0,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,8,16,24,32,40,48,56,64,72,80,88,96\"} got null",
+      "title: want \"agent\" got \"\""
+     ]
+    },
+    {
+     "label": "round 22, quit",
+     "kind": "wild",
+     "offset": 28983667,
+     "detail": [
+      "normal: 1030 vs 1030 lines, first at 10\n   want {0:-1,0:-1,,0,0,0,0,0,0,0,0}*#00183282 beta 🚀 beta → {0:-1,0:-1,3:16681701,0,0,0,0,0,0,0,0}かな render → {0:-1,0:-1,,0,0,0,0,0,0,0,0}lint │ かな ─ ─ review alpha #00183283 branch 🚀 {33554432:5,0:-1,,0,0,0,0,0,0,0,0}branch {33554432:5,0:-1,1:,0,0,0,0,0,0,0,0}buil\n   got  {0:-1,0:-1,,0,0,0,0,0,0,0,0}* #00183282 beta 🚀 beta → {0:-1,0:-1,3:16681701,0,0,0,0,0,0,0,0}かな render → {0:-1,0:-1,,0,0,0,0,0,0,0,0}lint │ かな ─ ─ review alpha #00183283 branch 🚀 {33554432:5,0:-1,,0,0,0,0,0,0,0,0}branch {33554432:5,0:-1,1:,0,0,0,0,0,0,0,0}bui",
+      "x: want 25 got 26",
+      "active: want {\"x\":25,\"y\":29,\"top\":4,\"bottom\":13,\"savedX\":0,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,6 got {\"x\":26,\"y\":29,\"top\":4,\"bottom\":13,\"savedX\":0,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,2,3,4,5,7,8,10,11,13,14,15,16,20,21,23,24,25,26,30,32,33,34,36,37,38,40,41,43,45,47,48,49,53,54,56,58,60,62,63,64,65,66,69,70,71,72,73,74,75,76,79,80,81,8"
+     ]
+    },
+    {
+     "label": "round 22, quit",
+     "kind": "wild",
+     "offset": 29518860,
+     "detail": [
+      "active: want {\"x\":93,\"y\":29,\"top\":4,\"bottom\":9,\"savedX\":34,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,6 got {\"x\":93,\"y\":29,\"top\":4,\"bottom\":9,\"savedX\":34,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,1,3,4,5,6,7,8,9,11,13,16,19,21,24,25,26,27,28,31,32,33,35,37,38,39,40,44,47,48,51,53,55,56,58,59,61,62,64,65,67,68,70,71,72,73,75,80,81,82,84,85,87,88,90,"
+     ]
+    }
+   ],
+   "frozen": {
+    "screens": 4,
+    "identical": 4,
+    "visible": 4,
+    "wrongBytes": 0,
+    "liveBytes": 2285365,
+    "same": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "differ": {}
+   },
+   "longAbsence": {
+    "how": "SIGKILL",
+    "restoreMs": [
+     120,
+     39,
+     67,
+     137
+    ],
+    "mainGoneMs": 16,
+    "allGoneMs": 37,
+    "launchMs": 821,
+    "printedWhileAway": [
+     5744394,
+     5756330,
+     5746461,
+     5910796
+    ],
+    "screens": 4,
+    "identical": 0,
+    "visible": 2,
+    "wrongBytes": 0,
+    "liveBytes": 1965331,
+    "same": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "differ": {
+     "wild": [
+      "cells",
+      "hidden",
+      "hidden"
+     ],
+     "app": [
+      "cursor",
+      "modes",
+      "hidden"
+     ],
+     "fullscreen": [
+      "cells",
+      "cursor",
+      "screen",
+      "modes",
+      "hidden"
+     ]
+    }
+   },
+   "totals": [
+    {
+     "written": 39083541,
+     "arrived": 39083541
+    },
+    {
+     "written": 39379156,
+     "arrived": 39379156
+    },
+    {
+     "written": 40264614,
+     "arrived": 40264614
+    },
+    {
+     "written": 38694223,
+     "arrived": 38694223
+    }
+   ],
+   "survivors": 0,
+   "programsLeft": 0,
+   "ownerEnded": true
+  },
+  {
+   "owner": "rust",
+   "rounds": [
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      214,
+      118,
+      99,
+      70
+     ],
+     "mainGoneMs": 35,
+     "allGoneMs": 59,
+     "launchMs": 1013,
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      143,
+      66,
+      128,
+      111
+     ],
+     "mainGoneMs": 44,
+     "allGoneMs": 478,
+     "launchMs": 1079,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      121,
+      135,
+      51,
+      109
+     ],
+     "mainGoneMs": 23,
+     "allGoneMs": 55,
+     "launchMs": 641,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      192,
+      110,
+      52,
+      138
+     ],
+     "mainGoneMs": 83,
+     "allGoneMs": 83,
+     "launchMs": 859,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      180,
+      63,
+      165,
+      81
+     ],
+     "mainGoneMs": 40,
+     "allGoneMs": 40,
+     "launchMs": 1010,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      252,
+      75,
+      68,
+      30
+     ],
+     "mainGoneMs": 299,
+     "allGoneMs": 299,
+     "launchMs": 2807,
+     "screens": 4,
+     "identical": 0,
+     "visible": 1,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      189,
+      134,
+      100,
+      178
+     ],
+     "mainGoneMs": 16,
+     "allGoneMs": 37,
+     "launchMs": 590,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      146,
+      123,
+      49,
+      146
+     ],
+     "mainGoneMs": 13,
+     "allGoneMs": 34,
+     "launchMs": 491,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      177,
+      114,
+      78,
+      109
+     ],
+     "mainGoneMs": 174,
+     "allGoneMs": 174,
+     "launchMs": 559,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      168,
+      80,
+      55,
+      35
+     ],
+     "mainGoneMs": 26,
+     "allGoneMs": 48,
+     "launchMs": 695,
+     "screens": 4,
+     "identical": 0,
+     "visible": 1,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      220,
+      184,
+      137,
+      141
+     ],
+     "mainGoneMs": 13,
+     "allGoneMs": 230,
+     "launchMs": 752,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      203,
+      52,
+      114,
+      34
+     ],
+     "mainGoneMs": 151,
+     "allGoneMs": 151,
+     "launchMs": 1028,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      199,
+      96,
+      50,
+      26
+     ],
+     "mainGoneMs": 16,
+     "allGoneMs": 36,
+     "launchMs": 602,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      166,
+      90,
+      59,
+      160
+     ],
+     "mainGoneMs": 116,
+     "allGoneMs": 116,
+     "launchMs": 603,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      151,
+      94,
+      55,
+      157
+     ],
+     "mainGoneMs": 18,
+     "allGoneMs": 39,
+     "launchMs": 709,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      204,
+      66,
+      78,
+      195
+     ],
+     "mainGoneMs": 21,
+     "allGoneMs": 42,
+     "launchMs": 763,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      124,
+      134,
+      101,
+      86
+     ],
+     "mainGoneMs": 382,
+     "allGoneMs": 382,
+     "launchMs": 682,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      176,
+      59,
+      243,
+      76
+     ],
+     "mainGoneMs": 140,
+     "allGoneMs": 140,
+     "launchMs": 578,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      186,
+      83,
+      47,
+      33
+     ],
+     "mainGoneMs": 14,
+     "allGoneMs": 36,
+     "launchMs": 609,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      168,
+      68,
+      56,
+      109
+     ],
+     "mainGoneMs": 15,
+     "allGoneMs": 38,
+     "launchMs": 679,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      169,
+      155,
+      87,
+      168
+     ],
+     "mainGoneMs": 952,
+     "allGoneMs": 952,
+     "launchMs": 745,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      142,
+      82,
+      80,
+      77
+     ],
+     "mainGoneMs": 298,
+     "allGoneMs": 298,
+     "launchMs": 703,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      178,
+      139,
+      65,
+      232
+     ],
+     "mainGoneMs": 4628,
+     "allGoneMs": 4628,
+     "launchMs": 627,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "cells",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      193,
+      107,
+      243,
+      368
+     ],
+     "mainGoneMs": 1592,
+     "allGoneMs": 1592,
+     "launchMs": 726,
+     "screens": 4,
+     "identical": 0,
+     "visible": 2,
+     "wrongBytes": 0,
+     "liveBytes": 0,
+     "same": [
+      false,
+      false,
+      false,
+      false
+     ],
+     "differ": {
+      "wild": [
+       "cells",
+       "hidden",
+       "hidden"
+      ],
+      "app": [
+       "cursor",
+       "modes",
+       "hidden"
+      ],
+      "fullscreen": [
+       "cells",
+       "cursor",
+       "screen",
+       "modes",
+       "hidden"
+      ]
+     }
+    }
+   ],
+   "pidChanged": 0,
+   "electronLeft": 0,
+   "examples": [
+    {
+     "label": "round 2, SIGKILL",
+     "kind": "wild",
+     "offset": 4880156,
+     "detail": [
+      "normal: 1030 vs 1030 lines, first at 54\n   want {0:-1}·{0:-1,0:-1,,0,0,0,0,0,0,0,0}#00028592 ┌␋┼├ {0:-1,33554432:231,,0,0,0,0,0,0,0,0}✅ │ ✅ ␌⎺└└␋├ 🚀 {33554432:102,33554432:231,,0,0,0,0,0,0,0,0}│ ✅ ⎼␊┼␍␊⎼ {33554432:102,33554432:231,2:6091937,0,0,0,0,0,0,0,0}⎼␊┼␍␊⎼ └␊⎼±␊ ␊́▒ {33554432:102,33554432:231,2:6091937,0,1,0,0,0,0,0,0}→ {33554432:102,33554432:231,3:3823895,0,1,0,0,0,0,0,0}“─┤⎺├␊␍” 🚀 {33554432:123,33554432:231,3:3823895,0,1,0,0,0,0,0,0}␉┤␋┌␍ │ ␊́▒ ␊́▒ {33554432:123,50331648:15162112,3:3823895,0,1,0,0,0,0,0,0}│ {33554432:123,33554432:85,3:3823895,0,1,0,0,0,0,0,0}␌⎺└└␋├ ─\n   got  {0:-1}·",
+      "active: want {\"x\":72,\"y\":25,\"top\":4,\"bottom\":26,\"savedX\":0,\"savedY\":23,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,29,30,31,32,33,34,35,36,38,39,40,41,42,43,44,45,48,49,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66, got {\"x\":72,\"y\":25,\"top\":4,\"bottom\":26,\"savedX\":0,\"savedY\":23,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":true,\"tabs\":\"0,3,8,14,15,16,17,19,20,22,24,28,29,31,32,34,39,40,41,45,48,49,51,52,53,56,58,59,63,64,65,71,72,74,76,80,81,82,83,87,88,89,91,92,93,95,96\"}"
+     ]
+    },
+    {
+     "label": "round 2, SIGKILL",
+     "kind": "wild",
+     "offset": 4348872,
+     "detail": [
+      "normal: 1030 vs 1030 lines, first at 5\n   want {0:-1}·{0:-1,0:-1,,0,0,0,0,0,0,0,0}#00024674 😀 {0:-1,0:-1,1:,0,0,0,0,0,0,0,0}😀 😀 {0:-1,0:-1,,0,0,0,0,0,0,0,0}┌␋┼├ ＡＢＣ ✅ 😀 ␉␊├▒ {0:-1,0:-1,2:9980977,0,0,0,0,0,0,0,0}🚀 {50331648:13547857,0:-1,2:9980977,0,0,0,0,0,0,0,0}␉┤␋┌␍ ⎼␊┼␍␊⎼ ⎼␊┼␍␊⎼ {0:-1,0:-1,,0,0,0,0,0,0,0,0}#00024675 {33554432:8,33554432:1,,0,0,0,0,0,0,0,0}🚀 ␉⎼▒┼␌␤ {33554432:4,33554432:1,,0,0,0,0,0,0,0,0}└␊⎼±␊ ⎼␊┼␍␊⎼ {0:-1,0:-1,,0,0,0,0,0,0,0,0}␉\n   got  {0:-1}·······{0:-1,0:-1,,0,0,0,0,0,0,0,0}#00024674 😀 {0:-1,0:-1,1:,0,0,0,0,0,0,0,0}😀 😀 {0:-1,0:-1,,0,0,0,0,0,0,0,0}┌␋┼├ ＡＢＣ ✅ 😀 ␉",
+      "active: want {\"x\":17,\"y\":29,\"top\":4,\"bottom\":21,\"savedX\":0,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,1,2,3,4,5,7,8,11,12,13,15,16,17,18,19,20,21,23,24,25,26,27,28,31,32,33,34,36,37,40,41,43,44,45,46,47,48,49,51,53,54,55,56,57,58,59,61,62,64,65,67,69,70,71,72,74,75,76,77,7 got {\"x\":17,\"y\":29,\"top\":4,\"bottom\":21,\"savedX\":0,\"savedY\":29,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,7,8,16,18,19,20,21,24,25,28,31,32,33,34,37,40,41,45,48,49,53,56,58,64,65,67,69,72,75,76,77,79,80,82,83,84,88,96\"}"
+     ]
+    },
+    {
+     "label": "round 2, SIGKILL",
+     "kind": "app",
+     "offset": 4968619,
+     "detail": [
+      "hidden: want true got false",
+      "style: want \"bar\" got undefined",
+      "blink: want true got undefined",
+      "bracketedPasteMode: want true got false",
+      "mouseTrackingMode: want \"drag\" got \"none\"",
+      "sendFocusMode: want true got false",
+      "mouseEncoding: want \"SGR\" got \"DEFAULT\"",
+      "title: want \"agent\" got \"\""
+     ]
+    },
+    {
+     "label": "round 2, SIGKILL",
+     "kind": "fullscreen",
+     "offset": 5724073,
+     "detail": [
+      "normal: 30 vs 242 lines, first at 0\n   want {0:-1}····································································································\n   got  {0:-1,0:-1,,0,0,0,0,0,0,0,0}#00025032 {33554432:10,0:-1,,0,0,0,0,0,0,0,0}漢字 render éa {33554432:10,33554432:155,,0,0,0,0,0,0,0,0}漢字 {33554432:10,50331648:5924327,,0,0,0,0,0,0,0,0}→ {0:-1}····································································",
+      "alternate: want [\"{0:-1,0:-1,,0,0,0,0,0,0,0,0}#{0:-1}···································································································\",\"{0:-1}····································································································\",\"{0:-1}·············································· got null",
+      "hidden: want true got false",
+      "style: want \"bar\" got undefined",
+      "blink: want true got undefined",
+      "active: want \"alternate\" got \"normal\"",
+      "bracketedPasteMode: want true got false",
+      "mouseTrackingMode: want \"drag\" got \"none\"",
+      "sendFocusMode: want true got false",
+      "mouseEncoding: want \"SGR\" got \"DEFAULT\"",
+      "saved: want {\"x\":0,\"y\":0,\"top\":0,\"bottom\":29,\"savedX\":0,\"savedY\":0,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,8,16,24,32,40,48,56,64,72,80,88,96\"} got null",
+      "title: want \"agent\" got \"\""
+     ]
+    },
+    {
+     "label": "round 3, SIGKILL",
+     "kind": "wild",
+     "offset": 6433059,
+     "detail": [
+      "normal: 1030 vs 1030 lines, first at 0\n   want {0:-1}····································································································\n   got  {0:-1,0:-1,,0,0,0,0,0,0,0,0}#00038989 🚀 ✅ {50331648:4602936,0:-1,,0,0,0,0,0,0,0,0}─ merge 🚀 ✅ “quoted” beta alpha 表示 {0:-1}·············································",
+      "active: want {\"x\":89,\"y\":28,\"top\":4,\"bottom\":21,\"savedX\":36,\"savedY\":28,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,6 got {\"x\":89,\"y\":28,\"top\":4,\"bottom\":21,\"savedX\":36,\"savedY\":28,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,4,8,16,21,22,24,26,28,31,32,34,37,39,40,48,49,50,51,54,56,63,64,72,75,80,82,88,90,96\"}"
+     ]
+    },
+    {
+     "label": "round 3, SIGKILL",
+     "kind": "wild",
+     "offset": 6119344,
+     "detail": [
+      "normal: 1030 vs 1030 lines, first at 0\n   want {0:-1,0:-1,,0,0,0,0,0,0,0,0}#00036021 gamma delta 漢字 ñ │ review {0:-1,0:-1,3:13686962,0,0,0,0,0,0,0,0}ＡＢＣ {50331648:1051537,0:-1,3:13686962,0,0,0,0,0,0,0,0}한국어 test lint {0:-1,0:-1,,0,0,0,0,0,0,0,0}gamma branch delta {0:-1}···················\n   got  {0:-1,0:-1,,0,0,0,0,0,0,0,0}* working 36022 {33554432:47,0:-1,,0,0,0,0,0,0,0,0}😀 🚀 ─ {0:-1,0:-1,,0,0,0,0,0,0,0,0}#00036022 merge 漢字 {50331648:11399896,0:-1,,0,0,0,0,0,0,0,0}delta {0:-1,0:-1,,0,0,0,0,0,0,0,0}delta {0:-1,33554432:54,,0,0,0,0,0,0,0,0}beta 한국어 {33554432:9,33554432:0,,0,0,0,0,0,0,0,0}me",
+      "saved: want {\"x\":0,\"y\":28,\"top\":0,\"bottom\":29,\"savedX\":0,\"savedY\":28,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,1,2,3,4,5,7,8,11,12,13,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,40,41,43,44,45,46,47,48,49,51,53,54,55,56,57,58,59,61,62,64,65,67,68,69,70,71,72 got {\"x\":0,\"y\":28,\"top\":0,\"bottom\":29,\"savedX\":0,\"savedY\":28,\"savedPen\":\"0:-1,0:-1,,0,0,0,0,0,0,0,0\",\"savedCharset\":false,\"tabs\":\"0,5,7,8,13,15,16,19,20,22,24,26,28,29,32,34,35,36,38,40,41,46,48,49,53,56,59,61,62,64,67,68,72,76,77,78,79,80,81,83,84,86,88,89,90,91,94,95,96,98\"}"
+     ]
+    }
+   ],
+   "frozen": {
+    "screens": 4,
+    "identical": 0,
+    "visible": 2,
+    "wrongBytes": 0,
+    "liveBytes": 0,
+    "same": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "differ": {
+     "wild": [
+      "hidden",
+      "cells",
+      "hidden"
+     ],
+     "app": [
+      "cursor",
+      "modes",
+      "hidden"
+     ],
+     "fullscreen": [
+      "cells",
+      "cursor",
+      "screen",
+      "modes",
+      "hidden"
+     ]
+    }
+   },
+   "longAbsence": {
+    "how": "SIGKILL",
+    "restoreMs": [
+     156,
+     80,
+     47,
+     35
+    ],
+    "mainGoneMs": 18,
+    "allGoneMs": 38,
+    "launchMs": 572,
+    "screens": 4,
+    "identical": 0,
+    "visible": 2,
+    "wrongBytes": 0,
+    "liveBytes": 0,
+    "same": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "differ": {
+     "wild": [
+      "cells",
+      "hidden",
+      "cells",
+      "hidden"
+     ],
+     "app": [
+      "cursor",
+      "modes",
+      "hidden"
+     ],
+     "fullscreen": [
+      "cells",
+      "cursor",
+      "screen",
+      "modes",
+      "hidden"
+     ]
+    }
+   },
+   "totals": [
+    {
+     "written": 36751535,
+     "arrived": 36751535
+    },
+    {
+     "written": 33249547,
+     "arrived": 33249547
+    },
+    {
+     "written": 34250817,
+     "arrived": 34250817
+    },
+    {
+     "written": 35575738,
+     "arrived": 35575738
+    }
+   ],
+   "survivors": 0,
+   "programsLeft": 0,
+   "ownerEnded": true
+  },
+  {
+   "owner": "helper in Electron",
+   "rounds": [
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      220,
+      106,
+      60,
+      63
+     ],
+     "mainGoneMs": 33,
+     "allGoneMs": 33,
+     "launchMs": 1012,
+     "printedWhileAway": [
+      276644,
+      313609,
+      341841,
+      148556
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 10556118,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      141,
+      114,
+      133,
+      35
+     ],
+     "mainGoneMs": 118,
+     "allGoneMs": 118,
+     "launchMs": 1332,
+     "printedWhileAway": [
+      539805,
+      578787,
+      462998,
+      349819
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 4926310,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      178,
+      102,
+      63,
+      123
+     ],
+     "mainGoneMs": 131,
+     "allGoneMs": 131,
+     "launchMs": 588,
+     "printedWhileAway": [
+      290134,
+      466748,
+      191240,
+      273920
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2858895,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      229,
+      79,
+      194,
+      55
+     ],
+     "mainGoneMs": 20,
+     "allGoneMs": 131,
+     "launchMs": 855,
+     "printedWhileAway": [
+      216196,
+      499452,
+      199387,
+      315230
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 897530,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "SIGKILL",
+     "restoreMs": [
+      113,
+      145,
+      169,
+      33
+     ],
+     "mainGoneMs": 23,
+     "allGoneMs": 44,
+     "launchMs": 886,
+     "printedWhileAway": [
+      357742,
+      138916,
+      250206,
+      271938
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 2895674,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    },
+    {
+     "how": "quit",
+     "restoreMs": [
+      182,
+      200,
+      84,
+      186
+     ],
+     "mainGoneMs": 10478,
+     "allGoneMs": 10478,
+     "launchMs": 468,
+     "printedWhileAway": [
+      2187352,
+      1951556,
+      2486972,
+      2217021
+     ],
+     "screens": 4,
+     "identical": 4,
+     "visible": 4,
+     "wrongBytes": 0,
+     "liveBytes": 3988246,
+     "same": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "differ": {}
+    }
+   ],
+   "pidChanged": 0,
+   "electronLeft": 0,
+   "examples": [],
+   "frozen": {
+    "screens": 4,
+    "identical": 4,
+    "visible": 4,
+    "wrongBytes": 0,
+    "liveBytes": 9434657,
+    "same": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "differ": {}
+   },
+   "longAbsence": {
+    "how": "SIGKILL",
+    "restoreMs": [
+     172,
+     158,
+     150,
+     75
+    ],
+    "mainGoneMs": 30,
+    "allGoneMs": 51,
+    "launchMs": 744,
+    "printedWhileAway": [
+     5999097,
+     5536482,
+     5779034,
+     5518420
+    ],
+    "screens": 4,
+    "identical": 4,
+    "visible": 4,
+    "wrongBytes": 0,
+    "liveBytes": 7291862,
+    "same": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "differ": {}
+   },
+   "totals": [
+    {
+     "written": 22885642,
+     "arrived": 22885642
+    },
+    {
+     "written": 22188737,
+     "arrived": 22188737
+    },
+    {
+     "written": 21873939,
+     "arrived": 21873939
+    },
+    {
+     "written": 21845677,
+     "arrived": 21845677
+    }
+   ],
+   "survivors": 0,
+   "programsLeft": 0,
+   "ownerEnded": true
+  }
+ ],
+ "race": [
+  {
+   "owner": "helper",
+   "pairs": 100,
+   "oneConnected": 100,
+   "bothConnected": 0,
+   "noneConnected": 0,
+   "twoOwnersAlive": 0,
+   "bothConnectedStale": 0,
+   "ownersLeft": 0
+  },
+  {
+   "owner": "rust",
+   "pairs": 100,
+   "oneConnected": 100,
+   "bothConnected": 0,
+   "noneConnected": 0,
+   "twoOwnersAlive": 6,
+   "bothConnectedStale": 0,
+   "ownersLeft": 0
+  }
+ ],
+ "twoCopies": [
+  {
+   "owner": "helper",
+   "pairs": 5,
+   "bothRefused": 0,
+   "bothConnected": 0,
+   "extraOwners": 0,
+   "ready": [
+    726,
+    2392,
+    1688,
+    1004,
+    1267
+   ],
+   "message": "Error: busy"
+  },
+  {
+   "owner": "rust+checkpoints",
+   "pairs": 5,
+   "bothRefused": 0,
+   "bothConnected": 0,
+   "extraOwners": 0,
+   "ready": [
+    580,
+    511,
+    500,
+    434,
+    444
+   ],
+   "message": "Error: the host is gone"
+  }
+ ],
+ "replacedBuild": [
+  {
+   "owner": "helper",
+   "sameOwner": true,
+   "samePid": true,
+   "sameScreen": true,
+   "newTerminalAfterReplacing": "works",
+   "newTerminalAfterMovingTheApp": "Error: Error: posix_spawnp failed.",
+   "survivors": 0
+  },
+  {
+   "owner": "rust+checkpoints",
+   "sameOwner": true,
+   "samePid": true,
+   "sameScreen": false,
+   "newTerminalAfterReplacing": "works",
+   "newTerminalAfterMovingTheApp": "works",
+   "survivors": 0
+  },
+  {
+   "owner": "helper",
+   "sameOwner": true,
+   "samePid": true,
+   "sameScreen": true,
+   "newTerminalAfterReplacing": "works",
+   "newTerminalAfterMovingTheApp": "Error: Error: posix_spawnp failed.",
+   "survivors": 0
+  },
+  {
+   "owner": "rust+checkpoints",
+   "sameOwner": true,
+   "samePid": true,
+   "sameScreen": true,
+   "newTerminalAfterReplacing": "works",
+   "newTerminalAfterMovingTheApp": "works",
+   "survivors": 0
+  },
+  {
+   "owner": "helper",
+   "sameOwner": true,
+   "samePid": true,
+   "sameScreen": true,
+   "newTerminalAfterReplacing": "works",
+   "newTerminalAfterMovingTheApp": "Error: Error: posix_spawnp failed.",
+   "survivors": 0
+  },
+  {
+   "owner": "rust+checkpoints",
+   "sameOwner": true,
+   "samePid": true,
+   "sameScreen": true,
+   "newTerminalAfterReplacing": "works",
+   "newTerminalAfterMovingTheApp": "works",
+   "survivors": 0
+  }
+ ],
+ "stop": [
+  [
+   {
+    "owner": "helper",
+    "how": "close",
+    "ms": 0,
+    "started": 6,
+    "left": [
+     "main program",
+     "ignores signals",
+     "own session",
+     "daemon, macOS program",
+     "own process group",
+     "daemon"
+    ]
+   },
+   {
+    "owner": "helper",
+    "how": "stop all",
+    "ms": 12154,
+    "started": 6,
+    "left": [
+     "daemon, macOS program"
+    ]
+   }
+  ],
+  [
+   {
+    "owner": "rust",
+    "how": "close",
+    "ms": 0,
+    "started": 6,
+    "left": [
+     "own session",
+     "daemon, macOS program",
+     "own process group",
+     "daemon"
+    ]
+   },
+   {
+    "owner": "rust",
+    "how": "stop all",
+    "ms": 2330,
+    "started": 6,
+    "left": [
+     "daemon, macOS program"
+    ]
+   }
+  ],
+  [
+   {
+    "owner": "helper",
+    "how": "close",
+    "ms": 0,
+    "started": 6,
+    "left": [
+     "main program",
+     "ignores signals",
+     "own session",
+     "own process group",
+     "daemon, macOS program",
+     "daemon"
+    ]
+   },
+   {
+    "owner": "helper",
+    "how": "stop all",
+    "ms": 2149,
+    "started": 6,
+    "left": [
+     "daemon, macOS program"
+    ]
+   }
+  ],
+  [
+   {
+    "owner": "rust",
+    "how": "close",
+    "ms": 0,
+    "started": 6,
+    "left": [
+     "daemon, macOS program",
+     "own process group",
+     "own session",
+     "daemon"
+    ]
+   },
+   {
+    "owner": "rust",
+    "how": "stop all",
+    "ms": 2306,
+    "started": 6,
+    "left": [
+     "daemon, macOS program"
+    ]
+   }
+  ],
+  [
+   {
+    "owner": "helper",
+    "how": "close",
+    "ms": 0,
+    "started": 6,
+    "left": [
+     "main program",
+     "own session",
+     "ignores signals",
+     "own process group",
+     "daemon, macOS program",
+     "daemon"
+    ]
+   },
+   {
+    "owner": "helper",
+    "how": "stop all",
+    "ms": 2221,
+    "started": 6,
+    "left": [
+     "daemon, macOS program"
+    ]
+   }
+  ],
+  [
+   {
+    "owner": "rust",
+    "how": "close",
+    "ms": 3,
+    "started": 6,
+    "left": [
+     "own process group",
+     "daemon, macOS program",
+     "own session",
+     "daemon"
+    ]
+   },
+   {
+    "owner": "rust",
+    "how": "stop all",
+    "ms": 2475,
+    "started": 6,
+    "left": [
+     "daemon, macOS program"
+    ]
+   }
+  ]
+ ],
+ "orphans": {
+  "crash": "was ended",
+  "host after crash": "still runs",
+  "detach": "still runs",
+  "host after detach": "still runs"
+ }
+}

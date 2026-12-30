@@ -1,0 +1,6895 @@
+{
+ "began": "2026-12-26T19:27:41.737Z",
+ "machine": {
+  "model": "Mac15,10",
+  "chip": "Apple M3 Max",
+  "cores": 14,
+  "memoryGB": 36,
+  "macOS": "26.6.2 (25G83)",
+  "power": "Battery Power",
+  "lowPowerMode": false,
+  "node": "v26.15.0",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "electron": "45.8.2",
+  "packages": {
+   "@xterm/xterm": "6.0.0",
+   "@xterm/addon-webgl": "0.19.0",
+   "node-pty": "1.1.0"
+  },
+  "display": {
+   "size": {
+    "width": 1512,
+    "height": 982
+   },
+   "scale": 2,
+   "hz": 120
+  }
+ },
+ "load": {
+  "before": 13.407,
+  "after": 6.4141
+ },
+ "parallel": 4,
+ "runs": [
+  {
+   "name": "8, scrollback 1,000",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 1000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 367.68,
+      "main": 37.845,
+      "gpu": 239.2,
+      "network": 7.3134,
+      "page": 55.017,
+      "host": 18.845,
+      "owner": 19.72
+     },
+     "rss": {
+      "total": 486.55,
+      "main": 131.02,
+      "gpu": 79.578,
+      "network": 40.328,
+      "page": 111.56,
+      "host": 62.109,
+      "owner": 61.953
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 820.05,
+      "main": 37.752,
+      "gpu": 671.84,
+      "network": 7.3134,
+      "page": 70.548,
+      "host": 20.157,
+      "owner": 23.407
+     },
+     "rss": {
+      "total": 561.2,
+      "main": 131.38,
+      "gpu": 98.828,
+      "network": 40.344,
+      "page": 142.5,
+      "host": 72.438,
+      "owner": 75.719
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 714.82,
+      "main": 37.892,
+      "gpu": 322.75,
+      "network": 7.3134,
+      "page": 155.2,
+      "host": 72.486,
+      "owner": 130.94
+     },
+     "rss": {
+      "total": 696.84,
+      "main": 124.75,
+      "gpu": 75.094,
+      "network": 38.406,
+      "page": 174.89,
+      "host": 115.44,
+      "owner": 168.27
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 711.63,
+      "main": 37.908,
+      "gpu": 322.75,
+      "network": 7.3134,
+      "page": 152,
+      "host": 72.486,
+      "owner": 130.94
+     },
+     "rss": {
+      "total": 709.05,
+      "main": 125.33,
+      "gpu": 74.406,
+      "network": 38.438,
+      "page": 185.41,
+      "host": 117.3,
+      "owner": 168.17
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.29704,
+     "main": 0.099014,
+     "gpu": 0.099014,
+     "network": 0.099014,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 13.458,
+     "main": 0,
+     "gpu": 5.6406,
+     "network": 0,
+     "page": 5.1458,
+     "host": 1.2864,
+     "owner": 1.3854,
+     "generators": 0.89061
+    }
+   },
+   "burst": {
+    "parsed": 1829.3,
+    "painted": 1958.9,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 144.43,
+      "main": 37.892,
+      "gpu": 28.532,
+      "network": 7.2821,
+      "page": 33.189,
+      "host": 18.798,
+      "owner": 20.032
+     },
+     "rss": {
+      "total": 475.69,
+      "main": 136.34,
+      "gpu": 71.438,
+      "network": 41.922,
+      "page": 98.719,
+      "host": 65.906,
+      "owner": 61.359
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 566.49,
+      "main": 37.845,
+      "gpu": 368.22,
+      "network": 7.2821,
+      "page": 111.31,
+      "host": 20.173,
+      "owner": 23.251
+     },
+     "rss": {
+      "total": 598.59,
+      "main": 136.42,
+      "gpu": 86.578,
+      "network": 41.938,
+      "page": 185.78,
+      "host": 72.938,
+      "owner": 74.938
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 739.13,
+      "main": 38.017,
+      "gpu": 71.532,
+      "network": 7.2821,
+      "page": 389.66,
+      "host": 60.486,
+      "owner": 173.49
+     },
+     "rss": {
+      "total": 990.67,
+      "main": 124.45,
+      "gpu": 73.875,
+      "network": 38.391,
+      "page": 435.42,
+      "host": 108.94,
+      "owner": 209.59
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 583.18,
+      "main": 38.033,
+      "gpu": 71.532,
+      "network": 7.2821,
+      "page": 233.69,
+      "host": 60.486,
+      "owner": 173.49
+     },
+     "rss": {
+      "total": 909.61,
+      "main": 125.36,
+      "gpu": 73.422,
+      "network": 38.406,
+      "page": 353.09,
+      "host": 110.5,
+      "owner": 208.83
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.19644,
+     "main": 0.098219,
+     "gpu": 0.098219,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 20.199,
+     "main": 0,
+     "gpu": 6.7002,
+     "network": 0,
+     "page": 10.839,
+     "host": 1.2809,
+     "owner": 1.3795,
+     "generators": 0.78826
+    }
+   },
+   "burst": {
+    "parsed": 2024.8,
+    "painted": 2147.8,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 367.91,
+      "main": 38.049,
+      "gpu": 241.91,
+      "network": 7.4071,
+      "page": 52.22,
+      "host": 18.923,
+      "owner": 19.657
+     },
+     "rss": {
+      "total": 556.59,
+      "main": 136.33,
+      "gpu": 102.38,
+      "network": 42.641,
+      "page": 137.91,
+      "host": 69.563,
+      "owner": 67.781
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 826.66,
+      "main": 37.939,
+      "gpu": 676.16,
+      "network": 7.4071,
+      "page": 72.501,
+      "host": 20.142,
+      "owner": 23.47
+     },
+     "rss": {
+      "total": 561.39,
+      "main": 135.91,
+      "gpu": 93.828,
+      "network": 42.016,
+      "page": 140.84,
+      "host": 73.563,
+      "owner": 75.234
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 889.51,
+      "main": 38.095,
+      "gpu": 322.81,
+      "network": 7.4071,
+      "page": 283.24,
+      "host": 69.97,
+      "owner": 179.89
+     },
+     "rss": {
+      "total": 961.25,
+      "main": 124.86,
+      "gpu": 90.813,
+      "network": 38.406,
+      "page": 357.86,
+      "host": 120.78,
+      "owner": 228.53
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 841.13,
+      "main": 38.095,
+      "gpu": 322.81,
+      "network": 7.4071,
+      "page": 234.86,
+      "host": 69.97,
+      "owner": 179.89
+     },
+     "rss": {
+      "total": 943.91,
+      "main": 125.47,
+      "gpu": 90.828,
+      "network": 38.438,
+      "page": 339.64,
+      "host": 121,
+      "owner": 228.53
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098911,
+     "main": 0,
+     "gpu": 0.098911,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 12.958,
+     "main": 0,
+     "gpu": 5.3991,
+     "network": 0,
+     "page": 4.9083,
+     "host": 1.2761,
+     "owner": 1.3743,
+     "generators": 0.78532
+    }
+   },
+   "burst": {
+    "parsed": 2205.6,
+    "painted": 2329.9,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer, no GPU rasterization",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu-rasterization",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 136.98,
+      "main": 37.814,
+      "gpu": 20.251,
+      "network": 7.3759,
+      "page": 34.111,
+      "host": 18.939,
+      "owner": 19.986
+     },
+     "rss": {
+      "total": 558.64,
+      "main": 153.8,
+      "gpu": 68.953,
+      "network": 48.25,
+      "page": 133.28,
+      "host": 77.563,
+      "owner": 76.797
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 297.44,
+      "main": 37.908,
+      "gpu": 95.61,
+      "network": 7.3759,
+      "page": 113.89,
+      "host": 20.736,
+      "owner": 23.439
+     },
+     "rss": {
+      "total": 648.53,
+      "main": 139.75,
+      "gpu": 62.688,
+      "network": 42.25,
+      "page": 255.5,
+      "host": 73.625,
+      "owner": 74.719
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 659.51,
+      "main": 37.767,
+      "gpu": 59.595,
+      "network": 7.3759,
+      "page": 345.95,
+      "host": 35.892,
+      "owner": 174.45
+     },
+     "rss": {
+      "total": 1039.1,
+      "main": 141.72,
+      "gpu": 62.75,
+      "network": 41.891,
+      "page": 470.94,
+      "host": 98.172,
+      "owner": 223.66
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 546.09,
+      "main": 37.767,
+      "gpu": 59.595,
+      "network": 7.3759,
+      "page": 232.53,
+      "host": 35.892,
+      "owner": 174.45
+     },
+     "rss": {
+      "total": 943.34,
+      "main": 141.75,
+      "gpu": 62.75,
+      "network": 41.891,
+      "page": 375.08,
+      "host": 98.219,
+      "owner": 223.66
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098915,
+     "main": 0.098915,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 28.287,
+     "main": 0,
+     "gpu": 2.7597,
+     "network": 0,
+     "page": 22.669,
+     "host": 1.3799,
+     "owner": 1.4784,
+     "generators": 0.78849
+    }
+   },
+   "burst": {
+    "parsed": 2123.4,
+    "painted": 2246.1,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "window only",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 0,
+    "visible": null,
+    "empty": true
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 75.848,
+      "main": 37.439,
+      "gpu": 12.095,
+      "network": 7.1571,
+      "page": 20.142
+     },
+     "rss": {
+      "total": 367.64,
+      "main": 153.27,
+      "gpu": 68.313,
+      "network": 48.047,
+      "page": 98.016
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.099016,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0.099016,
+     "generators": 0
+    }
+   },
+   "errors": []
+  },
+  {
+   "name": "8, node-pty in the app, no copies",
+   "config": {
+    "owner": "app",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "copy": false
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 344.66,
+      "main": 37.955,
+      "gpu": 238.06,
+      "network": 7.2665,
+      "page": 52.392,
+      "host": 19.173
+     },
+     "rss": {
+      "total": 530.75,
+      "main": 153.97,
+      "gpu": 103.95,
+      "network": 48.172,
+      "page": 147.11,
+      "host": 77.547
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 795.57,
+      "main": 37.986,
+      "gpu": 670.38,
+      "network": 7.2665,
+      "page": 71.095,
+      "host": 19.72
+     },
+     "rss": {
+      "total": 534.81,
+      "main": 152.67,
+      "gpu": 103.94,
+      "network": 47.516,
+      "page": 151.22,
+      "host": 79.469
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 681.16,
+      "main": 37.877,
+      "gpu": 284.38,
+      "network": 7.2665,
+      "page": 334.49,
+      "host": 28.111
+     },
+     "rss": {
+      "total": 706.03,
+      "main": 127.34,
+      "gpu": 85.5,
+      "network": 39.484,
+      "page": 371.89,
+      "host": 81.813
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 574.54,
+      "main": 37.877,
+      "gpu": 284.19,
+      "network": 7.2665,
+      "page": 228.05,
+      "host": 28.111
+     },
+     "rss": {
+      "total": 692.36,
+      "main": 127.38,
+      "gpu": 85.5,
+      "network": 39.484,
+      "page": 358.14,
+      "host": 81.859
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.099031,
+     "main": 0.099031,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 11.978,
+     "main": 0,
+     "gpu": 5.5437,
+     "network": 0,
+     "page": 5.3457,
+     "host": 1.0889,
+     "generators": 0.79196
+    }
+   },
+   "burst": {
+    "parsed": 1152.3,
+    "painted": 1281.9,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "1 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 1,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 160.8,
+      "main": 38.033,
+      "gpu": 50.282,
+      "network": 7.329,
+      "page": 31.798,
+      "host": 18.751,
+      "owner": 17.439
+     },
+     "rss": {
+      "total": 561.59,
+      "main": 153.19,
+      "gpu": 89.25,
+      "network": 47.953,
+      "page": 125.06,
+      "host": 76.625,
+      "owner": 69.516
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 541.49,
+      "main": 38.111,
+      "gpu": 421.02,
+      "network": 7.3134,
+      "page": 39.939,
+      "host": 19.923,
+      "owner": 18.126
+     },
+     "rss": {
+      "total": 492.7,
+      "main": 128.72,
+      "gpu": 77.406,
+      "network": 39.922,
+      "page": 113.56,
+      "host": 65.594,
+      "owner": 67.5
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 266.9,
+      "main": 38.189,
+      "gpu": 57.892,
+      "network": 7.3134,
+      "page": 64.08,
+      "host": 59.251,
+      "owner": 43.126
+     },
+     "rss": {
+      "total": 573.23,
+      "main": 130.2,
+      "gpu": 77.422,
+      "network": 39.906,
+      "page": 139.23,
+      "host": 98.734,
+      "owner": 87.734
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 261.98,
+      "main": 38.189,
+      "gpu": 57.61,
+      "network": 7.3134,
+      "page": 59.439,
+      "host": 59.251,
+      "owner": 43.126
+     },
+     "rss": {
+      "total": 572.11,
+      "main": 130.28,
+      "gpu": 76.016,
+      "network": 39.906,
+      "page": 139.25,
+      "host": 98.922,
+      "owner": 87.734
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.1979,
+     "main": 0.098948,
+     "gpu": 0,
+     "network": 0.098948,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 4.2486,
+     "main": 0,
+     "gpu": 1.9761,
+     "network": 0,
+     "page": 1.5809,
+     "host": 0.29642,
+     "owner": 0.39522,
+     "generators": 0.098806
+    }
+   },
+   "burst": {
+    "parsed": 264.1,
+    "painted": 276,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, scrollback 10,000",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 10000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 368.4,
+      "main": 37.97,
+      "gpu": 238.55,
+      "network": 7.329,
+      "page": 55.923,
+      "host": 18.845,
+      "owner": 20.032
+     },
+     "rss": {
+      "total": 607.97,
+      "main": 153.09,
+      "gpu": 103.72,
+      "network": 47.875,
+      "page": 149.72,
+      "host": 76.828,
+      "owner": 76.734
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 748.51,
+      "main": 40.424,
+      "gpu": 595.33,
+      "network": 7.329,
+      "page": 72.642,
+      "host": 20.548,
+      "owner": 23.204
+     },
+     "rss": {
+      "total": 552.72,
+      "main": 145.56,
+      "gpu": 87.094,
+      "network": 39.625,
+      "page": 136.56,
+      "host": 70.25,
+      "owner": 73.625
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1091.1,
+      "main": 40.58,
+      "gpu": 322.36,
+      "network": 7.329,
+      "page": 399.94,
+      "host": 54.47,
+      "owner": 278.2
+     },
+     "rss": {
+      "total": 1225,
+      "main": 144.61,
+      "gpu": 95.547,
+      "network": 39.609,
+      "page": 494.84,
+      "host": 120.44,
+      "owner": 329.94
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1014.1,
+      "main": 40.595,
+      "gpu": 322.33,
+      "network": 7.329,
+      "page": 322.92,
+      "host": 54.47,
+      "owner": 278.2
+     },
+     "rss": {
+      "total": 1203.5,
+      "main": 144.67,
+      "gpu": 95.578,
+      "network": 39.609,
+      "page": 473.33,
+      "host": 120.38,
+      "owner": 329.89
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 14.341,
+     "main": 0.3956,
+     "gpu": 5.7362,
+     "network": 0,
+     "page": 5.4395,
+     "host": 1.3846,
+     "owner": 1.3846,
+     "generators": 0.8901
+    }
+   },
+   "burst": {
+    "parsed": 2090.9,
+    "painted": 2212.2,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer, no GPU at all",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 149.1,
+      "main": 37.517,
+      "gpu": 30.704,
+      "network": 7.2977,
+      "page": 41.267,
+      "host": 18.97,
+      "owner": 20.017
+     },
+     "rss": {
+      "total": 476.31,
+      "main": 135.09,
+      "gpu": 62.922,
+      "network": 41.344,
+      "page": 106.84,
+      "host": 65.266,
+      "owner": 64.844
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 295.87,
+      "main": 37.564,
+      "gpu": 63.501,
+      "network": 7.2977,
+      "page": 182.64,
+      "host": 20.501,
+      "owner": 23.423
+     },
+     "rss": {
+      "total": 686.03,
+      "main": 134.5,
+      "gpu": 106.39,
+      "network": 41,
+      "page": 257.73,
+      "host": 71.516,
+      "owner": 74.891
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 697.6,
+      "main": 37.127,
+      "gpu": 64.329,
+      "network": 7.2977,
+      "page": 401.13,
+      "host": 48.283,
+      "owner": 179.1
+     },
+     "rss": {
+      "total": 1335.8,
+      "main": 138.44,
+      "gpu": 166.28,
+      "network": 41,
+      "page": 563.86,
+      "host": 159.14,
+      "owner": 267.03
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 578.63,
+      "main": 37.127,
+      "gpu": 64.329,
+      "network": 7.2977,
+      "page": 282.16,
+      "host": 48.283,
+      "owner": 179.1
+     },
+     "rss": {
+      "total": 1168.9,
+      "main": 138.44,
+      "gpu": 107.33,
+      "network": 41,
+      "page": 456.23,
+      "host": 158.86,
+      "owner": 267.03
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098909,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0.098909,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 34.496,
+     "main": 0.8845,
+     "gpu": 12.285,
+     "network": 0,
+     "page": 18.378,
+     "host": 1.3759,
+     "owner": 1.5724,
+     "generators": 0.8845
+    }
+   },
+   "burst": {
+    "parsed": 2066.7,
+    "painted": 2182.6,
+    "longest": 58
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "0 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 0,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 111.4,
+      "main": 37.705,
+      "gpu": 12.11,
+      "network": 7.2509,
+      "page": 20.407,
+      "host": 18.72,
+      "owner": 16.439
+     },
+     "rss": {
+      "total": 446.17,
+      "main": 137.38,
+      "gpu": 60.719,
+      "network": 41.625,
+      "page": 83,
+      "host": 66.609,
+      "owner": 56.844
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    }
+   },
+   "errors": []
+  },
+  {
+   "name": "8, 7 hidden but mounted",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": 1,
+    "away": "hidden"
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 328.9,
+      "main": 37.658,
+      "gpu": 202.59,
+      "network": 7.2822,
+      "page": 52.986,
+      "host": 18.814,
+      "owner": 19.829
+     },
+     "rss": {
+      "total": 608.39,
+      "main": 153.13,
+      "gpu": 106.23,
+      "network": 47.969,
+      "page": 148.31,
+      "host": 76.703,
+      "owner": 76.047
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 714.21,
+      "main": 37.533,
+      "gpu": 572.89,
+      "network": 7.2822,
+      "page": 63.486,
+      "host": 20.189,
+      "owner": 23.204
+     },
+     "rss": {
+      "total": 546.34,
+      "main": 130.08,
+      "gpu": 90.75,
+      "network": 41.078,
+      "page": 137.38,
+      "host": 71.828,
+      "owner": 75.234
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 744.62,
+      "main": 37.611,
+      "gpu": 213.66,
+      "network": 7.2822,
+      "page": 250.85,
+      "host": 66.158,
+      "owner": 179.53
+     },
+     "rss": {
+      "total": 914.94,
+      "main": 130.19,
+      "gpu": 87.953,
+      "network": 41.078,
+      "page": 311.39,
+      "host": 121.86,
+      "owner": 222.47
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 723.05,
+      "main": 37.611,
+      "gpu": 213.66,
+      "network": 7.2822,
+      "page": 229.28,
+      "host": 66.158,
+      "owner": 179.53
+     },
+     "rss": {
+      "total": 898.63,
+      "main": 130.23,
+      "gpu": 87.953,
+      "network": 41.078,
+      "page": 294.97,
+      "host": 121.92,
+      "owner": 222.47
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.29627,
+     "main": 0.19751,
+     "gpu": 0.098756,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 7.6878,
+     "main": 0,
+     "gpu": 2.2669,
+     "network": 0,
+     "page": 2.7597,
+     "host": 1.2813,
+     "owner": 1.3799,
+     "generators": 0.88705
+    }
+   },
+   "burst": {
+    "parsed": 1854.7,
+    "painted": 1864.8,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "4 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 4,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 251.13,
+      "main": 38.033,
+      "gpu": 132.95,
+      "network": 7.3602,
+      "page": 41.72,
+      "host": 18.767,
+      "owner": 18.376
+     },
+     "rss": {
+      "total": 585.17,
+      "main": 153.91,
+      "gpu": 97.297,
+      "network": 47.938,
+      "page": 137.19,
+      "host": 76.672,
+      "owner": 72.172
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 670.82,
+      "main": 37.986,
+      "gpu": 535.94,
+      "network": 7.3602,
+      "page": 52.564,
+      "host": 21.173,
+      "owner": 22.251
+     },
+     "rss": {
+      "total": 534.64,
+      "main": 130.08,
+      "gpu": 87.5,
+      "network": 40.766,
+      "page": 129.41,
+      "host": 72.5,
+      "owner": 74.391
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 568.1,
+      "main": 38.002,
+      "gpu": 188.64,
+      "network": 7.3602,
+      "page": 171.77,
+      "host": 51.533,
+      "owner": 117.44
+     },
+     "rss": {
+      "total": 765.83,
+      "main": 130.52,
+      "gpu": 87.531,
+      "network": 40.766,
+      "page": 246.25,
+      "host": 101.92,
+      "owner": 158.84
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 533.3,
+      "main": 38.002,
+      "gpu": 188.49,
+      "network": 7.3602,
+      "page": 137.13,
+      "host": 51.533,
+      "owner": 117.44
+     },
+     "rss": {
+      "total": 754.03,
+      "main": 130.55,
+      "gpu": 87.531,
+      "network": 40.766,
+      "page": 234.38,
+      "host": 101.97,
+      "owner": 158.84
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.29698,
+     "main": 0.19799,
+     "gpu": 0.098994,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 10.452,
+     "main": 0,
+     "gpu": 4.24,
+     "network": 0,
+     "page": 4.0428,
+     "host": 0.98604,
+     "owner": 1.1833,
+     "generators": 0.39442
+    }
+   },
+   "burst": {
+    "parsed": 814.7,
+    "painted": 873.4,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, node-pty in the app",
+   "config": {
+    "owner": "app",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 352.71,
+      "main": 38.064,
+      "gpu": 238.42,
+      "network": 7.329,
+      "page": 56.111,
+      "host": 22.97
+     },
+     "rss": {
+      "total": 424.13,
+      "main": 133.73,
+      "gpu": 72.797,
+      "network": 40.641,
+      "page": 107.59,
+      "host": 69.359
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 813.13,
+      "main": 38.002,
+      "gpu": 680.7,
+      "network": 7.329,
+      "page": 72.439,
+      "host": 25.548
+     },
+     "rss": {
+      "total": 483.41,
+      "main": 134.63,
+      "gpu": 88.125,
+      "network": 40.641,
+      "page": 139.08,
+      "host": 80.938
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 841.52,
+      "main": 38.064,
+      "gpu": 363.64,
+      "network": 7.329,
+      "page": 267.67,
+      "host": 176.52
+     },
+     "rss": {
+      "total": 713.13,
+      "main": 123.69,
+      "gpu": 89.234,
+      "network": 38.906,
+      "page": 295.95,
+      "host": 165.34
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 805.05,
+      "main": 38.064,
+      "gpu": 363.64,
+      "network": 7.329,
+      "page": 231.2,
+      "host": 176.52
+     },
+     "rss": {
+      "total": 710.91,
+      "main": 124.84,
+      "gpu": 89.234,
+      "network": 38.922,
+      "page": 291.38,
+      "host": 166.53
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.19788,
+     "main": 0,
+     "gpu": 0,
+     "network": 0.098942,
+     "page": 0.098942,
+     "host": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 12.352,
+     "main": 0,
+     "gpu": 5.6326,
+     "network": 0,
+     "page": 5.1386,
+     "host": 1.5811,
+     "generators": 0.88937
+    }
+   },
+   "burst": {
+    "parsed": 1629.6,
+    "painted": 1759.2,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "16 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 16,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 599.3,
+      "main": 38.049,
+      "gpu": 456.44,
+      "network": 7.3134,
+      "page": 74.689,
+      "host": 18.986,
+      "owner": 22.454
+     },
+     "rss": {
+      "total": 530.13,
+      "main": 133.48,
+      "gpu": 86.344,
+      "network": 41.156,
+      "page": 133.2,
+      "host": 67.172,
+      "owner": 68.766
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 950.9,
+      "main": 38.002,
+      "gpu": 786.95,
+      "network": 7.3134,
+      "page": 90.986,
+      "host": 20.923,
+      "owner": 26.704
+     },
+     "rss": {
+      "total": 558.83,
+      "main": 119.52,
+      "gpu": 101.53,
+      "network": 38.547,
+      "page": 156.89,
+      "host": 68.266,
+      "owner": 74.078
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1392.6,
+      "main": 38.064,
+      "gpu": 619.06,
+      "network": 7.3134,
+      "page": 443.31,
+      "host": 46.189,
+      "owner": 260.94
+     },
+     "rss": {
+      "total": 1138.3,
+      "main": 122.05,
+      "gpu": 92.781,
+      "network": 38.406,
+      "page": 484.56,
+      "host": 100.69,
+      "owner": 299.84
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1303.9,
+      "main": 38.064,
+      "gpu": 619.06,
+      "network": 7.3134,
+      "page": 354.61,
+      "host": 46.189,
+      "owner": 260.94
+     },
+     "rss": {
+      "total": 1120.8,
+      "main": 122.11,
+      "gpu": 92.797,
+      "network": 38.422,
+      "page": 470.11,
+      "host": 100.77,
+      "owner": 296.58
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098801,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0.098801,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 23.823,
+     "main": 0,
+     "gpu": 9.5885,
+     "network": 0,
+     "page": 9.3908,
+     "host": 2.5701,
+     "owner": 2.2736,
+     "generators": 1.977
+    }
+   },
+   "burst": {
+    "parsed": 3983.3,
+    "painted": 4245.4,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "2 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 2,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 192.34,
+      "main": 37.767,
+      "gpu": 78.126,
+      "network": 7.3134,
+      "page": 36.517,
+      "host": 18.814,
+      "owner": 17.767
+     },
+     "rss": {
+      "total": 449.8,
+      "main": 126.2,
+      "gpu": 70.688,
+      "network": 39.891,
+      "page": 96.578,
+      "host": 60.578,
+      "owner": 55.859
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 570.48,
+      "main": 37.752,
+      "gpu": 444.61,
+      "network": 7.3134,
+      "page": 44.017,
+      "host": 20.72,
+      "owner": 20.236
+     },
+     "rss": {
+      "total": 492.47,
+      "main": 121.16,
+      "gpu": 76.625,
+      "network": 38.844,
+      "page": 116.58,
+      "host": 69.578,
+      "owner": 69.688
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 344.9,
+      "main": 37.783,
+      "gpu": 90.829,
+      "network": 7.3134,
+      "page": 93.783,
+      "host": 50.345,
+      "owner": 69.032
+     },
+     "rss": {
+      "total": 553.17,
+      "main": 122.22,
+      "gpu": 76.203,
+      "network": 38.438,
+      "page": 146.2,
+      "host": 85.922,
+      "owner": 84.188
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 310.63,
+      "main": 37.783,
+      "gpu": 90.407,
+      "network": 7.3134,
+      "page": 80.251,
+      "host": 50.345,
+      "owner": 48.72
+     },
+     "rss": {
+      "total": 551.73,
+      "main": 122.53,
+      "gpu": 75.813,
+      "network": 38.438,
+      "page": 146.7,
+      "host": 85.625,
+      "owner": 82.625
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098804,
+     "main": 0,
+     "gpu": 0,
+     "network": 0.098804,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 7.9051,
+     "main": 0,
+     "gpu": 3.2609,
+     "network": 0,
+     "page": 2.9644,
+     "host": 0.79051,
+     "owner": 0.88933,
+     "generators": 0.19763
+    }
+   },
+   "burst": {
+    "parsed": 442.7,
+    "painted": 470.8,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, four times the area",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "cols": 200,
+    "rows": 60
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 808.62,
+      "main": 37.97,
+      "gpu": 668.55,
+      "network": 7.3446,
+      "page": 64.595,
+      "host": 18.907,
+      "owner": 21.501
+     },
+     "rss": {
+      "total": 519.64,
+      "main": 130.39,
+      "gpu": 86.141,
+      "network": 41.313,
+      "page": 125.7,
+      "host": 65.938,
+      "owner": 70.156
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 1222.8,
+      "main": 37.861,
+      "gpu": 1060.8,
+      "network": 7.3446,
+      "page": 82.923,
+      "host": 20.298,
+      "owner": 24.392
+     },
+     "rss": {
+      "total": 548.95,
+      "main": 122.83,
+      "gpu": 96.656,
+      "network": 39.047,
+      "page": 146.86,
+      "host": 69.484,
+      "owner": 74.078
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1638.2,
+      "main": 38.002,
+      "gpu": 969.45,
+      "network": 7.3446,
+      "page": 330.91,
+      "host": 46.892,
+      "owner": 257.35
+     },
+     "rss": {
+      "total": 1039.1,
+      "main": 125.7,
+      "gpu": 84.625,
+      "network": 38.453,
+      "page": 398.2,
+      "host": 97.672,
+      "owner": 294.44
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1627.4,
+      "main": 38.033,
+      "gpu": 969.45,
+      "network": 7.3446,
+      "page": 319.99,
+      "host": 46.892,
+      "owner": 257.36
+     },
+     "rss": {
+      "total": 1028.7,
+      "main": 126,
+      "gpu": 83.984,
+      "network": 38.406,
+      "page": 388.59,
+      "host": 97.469,
+      "owner": 294.27
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 16.675,
+     "main": 0,
+     "gpu": 5.7227,
+     "network": 0,
+     "page": 7.8934,
+     "host": 1.5787,
+     "owner": 1.48,
+     "generators": 0.98667
+    }
+   },
+   "burst": {
+    "parsed": 2042.9,
+    "painted": 2159.9,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, 7 disposed",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": 1,
+    "away": "disposed"
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 185.34,
+      "main": 37.861,
+      "gpu": 56.173,
+      "network": 7.329,
+      "page": 48.189,
+      "host": 18.907,
+      "owner": 19.611
+     },
+     "rss": {
+      "total": 448.53,
+      "main": 125.33,
+      "gpu": 72.672,
+      "network": 40.172,
+      "page": 96.547,
+      "host": 57.922,
+      "owner": 55.891
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 561.13,
+      "main": 37.705,
+      "gpu": 421.83,
+      "network": 7.329,
+      "page": 54.126,
+      "host": 20.095,
+      "owner": 22.907
+     },
+     "rss": {
+      "total": 505.41,
+      "main": 126.91,
+      "gpu": 79.625,
+      "network": 40.188,
+      "page": 119.23,
+      "host": 65.922,
+      "owner": 73.531
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 375.73,
+      "main": 37.845,
+      "gpu": 62.126,
+      "network": 7.329,
+      "page": 79.361,
+      "host": 24.267,
+      "owner": 167.81
+     },
+     "rss": {
+      "total": 680.63,
+      "main": 125.58,
+      "gpu": 76.438,
+      "network": 38.406,
+      "page": 158.69,
+      "host": 75.625,
+      "owner": 205.89
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 367.16,
+      "main": 37.845,
+      "gpu": 62.126,
+      "network": 7.329,
+      "page": 70.798,
+      "host": 24.267,
+      "owner": 167.81
+     },
+     "rss": {
+      "total": 676.2,
+      "main": 125.98,
+      "gpu": 76.422,
+      "network": 38.422,
+      "page": 156.03,
+      "host": 75.016,
+      "owner": 204.33
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 5.5416,
+     "main": 0,
+     "gpu": 2.1771,
+     "network": 0,
+     "page": 1.7812,
+     "host": 0.39583,
+     "owner": 1.1875,
+     "generators": 0.98957
+    }
+   },
+   "burst": {
+    "parsed": 3080.2,
+    "painted": 3085.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "window only",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 0,
+    "visible": null,
+    "empty": true
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 75.958,
+      "main": 37.595,
+      "gpu": 12.032,
+      "network": 7.1571,
+      "page": 20.157
+     },
+     "rss": {
+      "total": 369.63,
+      "main": 153.72,
+      "gpu": 68.297,
+      "network": 48.078,
+      "page": 99.531
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.29679,
+     "main": 0.19786,
+     "gpu": 0,
+     "network": 0.098928,
+     "page": 0,
+     "generators": 0
+    }
+   },
+   "errors": []
+  },
+  {
+   "name": "0 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 0,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 110.85,
+      "main": 37.205,
+      "gpu": 12.157,
+      "network": 7.329,
+      "page": 20.392,
+      "host": 18.689,
+      "owner": 16.314
+     },
+     "rss": {
+      "total": 433.14,
+      "main": 130.45,
+      "gpu": 59.469,
+      "network": 41.375,
+      "page": 79.375,
+      "host": 64.906,
+      "owner": 57.563
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.09809,
+     "main": 0,
+     "gpu": 0.09809,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    }
+   },
+   "errors": []
+  },
+  {
+   "name": "8, no GPU rasterization",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu-rasterization",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 354.65,
+      "main": 37.627,
+      "gpu": 224,
+      "network": 7.2821,
+      "page": 56.955,
+      "host": 18.954,
+      "owner": 20.095
+     },
+     "rss": {
+      "total": 634.55,
+      "main": 153.14,
+      "gpu": 96.797,
+      "network": 47.844,
+      "page": 183.69,
+      "host": 76.875,
+      "owner": 76.203
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 734.29,
+      "main": 37.564,
+      "gpu": 582.63,
+      "network": 7.2665,
+      "page": 72.736,
+      "host": 21.532,
+      "owner": 23.47
+     },
+     "rss": {
+      "total": 546.61,
+      "main": 130.91,
+      "gpu": 85.438,
+      "network": 40.281,
+      "page": 148.94,
+      "host": 69.609,
+      "owner": 71.438
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 864.43,
+      "main": 37.674,
+      "gpu": 343.27,
+      "network": 7.2665,
+      "page": 268.95,
+      "host": 37.267,
+      "owner": 181.86
+     },
+     "rss": {
+      "total": 943.06,
+      "main": 124.27,
+      "gpu": 91.219,
+      "network": 38.375,
+      "page": 360.36,
+      "host": 91.516,
+      "owner": 237.33
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 832.59,
+      "main": 37.674,
+      "gpu": 343.27,
+      "network": 7.2665,
+      "page": 237.11,
+      "host": 37.267,
+      "owner": 181.86
+     },
+     "rss": {
+      "total": 928.19,
+      "main": 124.5,
+      "gpu": 91.234,
+      "network": 38.406,
+      "page": 345.14,
+      "host": 91.578,
+      "owner": 237.33
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.49497,
+     "main": 0.49497,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 15.531,
+     "main": 0.098924,
+     "gpu": 5.8365,
+     "network": 0,
+     "page": 6.2322,
+     "host": 1.6817,
+     "owner": 1.6817,
+     "generators": 0.89031
+    }
+   },
+   "burst": {
+    "parsed": 2052.3,
+    "painted": 2182.2,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, helper optimized for size",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "helperFlags": [
+     "--optimize-for-size"
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 365.19,
+      "main": 38.174,
+      "gpu": 238.8,
+      "network": 7.3446,
+      "page": 52.361,
+      "host": 18.845,
+      "owner": 19.954
+     },
+     "rss": {
+      "total": 606.63,
+      "main": 153.88,
+      "gpu": 103.59,
+      "network": 47.922,
+      "page": 148.11,
+      "host": 76.766,
+      "owner": 76.359
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 745.12,
+      "main": 38.142,
+      "gpu": 594.55,
+      "network": 7.3446,
+      "page": 72.814,
+      "host": 21.001,
+      "owner": 22.267
+     },
+     "rss": {
+      "total": 557.33,
+      "main": 135.44,
+      "gpu": 88.313,
+      "network": 41.5,
+      "page": 148,
+      "host": 70.969,
+      "owner": 73.109
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 806.9,
+      "main": 38.158,
+      "gpu": 322,
+      "network": 7.329,
+      "page": 287.64,
+      "host": 58.908,
+      "owner": 104.92
+     },
+     "rss": {
+      "total": 964.7,
+      "main": 123.83,
+      "gpu": 94.375,
+      "network": 38.438,
+      "page": 407.31,
+      "host": 137.97,
+      "owner": 162.78
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 750.68,
+      "main": 38.127,
+      "gpu": 322,
+      "network": 7.329,
+      "page": 229.58,
+      "host": 58.908,
+      "owner": 106.8
+     },
+     "rss": {
+      "total": 829.16,
+      "main": 123.97,
+      "gpu": 91.375,
+      "network": 38.438,
+      "page": 312.41,
+      "host": 106.72,
+      "owner": 156.25
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.49523,
+     "main": 0.29714,
+     "gpu": 0.099047,
+     "network": 0,
+     "page": 0.099047,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 15.878,
+     "main": 0,
+     "gpu": 6.2727,
+     "network": 0,
+     "page": 6.1747,
+     "host": 1.7642,
+     "owner": 1.6662,
+     "generators": 0.98011
+    }
+   },
+   "burst": {
+    "parsed": 2278.4,
+    "painted": 2409.1,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, Rust host",
+   "config": {
+    "owner": "rust+checkpoints",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 355.05,
+      "main": 38.002,
+      "gpu": 239.06,
+      "network": 7.2821,
+      "page": 56.111,
+      "host": 22.376,
+      "owner": 2.4379
+     },
+     "rss": {
+      "total": 544.45,
+      "main": 153.66,
+      "gpu": 104.02,
+      "network": 47.859,
+      "page": 151.41,
+      "host": 84.375,
+      "owner": 3.1406
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 772.05,
+      "main": 38.002,
+      "gpu": 636.56,
+      "network": 7.2821,
+      "page": 71.861,
+      "host": 25.642,
+      "owner": 3.6254
+     },
+     "rss": {
+      "total": 491.7,
+      "main": 136.67,
+      "gpu": 89.438,
+      "network": 41.109,
+      "page": 140.13,
+      "host": 81.219,
+      "owner": 3.1406
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 855.37,
+      "main": 37.986,
+      "gpu": 321.33,
+      "network": 7.2821,
+      "page": 254.22,
+      "host": 219.92,
+      "owner": 26.704
+     },
+     "rss": {
+      "total": 849,
+      "main": 124.69,
+      "gpu": 82.938,
+      "network": 38.438,
+      "page": 314.19,
+      "host": 265.47,
+      "owner": 23.281
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 812.4,
+      "main": 37.986,
+      "gpu": 321.33,
+      "network": 7.2821,
+      "page": 211.25,
+      "host": 219.92,
+      "owner": 26.704
+     },
+     "rss": {
+      "total": 831.36,
+      "main": 124.78,
+      "gpu": 82.938,
+      "network": 38.438,
+      "page": 296.42,
+      "host": 265.5,
+      "owner": 23.281
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.49485,
+     "main": 0.49485,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 13.346,
+     "main": 0,
+     "gpu": 5.9861,
+     "network": 0,
+     "page": 5.2992,
+     "host": 1.6683,
+     "owner": 0.39253,
+     "generators": 0.78507
+    }
+   },
+   "burst": {
+    "parsed": 4655.9,
+    "painted": 4786,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, node-pty in the app, no copies",
+   "config": {
+    "owner": "app",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "copy": false
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 343.38,
+      "main": 37.861,
+      "gpu": 237.19,
+      "network": 7.2978,
+      "page": 52.064,
+      "host": 19.142
+     },
+     "rss": {
+      "total": 422.97,
+      "main": 128.66,
+      "gpu": 82.891,
+      "network": 41.25,
+      "page": 109.98,
+      "host": 60.188
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 747.32,
+      "main": 37.939,
+      "gpu": 619.31,
+      "network": 7.2978,
+      "page": 73.251,
+      "host": 20.517
+     },
+     "rss": {
+      "total": 447.78,
+      "main": 124.03,
+      "gpu": 83.172,
+      "network": 38.75,
+      "page": 136.83,
+      "host": 65
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 647.33,
+      "main": 37.939,
+      "gpu": 327.24,
+      "network": 7.2978,
+      "page": 257.08,
+      "host": 29.626
+     },
+     "rss": {
+      "total": 729.97,
+      "main": 125.02,
+      "gpu": 92.953,
+      "network": 38.781,
+      "page": 382.56,
+      "host": 90.656
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 618.79,
+      "main": 37.939,
+      "gpu": 327.24,
+      "network": 7.2978,
+      "page": 228.53,
+      "host": 29.626
+     },
+     "rss": {
+      "total": 715.41,
+      "main": 125.02,
+      "gpu": 92.953,
+      "network": 38.781,
+      "page": 367.91,
+      "host": 90.75
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098915,
+     "main": 0.098915,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 13.432,
+     "main": 0.090151,
+     "gpu": 6.3106,
+     "network": 0,
+     "page": 5.95,
+     "host": 1.0818,
+     "generators": 1.3523
+    }
+   },
+   "burst": {
+    "parsed": 2036.6,
+    "painted": 2169.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer, no GPU at all",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 154.48,
+      "main": 37.564,
+      "gpu": 36.017,
+      "network": 7.4384,
+      "page": 41.376,
+      "host": 19.001,
+      "owner": 19.751
+     },
+     "rss": {
+      "total": 571.03,
+      "main": 153.48,
+      "gpu": 86.313,
+      "network": 48.359,
+      "page": 127.03,
+      "host": 77.703,
+      "owner": 78.141
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 304.29,
+      "main": 37.642,
+      "gpu": 97.313,
+      "network": 7.4384,
+      "page": 185.42,
+      "host": 20.282,
+      "owner": 23.392
+     },
+     "rss": {
+      "total": 717.45,
+      "main": 131.78,
+      "gpu": 139.86,
+      "network": 41.313,
+      "page": 256.23,
+      "host": 72.344,
+      "owner": 75.922
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 715.07,
+      "main": 37.705,
+      "gpu": 79.985,
+      "network": 7.4384,
+      "page": 419.11,
+      "host": 19.454,
+      "owner": 194.3
+     },
+     "rss": {
+      "total": 1130.7,
+      "main": 125.88,
+      "gpu": 111.5,
+      "network": 38.75,
+      "page": 498.97,
+      "host": 107.77,
+      "owner": 247.84
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 570.82,
+      "main": 37.767,
+      "gpu": 79.985,
+      "network": 7.4384,
+      "page": 274.8,
+      "host": 19.454,
+      "owner": 194.3
+     },
+     "rss": {
+      "total": 996.59,
+      "main": 125.53,
+      "gpu": 110.97,
+      "network": 38.406,
+      "page": 367.86,
+      "host": 106.89,
+      "owner": 246.94
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098952,
+     "main": 0.098952,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 46.983,
+     "main": 1.2831,
+     "gpu": 19.247,
+     "network": 0,
+     "page": 22.899,
+     "host": 1.7767,
+     "owner": 1.7767,
+     "generators": 0.98703
+    }
+   },
+   "burst": {
+    "parsed": 9394,
+    "painted": 9523.7,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 143.74,
+      "main": 37.97,
+      "gpu": 27.782,
+      "network": 7.3134,
+      "page": 33.314,
+      "host": 18.798,
+      "owner": 19.876
+     },
+     "rss": {
+      "total": 557.13,
+      "main": 153.98,
+      "gpu": 82.563,
+      "network": 48.219,
+      "page": 118.77,
+      "host": 77.422,
+      "owner": 76.172
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 584.68,
+      "main": 37.986,
+      "gpu": 384.58,
+      "network": 7.3134,
+      "page": 112.6,
+      "host": 20.611,
+      "owner": 23.517
+     },
+     "rss": {
+      "total": 570.47,
+      "main": 126.22,
+      "gpu": 78.844,
+      "network": 39.844,
+      "page": 181.84,
+      "host": 70.031,
+      "owner": 73.688
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 788.55,
+      "main": 38.064,
+      "gpu": 119.7,
+      "network": 7.3134,
+      "page": 398.31,
+      "host": 44.345,
+      "owner": 182.17
+     },
+     "rss": {
+      "total": 1066.8,
+      "main": 124.77,
+      "gpu": 81.172,
+      "network": 38.734,
+      "page": 482.92,
+      "host": 106.63,
+      "owner": 232.61
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 609.88,
+      "main": 38.064,
+      "gpu": 119.7,
+      "network": 7.3134,
+      "page": 219.64,
+      "host": 44.345,
+      "owner": 182.17
+     },
+     "rss": {
+      "total": 900.39,
+      "main": 124.66,
+      "gpu": 80.375,
+      "network": 38.406,
+      "page": 319.33,
+      "host": 105.91,
+      "owner": 231.72
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.09878,
+     "main": 0,
+     "gpu": 0,
+     "network": 0.09878,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 22.066,
+     "main": 0,
+     "gpu": 7.4533,
+     "network": 0,
+     "page": 11.572,
+     "host": 1.5691,
+     "owner": 1.471,
+     "generators": 0.9807
+    }
+   },
+   "burst": {
+    "parsed": 9384.6,
+    "painted": 9513.9,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, four times the area",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "cols": 200,
+    "rows": 60
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 809.3,
+      "main": 37.83,
+      "gpu": 667.49,
+      "network": 7.3446,
+      "page": 66.564,
+      "host": 18.907,
+      "owner": 21.423
+     },
+     "rss": {
+      "total": 628.7,
+      "main": 153.72,
+      "gpu": 105.41,
+      "network": 48.281,
+      "page": 163.75,
+      "host": 77.547,
+      "owner": 80
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 1219,
+      "main": 37.877,
+      "gpu": 1056.5,
+      "network": 7.329,
+      "page": 83.236,
+      "host": 20.454,
+      "owner": 24.564
+     },
+     "rss": {
+      "total": 564.63,
+      "main": 134.98,
+      "gpu": 91.391,
+      "network": 41.313,
+      "page": 149.66,
+      "host": 71.328,
+      "owner": 75.953
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1647.8,
+      "main": 37.877,
+      "gpu": 1043.9,
+      "network": 7.329,
+      "page": 316.97,
+      "host": 23.111,
+      "owner": 233
+     },
+     "rss": {
+      "total": 1052.2,
+      "main": 124.73,
+      "gpu": 94.172,
+      "network": 38.813,
+      "page": 404.48,
+      "host": 106.94,
+      "owner": 283.03
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1630.8,
+      "main": 37.892,
+      "gpu": 1043.9,
+      "network": 7.329,
+      "page": 299.94,
+      "host": 23.111,
+      "owner": 233
+     },
+     "rss": {
+      "total": 1042.9,
+      "main": 124.58,
+      "gpu": 93.375,
+      "network": 38.484,
+      "page": 398.06,
+      "host": 106.25,
+      "owner": 282.13
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.09637,
+     "main": 0,
+     "gpu": 0,
+     "network": 0.09637,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 19.24,
+     "main": 0,
+     "gpu": 6.8081,
+     "network": 0,
+     "page": 8.9788,
+     "host": 1.776,
+     "owner": 1.6774,
+     "generators": 1.0853
+    }
+   },
+   "burst": {
+    "parsed": 9457,
+    "painted": 9578.6,
+    "longest": 79
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "2 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 2,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 191.87,
+      "main": 38.033,
+      "gpu": 77.595,
+      "network": 7.2509,
+      "page": 36.236,
+      "host": 18.751,
+      "owner": 17.751
+     },
+     "rss": {
+      "total": 573.98,
+      "main": 153.94,
+      "gpu": 92.75,
+      "network": 48.203,
+      "page": 131.14,
+      "host": 77.344,
+      "owner": 70.609
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 566.24,
+      "main": 38.017,
+      "gpu": 439.24,
+      "network": 7.2353,
+      "page": 44.642,
+      "host": 20.673,
+      "owner": 20.392
+     },
+     "rss": {
+      "total": 513.91,
+      "main": 127.81,
+      "gpu": 83.25,
+      "network": 40.219,
+      "page": 120.75,
+      "host": 70.453,
+      "owner": 71.422
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 328.93,
+      "main": 38.017,
+      "gpu": 92.97,
+      "network": 7.2353,
+      "page": 100.17,
+      "host": 25.595,
+      "owner": 68.939
+     },
+     "rss": {
+      "total": 613.53,
+      "main": 127.89,
+      "gpu": 78.844,
+      "network": 40.219,
+      "page": 177.81,
+      "host": 77.844,
+      "owner": 110.92
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 311.1,
+      "main": 38.033,
+      "gpu": 92.626,
+      "network": 7.2353,
+      "page": 82.673,
+      "host": 25.595,
+      "owner": 68.939
+     },
+     "rss": {
+      "total": 608.44,
+      "main": 127.94,
+      "gpu": 78.859,
+      "network": 40.219,
+      "page": 172.63,
+      "host": 77.875,
+      "owner": 110.92
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 6.801,
+     "main": 0,
+     "gpu": 2.957,
+     "network": 0,
+     "page": 2.4641,
+     "host": 0.59139,
+     "owner": 0.78852,
+     "generators": 0.19713
+    }
+   },
+   "burst": {
+    "parsed": 467.8,
+    "painted": 497.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, 7 hidden but mounted",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": 1,
+    "away": "hidden"
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 325.98,
+      "main": 38.002,
+      "gpu": 200.64,
+      "network": 7.329,
+      "page": 51.548,
+      "host": 18.939,
+      "owner": 19.767
+     },
+     "rss": {
+      "total": 608.03,
+      "main": 154.02,
+      "gpu": 104.3,
+      "network": 48.266,
+      "page": 146.72,
+      "host": 77.563,
+      "owner": 77.172
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 708.13,
+      "main": 37.939,
+      "gpu": 566.61,
+      "network": 7.329,
+      "page": 62.939,
+      "host": 20.314,
+      "owner": 23.392
+     },
+     "rss": {
+      "total": 569.28,
+      "main": 135.97,
+      "gpu": 96.703,
+      "network": 41.563,
+      "page": 144.56,
+      "host": 72.906,
+      "owner": 77.578
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 682.32,
+      "main": 37.97,
+      "gpu": 211.56,
+      "network": 7.329,
+      "page": 213.11,
+      "host": 37.829,
+      "owner": 185.08
+     },
+     "rss": {
+      "total": 862.31,
+      "main": 134.77,
+      "gpu": 80.531,
+      "network": 41.203,
+      "page": 279.8,
+      "host": 92.125,
+      "owner": 233.89
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 672.51,
+      "main": 37.97,
+      "gpu": 211.56,
+      "network": 7.329,
+      "page": 203.3,
+      "host": 37.829,
+      "owner": 185.08
+     },
+     "rss": {
+      "total": 855.89,
+      "main": 134.8,
+      "gpu": 80.531,
+      "network": 41.203,
+      "page": 273.28,
+      "host": 92.188,
+      "owner": 233.89
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098176,
+     "main": 0.098176,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 9.0067,
+     "main": 0,
+     "gpu": 2.4744,
+     "network": 0,
+     "page": 3.1672,
+     "host": 1.6826,
+     "owner": 1.6826,
+     "generators": 0.89077
+    }
+   },
+   "burst": {
+    "parsed": 3145.3,
+    "painted": 3152.7,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, no GPU rasterization",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu-rasterization",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 351.19,
+      "main": 37.986,
+      "gpu": 223.91,
+      "network": 7.3447,
+      "page": 53.329,
+      "host": 18.923,
+      "owner": 19.954
+     },
+     "rss": {
+      "total": 633.61,
+      "main": 154,
+      "gpu": 97.359,
+      "network": 48.234,
+      "page": 179.72,
+      "host": 77.5,
+      "owner": 76.797
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 737.63,
+      "main": 37.845,
+      "gpu": 586.13,
+      "network": 7.3447,
+      "page": 73.626,
+      "host": 20.251,
+      "owner": 23.454
+     },
+     "rss": {
+      "total": 594.89,
+      "main": 144.42,
+      "gpu": 98.281,
+      "network": 44.734,
+      "page": 158.84,
+      "host": 73.141,
+      "owner": 75.469
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 786.07,
+      "main": 37.97,
+      "gpu": 309.78,
+      "network": 7.329,
+      "page": 229.66,
+      "host": 28.892,
+      "owner": 185.1
+     },
+     "rss": {
+      "total": 882.16,
+      "main": 132.48,
+      "gpu": 86.063,
+      "network": 40.344,
+      "page": 302.98,
+      "host": 86.328,
+      "owner": 233.95
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 776.13,
+      "main": 37.97,
+      "gpu": 309.78,
+      "network": 7.329,
+      "page": 219.72,
+      "host": 28.892,
+      "owner": 185.1
+     },
+     "rss": {
+      "total": 877.7,
+      "main": 132.53,
+      "gpu": 86.063,
+      "network": 40.344,
+      "page": 298.42,
+      "host": 86.391,
+      "owner": 233.95
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.19608,
+     "main": 0.098042,
+     "gpu": 0,
+     "network": 0,
+     "page": 0.098042,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 14.908,
+     "main": 0,
+     "gpu": 5.8292,
+     "network": 0,
+     "page": 6.0203,
+     "host": 1.529,
+     "owner": 1.529,
+     "generators": 0.86005
+    }
+   },
+   "burst": {
+    "parsed": 3239.1,
+    "painted": 3369.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer, no GPU rasterization",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu-rasterization",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 136.79,
+      "main": 37.752,
+      "gpu": 20.095,
+      "network": 7.2977,
+      "page": 34.079,
+      "host": 18.986,
+      "owner": 20.048
+     },
+     "rss": {
+      "total": 558.94,
+      "main": 153.72,
+      "gpu": 68.953,
+      "network": 48.234,
+      "page": 133.31,
+      "host": 77.875,
+      "owner": 76.844
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 292.63,
+      "main": 37.752,
+      "gpu": 89.892,
+      "network": 7.2977,
+      "page": 115.27,
+      "host": 20.392,
+      "owner": 23.532
+     },
+     "rss": {
+      "total": 702.28,
+      "main": 146.81,
+      "gpu": 65.984,
+      "network": 43.484,
+      "page": 283.25,
+      "host": 80.828,
+      "owner": 81.922
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 751.45,
+      "main": 37.861,
+      "gpu": 61.423,
+      "network": 7.2977,
+      "page": 420.36,
+      "host": 46.47,
+      "owner": 179.55
+     },
+     "rss": {
+      "total": 1065.1,
+      "main": 134.67,
+      "gpu": 61.781,
+      "network": 40.547,
+      "page": 500.84,
+      "host": 98.875,
+      "owner": 228.42
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 579.84,
+      "main": 37.877,
+      "gpu": 61.423,
+      "network": 7.2977,
+      "page": 248.74,
+      "host": 46.47,
+      "owner": 179.55
+     },
+     "rss": {
+      "total": 910.88,
+      "main": 134.72,
+      "gpu": 61.781,
+      "network": 40.547,
+      "page": 346.5,
+      "host": 98.906,
+      "owner": 228.42
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 32.948,
+     "main": 0,
+     "gpu": 3.0673,
+     "network": 0,
+     "page": 26.418,
+     "host": 1.682,
+     "owner": 1.781,
+     "generators": 0.79155
+    }
+   },
+   "burst": {
+    "parsed": 3288.9,
+    "painted": 3411.2,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "1 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 1,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 171.48,
+      "main": 37.658,
+      "gpu": 61.11,
+      "network": 7.1884,
+      "page": 32.376,
+      "host": 18.673,
+      "owner": 17.392
+     },
+     "rss": {
+      "total": 489.84,
+      "main": 132.03,
+      "gpu": 78.547,
+      "network": 41.078,
+      "page": 109.05,
+      "host": 68.172,
+      "owner": 60.969
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 548.59,
+      "main": 37.877,
+      "gpu": 427.2,
+      "network": 7.1884,
+      "page": 40.392,
+      "host": 19.861,
+      "owner": 19.111
+     },
+     "rss": {
+      "total": 478.08,
+      "main": 128.8,
+      "gpu": 73.656,
+      "network": 38.406,
+      "page": 107.7,
+      "host": 64.422,
+      "owner": 65.094
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 243.54,
+      "main": 37.752,
+      "gpu": 63.532,
+      "network": 7.1884,
+      "page": 64.72,
+      "host": 45.97,
+      "owner": 27.407
+     },
+     "rss": {
+      "total": 637.92,
+      "main": 125.59,
+      "gpu": 77.188,
+      "network": 38.438,
+      "page": 183.09,
+      "host": 127.66,
+      "owner": 85.953
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 237.15,
+      "main": 37.767,
+      "gpu": 63.235,
+      "network": 7.1884,
+      "page": 60.251,
+      "host": 45.97,
+      "owner": 25.767
+     },
+     "rss": {
+      "total": 546.88,
+      "main": 125.78,
+      "gpu": 74.969,
+      "network": 38.438,
+      "page": 139.69,
+      "host": 89.906,
+      "owner": 78.094
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098942,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0.098942,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 5.1577,
+     "main": 0.19463,
+     "gpu": 2.2383,
+     "network": 0,
+     "page": 1.849,
+     "host": 0.38926,
+     "owner": 0.48658,
+     "generators": 0.097316
+    }
+   },
+   "burst": {
+    "parsed": 391.2,
+    "painted": 398.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, node-pty in the app",
+   "config": {
+    "owner": "app",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 348.1,
+      "main": 37.924,
+      "gpu": 239.42,
+      "network": 7.2665,
+      "page": 51.689,
+      "host": 21.954
+     },
+     "rss": {
+      "total": 401.83,
+      "main": 128.06,
+      "gpu": 72.859,
+      "network": 41.313,
+      "page": 96.391,
+      "host": 63.203
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 724.15,
+      "main": 37.877,
+      "gpu": 589.75,
+      "network": 7.2665,
+      "page": 74.501,
+      "host": 25.642
+     },
+     "rss": {
+      "total": 465.02,
+      "main": 122.61,
+      "gpu": 84.297,
+      "network": 38.75,
+      "page": 141.13,
+      "host": 78.234
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 786.63,
+      "main": 37.642,
+      "gpu": 320.88,
+      "network": 7.2665,
+      "page": 260.35,
+      "host": 172.86
+     },
+     "rss": {
+      "total": 787.3,
+      "main": 128.14,
+      "gpu": 88.016,
+      "network": 38.422,
+      "page": 323.97,
+      "host": 208.75
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 747.19,
+      "main": 37.642,
+      "gpu": 320.88,
+      "network": 7.2665,
+      "page": 220.91,
+      "host": 172.86
+     },
+     "rss": {
+      "total": 780.38,
+      "main": 128.23,
+      "gpu": 88.016,
+      "network": 38.422,
+      "page": 317.05,
+      "host": 208.66
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.19769,
+     "main": 0.098844,
+     "gpu": 0,
+     "network": 0,
+     "page": 0.098844,
+     "host": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 20.052,
+     "main": 0.098777,
+     "gpu": 8.396,
+     "network": 0,
+     "page": 8.7911,
+     "host": 2.7657,
+     "generators": 0.98777
+    }
+   },
+   "burst": {
+    "parsed": 2690.9,
+    "painted": 2822.8,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, 7 disposed",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": 1,
+    "away": "disposed"
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 183.68,
+      "main": 37.939,
+      "gpu": 56.579,
+      "network": 7.3603,
+      "page": 45.298,
+      "host": 19.048,
+      "owner": 20.376
+     },
+     "rss": {
+      "total": 511.7,
+      "main": 133.16,
+      "gpu": 81.297,
+      "network": 41.453,
+      "page": 119.03,
+      "host": 67.578,
+      "owner": 69.188
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 559.91,
+      "main": 37.845,
+      "gpu": 422.5,
+      "network": 7.3603,
+      "page": 51.955,
+      "host": 20.173,
+      "owner": 23.126
+     },
+     "rss": {
+      "total": 485.44,
+      "main": 121.88,
+      "gpu": 76.594,
+      "network": 38.766,
+      "page": 112.09,
+      "host": 65.172,
+      "owner": 70.938
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 370.46,
+      "main": 37.892,
+      "gpu": 63.017,
+      "network": 7.3603,
+      "page": 80.455,
+      "host": 19.439,
+      "owner": 165.52
+     },
+     "rss": {
+      "total": 704.95,
+      "main": 122.59,
+      "gpu": 77.063,
+      "network": 38.438,
+      "page": 163.38,
+      "host": 85.406,
+      "owner": 218.08
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 360.71,
+      "main": 37.908,
+      "gpu": 63.017,
+      "network": 7.3603,
+      "page": 70.689,
+      "host": 19.439,
+      "owner": 165.52
+     },
+     "rss": {
+      "total": 700.23,
+      "main": 122.94,
+      "gpu": 76.672,
+      "network": 38.438,
+      "page": 159.88,
+      "host": 84.953,
+      "owner": 217.36
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 6.1237,
+     "main": 0,
+     "gpu": 2.3328,
+     "network": 0,
+     "page": 1.7496,
+     "host": 0.48601,
+     "owner": 1.5552,
+     "generators": 1.2636
+    }
+   },
+   "burst": {
+    "parsed": 3084,
+    "painted": 3092.9,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "16 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 16,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 597.43,
+      "main": 37.908,
+      "gpu": 453.91,
+      "network": 7.4384,
+      "page": 75.486,
+      "host": 19.095,
+      "owner": 22.22
+     },
+     "rss": {
+      "total": 552.41,
+      "main": 130.02,
+      "gpu": 100.17,
+      "network": 41.281,
+      "page": 146.55,
+      "host": 65.203,
+      "owner": 69.188
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 973.07,
+      "main": 37.97,
+      "gpu": 804.33,
+      "network": 7.4384,
+      "page": 95.001,
+      "host": 21.501,
+      "owner": 27.064
+     },
+     "rss": {
+      "total": 556.27,
+      "main": 126.59,
+      "gpu": 94.609,
+      "network": 38.734,
+      "page": 152.77,
+      "host": 70.125,
+      "owner": 73.438
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1405.3,
+      "main": 38.017,
+      "gpu": 613.69,
+      "network": 7.4384,
+      "page": 399.83,
+      "host": 83.345,
+      "owner": 286.3
+     },
+     "rss": {
+      "total": 1369.8,
+      "main": 126.36,
+      "gpu": 106.14,
+      "network": 38.406,
+      "page": 558.67,
+      "host": 168.94,
+      "owner": 371.33
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1351.9,
+      "main": 38.033,
+      "gpu": 613.69,
+      "network": 7.4384,
+      "page": 346.38,
+      "host": 83.345,
+      "owner": 286.3
+     },
+     "rss": {
+      "total": 1266.7,
+      "main": 126.47,
+      "gpu": 105.98,
+      "network": 38.406,
+      "page": 481.75,
+      "host": 162.16,
+      "owner": 351.89
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098779,
+     "main": 0.098779,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 29.39,
+     "main": 0,
+     "gpu": 11.907,
+     "network": 0,
+     "page": 11.813,
+     "host": 2.9295,
+     "owner": 2.7405,
+     "generators": 1.6065
+    }
+   },
+   "burst": {
+    "parsed": 5214.7,
+    "painted": 5461.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, scrollback 1,000",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 1000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 365.66,
+      "main": 38.111,
+      "gpu": 239.7,
+      "network": 7.5009,
+      "page": 51.705,
+      "host": 18.892,
+      "owner": 20.001
+     },
+     "rss": {
+      "total": 528.61,
+      "main": 139.67,
+      "gpu": 86.547,
+      "network": 42.078,
+      "page": 125.38,
+      "host": 67.469,
+      "owner": 67.469
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 810.62,
+      "main": 38.158,
+      "gpu": 660.25,
+      "network": 7.5321,
+      "page": 71.58,
+      "host": 20.564,
+      "owner": 23.486
+     },
+     "rss": {
+      "total": 534.17,
+      "main": 124.41,
+      "gpu": 90.516,
+      "network": 39.953,
+      "page": 135.33,
+      "host": 70.484,
+      "owner": 73.484
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 748.51,
+      "main": 37.752,
+      "gpu": 363.5,
+      "network": 7.4696,
+      "page": 161.14,
+      "host": 76.204,
+      "owner": 114.33
+     },
+     "rss": {
+      "total": 934.03,
+      "main": 130.94,
+      "gpu": 97.188,
+      "network": 40,
+      "page": 319.2,
+      "host": 152.56,
+      "owner": 194.14
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 737.6,
+      "main": 37.752,
+      "gpu": 363.5,
+      "network": 7.4696,
+      "page": 150.24,
+      "host": 76.204,
+      "owner": 114.33
+     },
+     "rss": {
+      "total": 932.41,
+      "main": 130.94,
+      "gpu": 97.188,
+      "network": 40,
+      "page": 317.55,
+      "host": 152.59,
+      "owner": 194.14
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.39601,
+     "main": 0.099003,
+     "gpu": 0.099003,
+     "network": 0,
+     "page": 0.099003,
+     "host": 0,
+     "owner": 0.099003,
+     "generators": 0
+    },
+    "steady": {
+     "total": 17.315,
+     "main": 0.098943,
+     "gpu": 6.926,
+     "network": 0,
+     "page": 6.6292,
+     "host": 1.781,
+     "owner": 1.8799,
+     "generators": 0.89049
+    }
+   },
+   "burst": {
+    "parsed": 2109.7,
+    "painted": 2236.5,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "4 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 4,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 250.93,
+      "main": 38.174,
+      "gpu": 132.41,
+      "network": 7.3134,
+      "page": 41.939,
+      "host": 18.845,
+      "owner": 18.314
+     },
+     "rss": {
+      "total": 491.66,
+      "main": 129.75,
+      "gpu": 78.641,
+      "network": 41.281,
+      "page": 115.34,
+      "host": 65,
+      "owner": 61.641
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 672.09,
+      "main": 38.127,
+      "gpu": 537.33,
+      "network": 7.2665,
+      "page": 52.095,
+      "host": 21.204,
+      "owner": 22.501
+     },
+     "rss": {
+      "total": 538.94,
+      "main": 130.45,
+      "gpu": 88.25,
+      "network": 41.453,
+      "page": 130.16,
+      "host": 72.891,
+      "owner": 75.734
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 513.48,
+      "main": 37.877,
+      "gpu": 182.72,
+      "network": 7.2665,
+      "page": 149.63,
+      "host": 27.845,
+      "owner": 114.81
+     },
+     "rss": {
+      "total": 832.16,
+      "main": 133.66,
+      "gpu": 88.844,
+      "network": 41.094,
+      "page": 276.53,
+      "host": 112.13,
+      "owner": 179.91
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 498.48,
+      "main": 37.877,
+      "gpu": 182.63,
+      "network": 7.2665,
+      "page": 134.72,
+      "host": 27.845,
+      "owner": 114.81
+     },
+     "rss": {
+      "total": 820.2,
+      "main": 133.69,
+      "gpu": 88.844,
+      "network": 41.094,
+      "page": 264.5,
+      "host": 112.17,
+      "owner": 179.91
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098937,
+     "main": 0.098937,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 10.785,
+     "main": 0,
+     "gpu": 4.3141,
+     "network": 0,
+     "page": 4.118,
+     "host": 1.0785,
+     "owner": 1.2746,
+     "generators": 0.39219
+    }
+   },
+   "burst": {
+    "parsed": 932.3,
+    "painted": 993.2,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 369.88,
+      "main": 37.97,
+      "gpu": 240.08,
+      "network": 7.3134,
+      "page": 56.142,
+      "host": 18.923,
+      "owner": 19.704
+     },
+     "rss": {
+      "total": 516.38,
+      "main": 137.13,
+      "gpu": 82.031,
+      "network": 42.281,
+      "page": 119.28,
+      "host": 68.141,
+      "owner": 67.516
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 827.35,
+      "main": 37.908,
+      "gpu": 677.17,
+      "network": 7.2509,
+      "page": 71.829,
+      "host": 20.939,
+      "owner": 23.204
+     },
+     "rss": {
+      "total": 577.7,
+      "main": 136.16,
+      "gpu": 103.72,
+      "network": 41.938,
+      "page": 144.8,
+      "host": 75.047,
+      "owner": 76.047
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 950.8,
+      "main": 38.002,
+      "gpu": 401.47,
+      "network": 7.2509,
+      "page": 275.06,
+      "host": 59.454,
+      "owner": 181.31
+     },
+     "rss": {
+      "total": 1125.3,
+      "main": 136.38,
+      "gpu": 104.09,
+      "network": 41.938,
+      "page": 419.83,
+      "host": 153.78,
+      "owner": 269.23
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 901.7,
+      "main": 38.002,
+      "gpu": 401.45,
+      "network": 7.2509,
+      "page": 225.97,
+      "host": 59.454,
+      "owner": 181.31
+     },
+     "rss": {
+      "total": 1106.9,
+      "main": 136.38,
+      "gpu": 104.08,
+      "network": 41.938,
+      "page": 401.44,
+      "host": 153.8,
+      "owner": 269.23
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.099002,
+     "main": 0.099002,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 14.263,
+     "main": 0,
+     "gpu": 5.9429,
+     "network": 0,
+     "page": 5.3486,
+     "host": 1.4857,
+     "owner": 1.4857,
+     "generators": 1.1886
+    }
+   },
+   "burst": {
+    "parsed": 1919.3,
+    "painted": 2046.2,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, Rust host",
+   "config": {
+    "owner": "rust+checkpoints",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 354.1,
+      "main": 37.986,
+      "gpu": 238.41,
+      "network": 7.2352,
+      "page": 55.564,
+      "host": 22.517,
+      "owner": 2.6097
+     },
+     "rss": {
+      "total": 460.45,
+      "main": 137.42,
+      "gpu": 83.547,
+      "network": 41.969,
+      "page": 122.48,
+      "host": 73.5,
+      "owner": 1.5313
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 811.63,
+      "main": 37.955,
+      "gpu": 674.83,
+      "network": 7.1883,
+      "page": 73.111,
+      "host": 25.751,
+      "owner": 3.7191
+     },
+     "rss": {
+      "total": 523.31,
+      "main": 136.8,
+      "gpu": 104.98,
+      "network": 41.609,
+      "page": 153.84,
+      "host": 83.016,
+      "owner": 3.0625
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 871.69,
+      "main": 38.08,
+      "gpu": 322.97,
+      "network": 7.1883,
+      "page": 259.33,
+      "host": 231.39,
+      "owner": 24.907
+     },
+     "rss": {
+      "total": 1066.2,
+      "main": 139.13,
+      "gpu": 104.23,
+      "network": 41.609,
+      "page": 393.69,
+      "host": 363.14,
+      "owner": 24.359
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 827.48,
+      "main": 38.095,
+      "gpu": 322.97,
+      "network": 7.1883,
+      "page": 215.1,
+      "host": 231.39,
+      "owner": 24.907
+     },
+     "rss": {
+      "total": 1047.5,
+      "main": 139.13,
+      "gpu": 104.23,
+      "network": 41.609,
+      "page": 375.08,
+      "host": 363.14,
+      "owner": 24.344
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 14.788,
+     "main": 0.098588,
+     "gpu": 6.3096,
+     "network": 0,
+     "page": 6.0139,
+     "host": 1.9718,
+     "owner": 0.39435,
+     "generators": 0.98588
+    }
+   },
+   "burst": {
+    "parsed": 4800.4,
+    "painted": 4927.3,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, helper optimized for size",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "helperFlags": [
+     "--optimize-for-size"
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 368.79,
+      "main": 38.095,
+      "gpu": 242.42,
+      "network": 7.2821,
+      "page": 52.236,
+      "host": 18.97,
+      "owner": 20.017
+     },
+     "rss": {
+      "total": 614.05,
+      "main": 154.05,
+      "gpu": 109.53,
+      "network": 48.219,
+      "page": 147.44,
+      "host": 77.563,
+      "owner": 77.25
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 758.35,
+      "main": 38.08,
+      "gpu": 609.75,
+      "network": 7.2821,
+      "page": 71.58,
+      "host": 20.298,
+      "owner": 22.329
+     },
+     "rss": {
+      "total": 650.63,
+      "main": 153.3,
+      "gpu": 121.09,
+      "network": 47.859,
+      "page": 166.03,
+      "host": 80.297,
+      "owner": 82.047
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 777.7,
+      "main": 36.97,
+      "gpu": 323.89,
+      "network": 7.2821,
+      "page": 245.53,
+      "host": 75.658,
+      "owner": 100.16
+     },
+     "rss": {
+      "total": 1097,
+      "main": 153.17,
+      "gpu": 117.61,
+      "network": 47.859,
+      "page": 446.03,
+      "host": 153.03,
+      "owner": 179.34
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 759.79,
+      "main": 37.002,
+      "gpu": 323.89,
+      "network": 7.2821,
+      "page": 227.6,
+      "host": 75.658,
+      "owner": 100.16
+     },
+     "rss": {
+      "total": 1081.7,
+      "main": 153.2,
+      "gpu": 117.61,
+      "network": 47.859,
+      "page": 430.63,
+      "host": 153.05,
+      "owner": 179.34
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.099083,
+     "main": 0.099083,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 16.598,
+     "main": 0,
+     "gpu": 6.6786,
+     "network": 0,
+     "page": 6.7769,
+     "host": 1.5714,
+     "owner": 1.5714,
+     "generators": 0.88394
+    }
+   },
+   "burst": {
+    "parsed": 2080.1,
+    "painted": 2211,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, scrollback 10,000",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 10000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 368.66,
+      "main": 37.986,
+      "gpu": 238.72,
+      "network": 7.2665,
+      "page": 56.095,
+      "host": 18.876,
+      "owner": 19.97
+     },
+     "rss": {
+      "total": 608.55,
+      "main": 153.06,
+      "gpu": 103.98,
+      "network": 47.844,
+      "page": 150.22,
+      "host": 76.797,
+      "owner": 76.641
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 826.02,
+      "main": 38.002,
+      "gpu": 674.83,
+      "network": 7.2665,
+      "page": 71.564,
+      "host": 21.611,
+      "owner": 23.704
+     },
+     "rss": {
+      "total": 648.42,
+      "main": 153.13,
+      "gpu": 116.98,
+      "network": 47.844,
+      "page": 164.84,
+      "host": 82,
+      "owner": 83.625
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1134.9,
+      "main": 38.049,
+      "gpu": 361.8,
+      "network": 7.2665,
+      "page": 384.28,
+      "host": 64.204,
+      "owner": 291.22
+     },
+     "rss": {
+      "total": 1360,
+      "main": 153.14,
+      "gpu": 115.17,
+      "network": 47.828,
+      "page": 524.27,
+      "host": 157.02,
+      "owner": 362.56
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1061.7,
+      "main": 37.97,
+      "gpu": 361.8,
+      "network": 7.2665,
+      "page": 311.1,
+      "host": 64.204,
+      "owner": 291.22
+     },
+     "rss": {
+      "total": 1338.2,
+      "main": 153.13,
+      "gpu": 115.17,
+      "network": 47.828,
+      "page": 502.44,
+      "host": 157.06,
+      "owner": 362.56
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098974,
+     "main": 0.098974,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 13.044,
+     "main": 0,
+     "gpu": 5.5338,
+     "network": 0,
+     "page": 4.9409,
+     "host": 1.2846,
+     "owner": 1.2846,
+     "generators": 0.79054
+    }
+   },
+   "burst": {
+    "parsed": 2095.5,
+    "painted": 2231.3,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "4 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 4,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 249.32,
+      "main": 37.924,
+      "gpu": 131.44,
+      "network": 7.2509,
+      "page": 41.611,
+      "host": 18.845,
+      "owner": 18.314
+     },
+     "rss": {
+      "total": 579.95,
+      "main": 153.06,
+      "gpu": 95.141,
+      "network": 47.828,
+      "page": 135.06,
+      "host": 76.766,
+      "owner": 72.094
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 669.49,
+      "main": 37.939,
+      "gpu": 533.75,
+      "network": 7.2509,
+      "page": 53.048,
+      "host": 21.282,
+      "owner": 22.657
+     },
+     "rss": {
+      "total": 615.16,
+      "main": 153.23,
+      "gpu": 103.3,
+      "network": 47.828,
+      "page": 146.2,
+      "host": 82.047,
+      "owner": 82.547
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 570.79,
+      "main": 37.892,
+      "gpu": 191.42,
+      "network": 7.2509,
+      "page": 171.99,
+      "host": 51.517,
+      "owner": 117.35
+     },
+     "rss": {
+      "total": 913.3,
+      "main": 153.11,
+      "gpu": 103.13,
+      "network": 47.813,
+      "page": 295.13,
+      "host": 126.5,
+      "owner": 187.63
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 531.41,
+      "main": 37.892,
+      "gpu": 191.33,
+      "network": 7.2509,
+      "page": 132.7,
+      "host": 51.517,
+      "owner": 117.35
+     },
+     "rss": {
+      "total": 900.55,
+      "main": 153.13,
+      "gpu": 103.13,
+      "network": 47.813,
+      "page": 282.34,
+      "host": 126.52,
+      "owner": 187.63
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.19772,
+     "main": 0,
+     "gpu": 0,
+     "network": 0.09886,
+     "page": 0.09886,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 10.264,
+     "main": 0,
+     "gpu": 4.2439,
+     "network": 0,
+     "page": 3.8491,
+     "host": 0.98695,
+     "owner": 1.1843,
+     "generators": 0.39478
+    }
+   },
+   "burst": {
+    "parsed": 931.3,
+    "painted": 995.4,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, scrollback 1,000",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 1000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 366.9,
+      "main": 37.892,
+      "gpu": 241.7,
+      "network": 7.2352,
+      "page": 51.861,
+      "host": 18.876,
+      "owner": 19.564
+     },
+     "rss": {
+      "total": 613.05,
+      "main": 153.81,
+      "gpu": 110.08,
+      "network": 48.188,
+      "page": 146.44,
+      "host": 77.469,
+      "owner": 77.063
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 750.37,
+      "main": 37.83,
+      "gpu": 601.58,
+      "network": 7.2352,
+      "page": 71.22,
+      "host": 20.376,
+      "owner": 23.064
+     },
+     "rss": {
+      "total": 647.58,
+      "main": 153.02,
+      "gpu": 119.38,
+      "network": 47.828,
+      "page": 164.41,
+      "host": 80.141,
+      "owner": 82.813
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 667.27,
+      "main": 37.908,
+      "gpu": 323.3,
+      "network": 7.2352,
+      "page": 156.11,
+      "host": 38.673,
+      "owner": 115.92
+     },
+     "rss": {
+      "total": 997.16,
+      "main": 153.14,
+      "gpu": 118.27,
+      "network": 47.828,
+      "page": 331.94,
+      "host": 152.83,
+      "owner": 193.16
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 658.99,
+      "main": 37.924,
+      "gpu": 323.3,
+      "network": 7.2352,
+      "page": 147.81,
+      "host": 38.673,
+      "owner": 115.92
+     },
+     "rss": {
+      "total": 992.08,
+      "main": 153.14,
+      "gpu": 118.27,
+      "network": 47.828,
+      "page": 326.84,
+      "host": 152.84,
+      "owner": 193.16
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 13.048,
+     "main": 0,
+     "gpu": 5.494,
+     "network": 0,
+     "page": 5.0035,
+     "host": 1.2754,
+     "owner": 1.2754,
+     "generators": 0.78486
+    }
+   },
+   "burst": {
+    "parsed": 1925.6,
+    "painted": 2036.7,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "0 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 0,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 111.41,
+      "main": 37.736,
+      "gpu": 12.126,
+      "network": 7.3447,
+      "page": 20.329,
+      "host": 18.751,
+      "owner": 16.376
+     },
+     "rss": {
+      "total": 515.25,
+      "main": 153.64,
+      "gpu": 68.375,
+      "network": 48.266,
+      "page": 99.047,
+      "host": 77.25,
+      "owner": 68.672
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.09888,
+     "main": 0,
+     "gpu": 0.09888,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    }
+   },
+   "errors": []
+  },
+  {
+   "name": "8 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 366.35,
+      "main": 38.236,
+      "gpu": 239.59,
+      "network": 7.4071,
+      "page": 52.283,
+      "host": 18.954,
+      "owner": 20.126
+     },
+     "rss": {
+      "total": 610.17,
+      "main": 154.27,
+      "gpu": 105.66,
+      "network": 48.297,
+      "page": 147.41,
+      "host": 77.547,
+      "owner": 77
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 752.15,
+      "main": 38.158,
+      "gpu": 602.17,
+      "network": 7.4071,
+      "page": 71.689,
+      "host": 20.158,
+      "owner": 23.532
+     },
+     "rss": {
+      "total": 650.34,
+      "main": 154.23,
+      "gpu": 116.67,
+      "network": 48.297,
+      "page": 167.28,
+      "host": 80.578,
+      "owner": 83.281
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 890.57,
+      "main": 37.783,
+      "gpu": 359.38,
+      "network": 7.4071,
+      "page": 275.06,
+      "host": 42.064,
+      "owner": 180.66
+     },
+     "rss": {
+      "total": 1148.6,
+      "main": 136.78,
+      "gpu": 104.52,
+      "network": 41.156,
+      "page": 434.66,
+      "host": 159.06,
+      "owner": 272.44
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 841.34,
+      "main": 37.783,
+      "gpu": 359.38,
+      "network": 7.4071,
+      "page": 225.83,
+      "host": 42.064,
+      "owner": 180.66
+     },
+     "rss": {
+      "total": 1130.5,
+      "main": 136.81,
+      "gpu": 104.52,
+      "network": 41.156,
+      "page": 416.42,
+      "host": 159.11,
+      "owner": 272.44
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 15.628,
+     "main": 0,
+     "gpu": 6.3305,
+     "network": 0,
+     "page": 6.3305,
+     "host": 1.4837,
+     "owner": 1.4837,
+     "generators": 0.79131
+    }
+   },
+   "burst": {
+    "parsed": 1898.2,
+    "painted": 2016,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer, no GPU rasterization",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu-rasterization",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 136.85,
+      "main": 38.111,
+      "gpu": 20.235,
+      "network": 7.329,
+      "page": 34.017,
+      "host": 18.907,
+      "owner": 19.72
+     },
+     "rss": {
+      "total": 560.3,
+      "main": 154.02,
+      "gpu": 69.063,
+      "network": 48.266,
+      "page": 133.28,
+      "host": 77.516,
+      "owner": 78.156
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 298.32,
+      "main": 38.095,
+      "gpu": 96.517,
+      "network": 7.329,
+      "page": 113.89,
+      "host": 20.517,
+      "owner": 23.47
+     },
+     "rss": {
+      "total": 664.42,
+      "main": 136.66,
+      "gpu": 62.094,
+      "network": 41.5,
+      "page": 277.78,
+      "host": 72.344,
+      "owner": 74.047
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 720.91,
+      "main": 38.127,
+      "gpu": 67.157,
+      "network": 7.329,
+      "page": 386.42,
+      "host": 51.564,
+      "owner": 171.83
+     },
+     "rss": {
+      "total": 1209.6,
+      "main": 134.66,
+      "gpu": 62.422,
+      "network": 41.469,
+      "page": 558.86,
+      "host": 147.84,
+      "owner": 264.38
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 569.59,
+      "main": 38.142,
+      "gpu": 67.157,
+      "network": 7.329,
+      "page": 235.08,
+      "host": 51.564,
+      "owner": 171.83
+     },
+     "rss": {
+      "total": 1109.7,
+      "main": 134.7,
+      "gpu": 62.422,
+      "network": 41.469,
+      "page": 458.84,
+      "host": 147.89,
+      "owner": 264.38
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098965,
+     "main": 0,
+     "gpu": 0.098965,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 29.946,
+     "main": 0.098833,
+     "gpu": 2.8662,
+     "network": 0,
+     "page": 23.621,
+     "host": 1.6802,
+     "owner": 1.6802,
+     "generators": 0.8895
+    }
+   },
+   "burst": {
+    "parsed": 2544.2,
+    "painted": 2663.3,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, node-pty in the app",
+   "config": {
+    "owner": "app",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 351.82,
+      "main": 37.955,
+      "gpu": 238.44,
+      "network": 7.3134,
+      "page": 56.095,
+      "host": 22.189
+     },
+     "rss": {
+      "total": 541.61,
+      "main": 153.95,
+      "gpu": 103.72,
+      "network": 48.219,
+      "page": 151,
+      "host": 84.719
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 779.66,
+      "main": 37.924,
+      "gpu": 648.61,
+      "network": 7.3134,
+      "page": 71.423,
+      "host": 25.267
+     },
+     "rss": {
+      "total": 519.19,
+      "main": 135.11,
+      "gpu": 108.23,
+      "network": 42.25,
+      "page": 151.53,
+      "host": 82.063
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 824.59,
+      "main": 37.986,
+      "gpu": 361.47,
+      "network": 7.3134,
+      "page": 257.13,
+      "host": 172.74
+     },
+     "rss": {
+      "total": 916.31,
+      "main": 135.2,
+      "gpu": 98.625,
+      "network": 41.531,
+      "page": 402.14,
+      "host": 238.81
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 790.4,
+      "main": 37.939,
+      "gpu": 361.47,
+      "network": 7.3134,
+      "page": 222.99,
+      "host": 172.74
+     },
+     "rss": {
+      "total": 899.73,
+      "main": 135.19,
+      "gpu": 98.625,
+      "network": 41.531,
+      "page": 385.55,
+      "host": 238.84
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.19794,
+     "main": 0.098972,
+     "gpu": 0,
+     "network": 0.098972,
+     "page": 0,
+     "host": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 14.052,
+     "main": 0,
+     "gpu": 6.2891,
+     "network": 0,
+     "page": 5.896,
+     "host": 1.8671,
+     "generators": 0.78613
+    }
+   },
+   "burst": {
+    "parsed": 2121.1,
+    "painted": 2304.5,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, scrollback 10,000",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 10000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 371.05,
+      "main": 37.689,
+      "gpu": 241.49,
+      "network": 7.3446,
+      "page": 55.845,
+      "host": 18.923,
+      "owner": 20.017
+     },
+     "rss": {
+      "total": 611.31,
+      "main": 152.92,
+      "gpu": 107.31,
+      "network": 47.938,
+      "page": 149.81,
+      "host": 76.797,
+      "owner": 76.531
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 823.99,
+      "main": 37.627,
+      "gpu": 672.95,
+      "network": 7.3446,
+      "page": 73.564,
+      "host": 19.876,
+      "owner": 23.579
+     },
+     "rss": {
+      "total": 651.38,
+      "main": 152.91,
+      "gpu": 118.94,
+      "network": 47.922,
+      "page": 167.73,
+      "host": 80.469,
+      "owner": 83.406
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1178.4,
+      "main": 37.658,
+      "gpu": 400.49,
+      "network": 7.329,
+      "page": 446.3,
+      "host": 39.564,
+      "owner": 258.86
+     },
+     "rss": {
+      "total": 1313.1,
+      "main": 127.11,
+      "gpu": 99.734,
+      "network": 38.531,
+      "page": 538.94,
+      "host": 146.02,
+      "owner": 362.77
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1048.7,
+      "main": 37.658,
+      "gpu": 400.49,
+      "network": 7.329,
+      "page": 316.58,
+      "host": 39.564,
+      "owner": 258.86
+     },
+     "rss": {
+      "total": 1293.8,
+      "main": 127.75,
+      "gpu": 99.75,
+      "network": 38.563,
+      "page": 518.75,
+      "host": 146.19,
+      "owner": 362.77
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 15.338,
+     "main": 0,
+     "gpu": 6.2343,
+     "network": 0,
+     "page": 6.1354,
+     "host": 1.4844,
+     "owner": 1.4844,
+     "generators": 0.89062
+    }
+   },
+   "burst": {
+    "parsed": 2094.7,
+    "painted": 2223.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "2 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 2,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 190.96,
+      "main": 37.33,
+      "gpu": 77.876,
+      "network": 7.1884,
+      "page": 35.908,
+      "host": 18.642,
+      "owner": 17.767
+     },
+     "rss": {
+      "total": 568,
+      "main": 152.33,
+      "gpu": 91.953,
+      "network": 47.75,
+      "page": 129.48,
+      "host": 76.578,
+      "owner": 69.906
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 593.21,
+      "main": 37.283,
+      "gpu": 467.86,
+      "network": 7.1884,
+      "page": 44.392,
+      "host": 20.032,
+      "owner": 20.407
+     },
+     "rss": {
+      "total": 519.08,
+      "main": 133.64,
+      "gpu": 82.625,
+      "network": 40.016,
+      "page": 120.22,
+      "host": 70.406,
+      "owner": 72.172
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 338.43,
+      "main": 37.33,
+      "gpu": 105.75,
+      "network": 7.1884,
+      "page": 96.126,
+      "host": 25.47,
+      "owner": 70.532
+     },
+     "rss": {
+      "total": 729.38,
+      "main": 133.59,
+      "gpu": 82.828,
+      "network": 40,
+      "page": 201.7,
+      "host": 144.52,
+      "owner": 126.73
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 324.13,
+      "main": 37.33,
+      "gpu": 105.34,
+      "network": 7.1884,
+      "page": 82.236,
+      "host": 25.47,
+      "owner": 70.532
+     },
+     "rss": {
+      "total": 724.63,
+      "main": 133.67,
+      "gpu": 82.922,
+      "network": 40,
+      "page": 196.73,
+      "host": 144.56,
+      "owner": 126.73
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.09879,
+     "main": 0.09879,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 6.7285,
+     "main": 0,
+     "gpu": 2.8695,
+     "network": 0,
+     "page": 2.4737,
+     "host": 0.59369,
+     "owner": 0.79159,
+     "generators": 0.1979
+    }
+   },
+   "burst": {
+    "parsed": 436,
+    "painted": 461.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, 7 hidden but mounted",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": 1,
+    "away": "hidden"
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 329.02,
+      "main": 37.924,
+      "gpu": 199.95,
+      "network": 7.2978,
+      "page": 55.58,
+      "host": 18.892,
+      "owner": 19.626
+     },
+     "rss": {
+      "total": 611.55,
+      "main": 153.95,
+      "gpu": 103.98,
+      "network": 48.219,
+      "page": 150.8,
+      "host": 77.484,
+      "owner": 77.109
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 715.16,
+      "main": 38.033,
+      "gpu": 570.28,
+      "network": 7.2978,
+      "page": 65.955,
+      "host": 20.548,
+      "owner": 23.423
+     },
+     "rss": {
+      "total": 630.95,
+      "main": 153.63,
+      "gpu": 105.13,
+      "network": 47.859,
+      "page": 160.33,
+      "host": 81.078,
+      "owner": 82.938
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 730.63,
+      "main": 38.033,
+      "gpu": 206.66,
+      "network": 7.2978,
+      "page": 245.56,
+      "host": 63.954,
+      "owner": 179.61
+     },
+     "rss": {
+      "total": 1142.2,
+      "main": 153.75,
+      "gpu": 105.44,
+      "network": 47.859,
+      "page": 413.59,
+      "host": 150.16,
+      "owner": 271.44
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 698.3,
+      "main": 38.033,
+      "gpu": 206.66,
+      "network": 7.2978,
+      "page": 213.24,
+      "host": 63.954,
+      "owner": 179.61
+     },
+     "rss": {
+      "total": 1129.1,
+      "main": 153.75,
+      "gpu": 105.44,
+      "network": 47.859,
+      "page": 400.48,
+      "host": 150.17,
+      "owner": 271.44
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098657,
+     "main": 0.098657,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 7.2664,
+     "main": 0,
+     "gpu": 2.1603,
+     "network": 0,
+     "page": 2.5531,
+     "host": 1.2765,
+     "owner": 1.2765,
+     "generators": 0.78556
+    }
+   },
+   "burst": {
+    "parsed": 2156.7,
+    "painted": 2164.1,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, helper optimized for size",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "helperFlags": [
+     "--optimize-for-size"
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 364.19,
+      "main": 38.158,
+      "gpu": 238.38,
+      "network": 7.2978,
+      "page": 51.673,
+      "host": 18.986,
+      "owner": 19.954
+     },
+     "rss": {
+      "total": 609.25,
+      "main": 155.84,
+      "gpu": 103.56,
+      "network": 48.188,
+      "page": 146.94,
+      "host": 77.609,
+      "owner": 77.109
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 746.38,
+      "main": 38.22,
+      "gpu": 596.56,
+      "network": 7.2978,
+      "page": 72.126,
+      "host": 20.939,
+      "owner": 22.22
+     },
+     "rss": {
+      "total": 648.22,
+      "main": 155.47,
+      "gpu": 114.63,
+      "network": 47.828,
+      "page": 167.55,
+      "host": 80.859,
+      "owner": 81.891
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 767.96,
+      "main": 38.205,
+      "gpu": 322.97,
+      "network": 7.2978,
+      "page": 257.53,
+      "host": 58.767,
+      "owner": 95.236
+     },
+     "rss": {
+      "total": 1064.9,
+      "main": 155.52,
+      "gpu": 115.66,
+      "network": 47.828,
+      "page": 420.7,
+      "host": 147.83,
+      "owner": 177.39
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 739.82,
+      "main": 38.205,
+      "gpu": 322.97,
+      "network": 7.2978,
+      "page": 229.39,
+      "host": 58.767,
+      "owner": 95.236
+     },
+     "rss": {
+      "total": 1053.4,
+      "main": 155.52,
+      "gpu": 115.66,
+      "network": 47.828,
+      "page": 409.19,
+      "host": 147.84,
+      "owner": 177.39
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.29571,
+     "main": 0.29571,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 15.142,
+     "main": 0.098326,
+     "gpu": 5.9979,
+     "network": 0,
+     "page": 5.9979,
+     "host": 1.5732,
+     "owner": 1.4749,
+     "generators": 0.68828
+    }
+   },
+   "burst": {
+    "parsed": 2344.5,
+    "painted": 2468.6,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, node-pty in the app, no copies",
+   "config": {
+    "owner": "app",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "copy": false
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 347.37,
+      "main": 37.877,
+      "gpu": 237.45,
+      "network": 7.329,
+      "page": 55.704,
+      "host": 19.173
+     },
+     "rss": {
+      "total": 533.64,
+      "main": 153.73,
+      "gpu": 103.36,
+      "network": 48.219,
+      "page": 150.81,
+      "host": 77.516
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 720.35,
+      "main": 37.877,
+      "gpu": 593.19,
+      "network": 7.329,
+      "page": 73.142,
+      "host": 19.704
+     },
+     "rss": {
+      "total": 563.33,
+      "main": 153,
+      "gpu": 115.17,
+      "network": 47.859,
+      "page": 167.27,
+      "host": 80.031
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 615.65,
+      "main": 37.58,
+      "gpu": 260.91,
+      "network": 7.329,
+      "page": 292.66,
+      "host": 28.126
+     },
+     "rss": {
+      "total": 843.45,
+      "main": 136.89,
+      "gpu": 92.875,
+      "network": 39.813,
+      "page": 475.42,
+      "host": 98.453
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 546.02,
+      "main": 37.58,
+      "gpu": 260.7,
+      "network": 7.329,
+      "page": 223.24,
+      "host": 28.126
+     },
+     "rss": {
+      "total": 829.7,
+      "main": 136.89,
+      "gpu": 92.875,
+      "network": 39.813,
+      "page": 461.64,
+      "host": 98.484
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0,
+     "main": 0,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 15.52,
+     "main": 0.098851,
+     "gpu": 7.0184,
+     "network": 0,
+     "page": 7.0184,
+     "host": 1.3839,
+     "generators": 0.98851
+    }
+   },
+   "burst": {
+    "parsed": 1312.3,
+    "painted": 1443.5,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer, no GPU at all",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 148.37,
+      "main": 37.424,
+      "gpu": 30.829,
+      "network": 7.3602,
+      "page": 40.454,
+      "host": 18.907,
+      "owner": 20.064
+     },
+     "rss": {
+      "total": 559.97,
+      "main": 152.36,
+      "gpu": 80.422,
+      "network": 47.969,
+      "page": 125.02,
+      "host": 76.781,
+      "owner": 77.422
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 297.29,
+      "main": 37.408,
+      "gpu": 87.782,
+      "network": 7.3602,
+      "page": 184.45,
+      "host": 20.048,
+      "owner": 23.376
+     },
+     "rss": {
+      "total": 772.64,
+      "main": 152.45,
+      "gpu": 137.64,
+      "network": 47.969,
+      "page": 270.13,
+      "host": 80.141,
+      "owner": 84.313
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 703.7,
+      "main": 37.455,
+      "gpu": 128.16,
+      "network": 7.3602,
+      "page": 339.38,
+      "host": 43.236,
+      "owner": 189.02
+     },
+     "rss": {
+      "total": 1249.4,
+      "main": 132.94,
+      "gpu": 171.06,
+      "network": 40.563,
+      "page": 493.03,
+      "host": 154.64,
+      "owner": 257.13
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 578.66,
+      "main": 37.455,
+      "gpu": 71.189,
+      "network": 7.3602,
+      "page": 271.31,
+      "host": 43.236,
+      "owner": 189.02
+     },
+     "rss": {
+      "total": 1134.7,
+      "main": 132.98,
+      "gpu": 114.09,
+      "network": 40.563,
+      "page": 435.28,
+      "host": 154.69,
+      "owner": 257.13
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.29667,
+     "main": 0.09889,
+     "gpu": 0.09889,
+     "network": 0,
+     "page": 0.09889,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 41.06,
+     "main": 1.0779,
+     "gpu": 15.189,
+     "network": 0,
+     "page": 21.363,
+     "host": 1.6659,
+     "owner": 1.7639,
+     "generators": 0.78396
+    }
+   },
+   "burst": {
+    "parsed": 1932.1,
+    "painted": 2053.3,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "1 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 1,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 161.15,
+      "main": 37.799,
+      "gpu": 50.517,
+      "network": 7.2508,
+      "page": 32.329,
+      "host": 18.798,
+      "owner": 17.267
+     },
+     "rss": {
+      "total": 566.38,
+      "main": 153.8,
+      "gpu": 90.438,
+      "network": 48.188,
+      "page": 126.56,
+      "host": 77.344,
+      "owner": 70.047
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 536.07,
+      "main": 37.861,
+      "gpu": 416.53,
+      "network": 7.2508,
+      "page": 39.454,
+      "host": 20.032,
+      "owner": 17.876
+     },
+     "rss": {
+      "total": 581.58,
+      "main": 153.42,
+      "gpu": 92.25,
+      "network": 47.828,
+      "page": 133.95,
+      "host": 78.391,
+      "owner": 75.734
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 446.6,
+      "main": 37.924,
+      "gpu": 246.39,
+      "network": 7.2508,
+      "page": 63.283,
+      "host": 51.501,
+      "owner": 43.235
+     },
+     "rss": {
+      "total": 638.98,
+      "main": 134.36,
+      "gpu": 81.406,
+      "network": 41.328,
+      "page": 168.39,
+      "host": 117.8,
+      "owner": 95.703
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 252.44,
+      "main": 37.924,
+      "gpu": 57.095,
+      "network": 7.2508,
+      "page": 58.392,
+      "host": 51.501,
+      "owner": 43.235
+     },
+     "rss": {
+      "total": 636.69,
+      "main": 134.36,
+      "gpu": 81.359,
+      "network": 41.328,
+      "page": 166.13,
+      "host": 117.81,
+      "owner": 95.703
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.09714,
+     "main": 0.09714,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 4.7441,
+     "main": 0,
+     "gpu": 2.0755,
+     "network": 0,
+     "page": 1.779,
+     "host": 0.39534,
+     "owner": 0.49418,
+     "generators": 0.098835
+    }
+   },
+   "burst": {
+    "parsed": 459.3,
+    "painted": 466.9,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "16 terminals",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 16,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 578.93,
+      "main": 37.955,
+      "gpu": 436.31,
+      "network": 7.329,
+      "page": 60.173,
+      "host": 19.001,
+      "owner": 22.032
+     },
+     "rss": {
+      "total": 625.45,
+      "main": 153.88,
+      "gpu": 104.73,
+      "network": 48.219,
+      "page": 161.3,
+      "host": 77.641,
+      "owner": 79.688
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 944.34,
+      "main": 38.08,
+      "gpu": 776.25,
+      "network": 7.329,
+      "page": 81.564,
+      "host": 21.376,
+      "owner": 25.486
+     },
+     "rss": {
+      "total": 662.77,
+      "main": 149.83,
+      "gpu": 126.33,
+      "network": 47.859,
+      "page": 180.23,
+      "host": 81.156,
+      "owner": 77.359
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1345.4,
+      "main": 38.314,
+      "gpu": 614.17,
+      "network": 7.3134,
+      "page": 404.69,
+      "host": 32.22,
+      "owner": 258.16
+     },
+     "rss": {
+      "total": 1469.3,
+      "main": 137.36,
+      "gpu": 113.41,
+      "network": 41.188,
+      "page": 609.84,
+      "host": 176.5,
+      "owner": 391.05
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1280.2,
+      "main": 38.314,
+      "gpu": 608.39,
+      "network": 7.3134,
+      "page": 345.27,
+      "host": 32.22,
+      "owner": 258.16
+     },
+     "rss": {
+      "total": 1454.9,
+      "main": 137.41,
+      "gpu": 113.48,
+      "network": 41.188,
+      "page": 595.19,
+      "host": 176.55,
+      "owner": 391.05
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098984,
+     "main": 0.098984,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 25.314,
+     "main": 0.098883,
+     "gpu": 10.482,
+     "network": 0,
+     "page": 10.086,
+     "host": 2.4721,
+     "owner": 2.1754,
+     "generators": 1.681
+    }
+   },
+   "burst": {
+    "parsed": 4178.1,
+    "painted": 4440.4,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, 7 disposed",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": 1,
+    "away": "disposed"
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 186.8,
+      "main": 38.33,
+      "gpu": 60.61,
+      "network": 7.2977,
+      "page": 44.533,
+      "host": 18.876,
+      "owner": 20.032
+     },
+     "rss": {
+      "total": 478.55,
+      "main": 134.25,
+      "gpu": 77.563,
+      "network": 41.109,
+      "page": 108.27,
+      "host": 58.609,
+      "owner": 58.75
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 563.55,
+      "main": 38.267,
+      "gpu": 426.52,
+      "network": 7.2977,
+      "page": 51.548,
+      "host": 19.97,
+      "owner": 22.954
+     },
+     "rss": {
+      "total": 523.56,
+      "main": 133.7,
+      "gpu": 84.266,
+      "network": 40.766,
+      "page": 124.5,
+      "host": 65.875,
+      "owner": 74.453
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 385.34,
+      "main": 37.955,
+      "gpu": 68.782,
+      "network": 7.2977,
+      "page": 76.048,
+      "host": 30.47,
+      "owner": 167.85
+     },
+     "rss": {
+      "total": 749.53,
+      "main": 137.03,
+      "gpu": 85.219,
+      "network": 40.766,
+      "page": 167.19,
+      "host": 93.375,
+      "owner": 225.95
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 378.94,
+      "main": 37.955,
+      "gpu": 68.767,
+      "network": 7.2977,
+      "page": 69.673,
+      "host": 30.47,
+      "owner": 167.85
+     },
+     "rss": {
+      "total": 746.06,
+      "main": 137.05,
+      "gpu": 84.453,
+      "network": 40.766,
+      "page": 164.48,
+      "host": 93.391,
+      "owner": 225.92
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.98274,
+     "main": 0.88446,
+     "gpu": 0.098274,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 5.444,
+     "main": 0.29695,
+     "gpu": 2.1776,
+     "network": 0,
+     "page": 1.6827,
+     "host": 0.39593,
+     "owner": 0.89084,
+     "generators": 0.79185
+    }
+   },
+   "burst": {
+    "parsed": 1791.2,
+    "painted": 1802.4,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, four times the area",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "cols": 200,
+    "rows": 60
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 809.95,
+      "main": 38.361,
+      "gpu": 666.17,
+      "network": 7.329,
+      "page": 68.001,
+      "host": 18.939,
+      "owner": 21.407
+     },
+     "rss": {
+      "total": 483.3,
+      "main": 133.59,
+      "gpu": 79.125,
+      "network": 40.828,
+      "page": 115.11,
+      "host": 59.328,
+      "owner": 55.313
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 1219.4,
+      "main": 38.33,
+      "gpu": 1056,
+      "network": 7.329,
+      "page": 83.423,
+      "host": 20.47,
+      "owner": 24.798
+     },
+     "rss": {
+      "total": 569.89,
+      "main": 133.91,
+      "gpu": 96.719,
+      "network": 40.844,
+      "page": 150.2,
+      "host": 72.391,
+      "owner": 75.828
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 1680.7,
+      "main": 38.361,
+      "gpu": 968.42,
+      "network": 7.329,
+      "page": 398.77,
+      "host": 31.751,
+      "owner": 247.74
+     },
+     "rss": {
+      "total": 1204.5,
+      "main": 133.78,
+      "gpu": 95.078,
+      "network": 40.828,
+      "page": 494.88,
+      "host": 133.97,
+      "owner": 306.02
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 1584.9,
+      "main": 38.377,
+      "gpu": 968.42,
+      "network": 7.329,
+      "page": 302.95,
+      "host": 31.751,
+      "owner": 247.74
+     },
+     "rss": {
+      "total": 1195.9,
+      "main": 133.84,
+      "gpu": 95.078,
+      "network": 40.828,
+      "page": 486.09,
+      "host": 134.02,
+      "owner": 306.02
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.69251,
+     "main": 0.59358,
+     "gpu": 0,
+     "network": 0,
+     "page": 0.098929,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 16.903,
+     "main": 0.29482,
+     "gpu": 5.7981,
+     "network": 0,
+     "page": 7.9602,
+     "host": 1.4741,
+     "owner": 1.3758,
+     "generators": 0.88446
+    }
+   },
+   "burst": {
+    "parsed": 2045.2,
+    "painted": 2164.1,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, DOM renderer",
+   "config": {
+    "owner": "helper",
+    "renderer": "dom",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 141.9,
+      "main": 38.205,
+      "gpu": 26.97,
+      "network": 7.204,
+      "page": 32.267,
+      "host": 18.829,
+      "owner": 19.72
+     },
+     "rss": {
+      "total": 559.39,
+      "main": 154.58,
+      "gpu": 82.406,
+      "network": 48.234,
+      "page": 118.55,
+      "host": 77.484,
+      "owner": 78.141
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 614.82,
+      "main": 38.189,
+      "gpu": 415.25,
+      "network": 7.1884,
+      "page": 111.72,
+      "host": 20.704,
+      "owner": 23.392
+     },
+     "rss": {
+      "total": 585.13,
+      "main": 133.92,
+      "gpu": 81.406,
+      "network": 40.094,
+      "page": 185.11,
+      "host": 70.25,
+      "owner": 74.344
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 626.38,
+      "main": 38.22,
+      "gpu": 71.204,
+      "network": 7.1884,
+      "page": 283.5,
+      "host": 42.017,
+      "owner": 185.58
+     },
+     "rss": {
+      "total": 1113.6,
+      "main": 134.17,
+      "gpu": 81.641,
+      "network": 40.094,
+      "page": 438.33,
+      "host": 155.75,
+      "owner": 263.66
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 565.4,
+      "main": 38.22,
+      "gpu": 71.204,
+      "network": 7.1884,
+      "page": 222.52,
+      "host": 42.017,
+      "owner": 185.58
+     },
+     "rss": {
+      "total": 1065.2,
+      "main": 134.17,
+      "gpu": 81.641,
+      "network": 40.094,
+      "page": 389.88,
+      "host": 155.77,
+      "owner": 263.66
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.39574,
+     "main": 0.29681,
+     "gpu": 0.098936,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 21.31,
+     "main": 0,
+     "gpu": 7.1355,
+     "network": 0,
+     "page": 11.282,
+     "host": 1.4464,
+     "owner": 1.4464,
+     "generators": 0.77141
+    }
+   },
+   "burst": {
+    "parsed": 1981.9,
+    "painted": 2098.5,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "window only",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 0,
+    "visible": null,
+    "empty": true
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 76.286,
+      "main": 37.611,
+      "gpu": 12.157,
+      "network": 7.2665,
+      "page": 20.236
+     },
+     "rss": {
+      "total": 367.95,
+      "main": 153.3,
+      "gpu": 68.422,
+      "network": 48.172,
+      "page": 98.063
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.098981,
+     "main": 0,
+     "gpu": 0.098981,
+     "network": 0,
+     "page": 0,
+     "generators": 0
+    }
+   },
+   "errors": []
+  },
+  {
+   "name": "8, Rust host",
+   "config": {
+    "owner": "rust+checkpoints",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 350.73,
+      "main": 38.174,
+      "gpu": 238.31,
+      "network": 7.329,
+      "page": 52.329,
+      "host": 22.282,
+      "owner": 2.516
+     },
+     "rss": {
+      "total": 544.22,
+      "main": 154.67,
+      "gpu": 104.3,
+      "network": 48.234,
+      "page": 148.72,
+      "host": 85.078,
+      "owner": 3.2188
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 766.16,
+      "main": 38.189,
+      "gpu": 629.66,
+      "network": 7.329,
+      "page": 72.564,
+      "host": 25.704,
+      "owner": 3.641
+     },
+     "rss": {
+      "total": 511.53,
+      "main": 137.3,
+      "gpu": 98.813,
+      "network": 41.438,
+      "page": 148.66,
+      "host": 82.25,
+      "owner": 3.0781
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 802.34,
+      "main": 38.158,
+      "gpu": 284.25,
+      "network": 7.329,
+      "page": 257.66,
+      "host": 201.33,
+      "owner": 25.735
+     },
+     "rss": {
+      "total": 1033.2,
+      "main": 137.39,
+      "gpu": 98.094,
+      "network": 41.438,
+      "page": 386.97,
+      "host": 344.11,
+      "owner": 25.234
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 761.48,
+      "main": 38.158,
+      "gpu": 284.25,
+      "network": 7.329,
+      "page": 216.8,
+      "host": 201.33,
+      "owner": 25.735
+     },
+     "rss": {
+      "total": 1014.3,
+      "main": 137.42,
+      "gpu": 98.094,
+      "network": 41.438,
+      "page": 368.03,
+      "host": 344.11,
+      "owner": 25.234
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.49296,
+     "main": 0.29578,
+     "gpu": 0.098593,
+     "network": 0.098593,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 13.678,
+     "main": 0,
+     "gpu": 6.1008,
+     "network": 0,
+     "page": 5.412,
+     "host": 1.7712,
+     "owner": 0.3936,
+     "generators": 0.984
+    }
+   },
+   "burst": {
+    "parsed": 4705.3,
+    "painted": 4837.4,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  },
+  {
+   "name": "8, no GPU rasterization",
+   "config": {
+    "owner": "helper",
+    "renderer": "webgl",
+    "scrollback": 5000,
+    "n": 8,
+    "visible": null,
+    "switches": [
+     [
+      "disable-gpu-rasterization",
+      ""
+     ]
+    ]
+   },
+   "memory": {
+    "idle": {
+     "footprint": {
+      "total": 355.48,
+      "main": 37.97,
+      "gpu": 224.81,
+      "network": 7.3134,
+      "page": 57.158,
+      "host": 18.954,
+      "owner": 19.517
+     },
+     "rss": {
+      "total": 638.75,
+      "main": 153.88,
+      "gpu": 98.578,
+      "network": 48.25,
+      "page": 183.52,
+      "host": 77.578,
+      "owner": 76.953
+     }
+    },
+    "steady": {
+     "footprint": {
+      "total": 737.21,
+      "main": 38.049,
+      "gpu": 585.33,
+      "network": 7.3134,
+      "page": 73.423,
+      "host": 20.657,
+      "owner": 23.329
+     },
+     "rss": {
+      "total": 653.42,
+      "main": 154.42,
+      "gpu": 109.78,
+      "network": 48.25,
+      "page": 175.66,
+      "host": 81.672,
+      "owner": 83.641
+     }
+    },
+    "after burst": {
+     "footprint": {
+      "total": 853.26,
+      "main": 40.361,
+      "gpu": 308.86,
+      "network": 7.3134,
+      "page": 266.24,
+      "host": 46.47,
+      "owner": 195.64
+     },
+     "rss": {
+      "total": 1256.5,
+      "main": 167.84,
+      "gpu": 109.77,
+      "network": 48.25,
+      "page": 500.2,
+      "host": 165.44,
+      "owner": 264.97
+     }
+    },
+    "after burst, collected": {
+     "footprint": {
+      "total": 821.18,
+      "main": 40.361,
+      "gpu": 308.86,
+      "network": 7.3134,
+      "page": 234.16,
+      "host": 46.47,
+      "owner": 195.64
+     },
+     "rss": {
+      "total": 1238.1,
+      "main": 167.84,
+      "gpu": 109.77,
+      "network": 48.25,
+      "page": 481.83,
+      "host": 165.45,
+      "owner": 264.97
+     }
+    }
+   },
+   "cpu": {
+    "idle": {
+     "total": 0.097547,
+     "main": 0.097547,
+     "gpu": 0,
+     "network": 0,
+     "page": 0,
+     "host": 0,
+     "owner": 0,
+     "generators": 0
+    },
+    "steady": {
+     "total": 13.873,
+     "main": 0.099096,
+     "gpu": 5.2521,
+     "network": 0,
+     "page": 5.7476,
+     "host": 1.3873,
+     "owner": 1.3873,
+     "generators": 0.79277
+    }
+   },
+   "burst": {
+    "parsed": 1802,
+    "painted": 1928.1,
+    "longest": 0
+   },
+   "survivors": 0,
+   "errors": []
+  }
+ ],
+ "runtimes": {
+  "Electron as Node": [
+   {
+    "processes": 1,
+    "footprint": 17.064,
+    "rss": 69.703
+   },
+   {
+    "processes": 1,
+    "footprint": 17.189,
+    "rss": 69.828
+   },
+   {
+    "processes": 1,
+    "footprint": 17.095,
+    "rss": 69.688
+   }
+  ],
+  "Node": [
+   {
+    "processes": 1,
+    "footprint": 21.268,
+    "rss": 50.875
+   },
+   {
+    "processes": 1,
+    "footprint": 21.581,
+    "rss": 51.188
+   },
+   {
+    "processes": 1,
+    "footprint": 21.253,
+    "rss": 50.875
+   }
+  ],
+  "Electron without a window": [
+   {
+    "processes": 3,
+    "footprint": 44.831,
+    "rss": 223.78
+   },
+   {
+    "processes": 3,
+    "footprint": 44.863,
+    "rss": 223.86
+   },
+   {
+    "processes": 3,
+    "footprint": 44.8,
+    "rss": 223.73
+   }
+  ]
+ }
+}

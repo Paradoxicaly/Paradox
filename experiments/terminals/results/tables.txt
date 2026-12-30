@@ -1,0 +1,192 @@
+Apple M3 Max, 14 cores, 36 GB, macOS 26.6.2 (25G83), 1512×982 at 2×, 120 Hz, Battery Power. Electron 45.8.2, xterm.js 6.0.0, node-pty 1.1.0. Load average 13.4–6.4, 8.9–13.4, 10.6–71.2.
+
+### Cost (median of 3, physical footprint unless marked RSS, CPU in percent of one core)
+
+| Terminals | idle MB | streaming MB | after burst MB | RSS idle MB | RSS after burst MB | CPU idle % | CPU streaming % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| window only | 76 | – | – | 368 | – | 0.1 | – |
+| 0 terminals | 111 | – | – | 446 | – | 0.1 | – |
+| 1 terminals | 161 | 541 | 267 | 562 | 638 | 0.1 | 4.7 |
+| 2 terminals | 192 | 570 | 338 | 568 | 614 | 0.1 | 6.8 |
+| 4 terminals | 251 | 671 | 568 | 580 | 832 | 0.2 | 10.5 |
+| 8 terminals | 368 | 827 | 891 | 557 | 1125 | 0.1 | 14.3 |
+| 16 terminals | 597 | 951 | 1393 | 552 | 1370 | 0.1 | 25.3 |
+
+| Eight terminals, one change | idle MB | streaming MB | after burst MB | RSS idle MB | RSS after burst MB | CPU idle % | CPU streaming % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 8 terminals | 368 | 827 | 891 | 557 | 1125 | 0.1 | 14.3 |
+| 8, 7 disposed | 185 | 561 | 376 | 479 | 705 | 0.0 | 5.5 |
+| 8, 7 hidden but mounted | 329 | 714 | 731 | 608 | 915 | 0.1 | 7.7 |
+| 8, DOM renderer | 144 | 585 | 739 | 557 | 1067 | 0.2 | 21.3 |
+| 8, DOM renderer, no GPU at all | 149 | 297 | 704 | 560 | 1249 | 0.1 | 41.1 |
+| 8, DOM renderer, no GPU rasterization | 137 | 297 | 721 | 559 | 1065 | 0.1 | 29.9 |
+| 8, four times the area | 809 | 1219 | 1648 | 520 | 1052 | 0.1 | 16.9 |
+| 8, helper optimized for size | 365 | 746 | 778 | 609 | 1065 | 0.3 | 15.9 |
+| 8, no GPU rasterization | 355 | 737 | 853 | 635 | 943 | 0.2 | 14.9 |
+| 8, node-pty in the app | 352 | 780 | 825 | 424 | 787 | 0.2 | 14.1 |
+| 8, node-pty in the app, no copies | 345 | 747 | 647 | 531 | 730 | 0.1 | 13.4 |
+| 8, Rust host | 354 | 772 | 855 | 544 | 1033 | 0.5 | 13.7 |
+| 8, scrollback 1,000 | 367 | 811 | 715 | 529 | 934 | 0.3 | 13.5 |
+| 8, scrollback 10,000 | 369 | 824 | 1135 | 609 | 1313 | 0.0 | 14.3 |
+
+### By process, footprint in MB (idle / streaming / after burst)
+
+|  | main | gpu | page | network | host | owner |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 terminals | 38 / – / – | 12 / – / – | 20 / – / – | 7 / – / – | 19 / – / – | 16 / – / – |
+| 1 terminals | 38 / 38 / 38 | 51 / 421 / 64 | 32 / 40 / 64 | 7 / 7 / 7 | 19 / 20 / 52 | 17 / 18 / 43 |
+| 8 terminals | 38 / 38 / 38 | 240 / 676 / 359 | 52 / 72 / 275 | 7 / 7 / 7 | 19 / 20 / 59 | 20 / 23 / 181 |
+| 8, 7 disposed | 38 / 38 / 38 | 57 / 423 / 63 | 45 / 52 / 79 | 7 / 7 / 7 | 19 / 20 / 24 | 20 / 23 / 168 |
+| 8, 7 hidden but mounted | 38 / 38 / 38 | 201 / 570 / 212 | 53 / 63 / 246 | 7 / 7 / 7 | 19 / 20 / 64 | 20 / 23 / 180 |
+| 8, DOM renderer | 38 / 38 / 38 | 28 / 385 / 72 | 33 / 112 / 390 | 7 / 7 / 7 | 19 / 21 / 44 | 20 / 23 / 182 |
+| 8, DOM renderer, no GPU at all | 38 / 38 / 37 | 31 / 88 / 80 | 41 / 184 / 401 | 7 / 7 / 7 | 19 / 20 / 43 | 20 / 23 / 189 |
+| 8, DOM renderer, no GPU rasterization | 38 / 38 / 38 | 20 / 96 / 61 | 34 / 114 / 386 | 7 / 7 / 7 | 19 / 21 / 46 | 20 / 23 / 174 |
+| 8, four times the area | 38 / 38 / 38 | 667 / 1057 / 969 | 67 / 83 / 331 | 7 / 7 / 7 | 19 / 20 / 32 | 21 / 25 / 248 |
+| 8, helper optimized for size | 38 / 38 / 38 | 239 / 597 / 323 | 52 / 72 / 258 | 7 / 7 / 7 | 19 / 21 / 59 | 20 / 22 / 100 |
+| 8, node-pty in the app | 38 / 38 / 38 | 238 / 649 / 361 | 56 / 72 / 260 | 7 / 7 / 7 | 22 / 26 / 173 | – / – / – |
+| 8, node-pty in the app, no copies | 38 / 38 / 38 | 237 / 619 / 284 | 52 / 73 / 293 | 7 / 7 / 7 | 19 / 20 / 28 | – / – / – |
+| 8, Rust host | 38 / 38 / 38 | 238 / 637 / 321 | 56 / 73 / 258 | 7 / 7 / 7 | 22 / 26 / 220 | 3 / 4 / 26 |
+| 16 terminals | 38 / 38 / 38 | 454 / 787 / 614 | 75 / 91 / 405 | 7 / 7 / 7 | 19 / 21 / 46 | 22 / 27 / 261 |
+
+### CPU by process while streaming, percent of one core
+
+|  | main | gpu | page | network | host | owner | the programs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 terminals | 0.0 | 2.1 | 1.8 | 0.0 | 0.4 | 0.5 | 0.1 |
+| 4 terminals | 0.0 | 4.2 | 4.0 | 0.0 | 1.0 | 1.2 | 0.4 |
+| 8 terminals | 0.0 | 5.9 | 5.3 | 0.0 | 1.5 | 1.5 | 0.8 |
+| 8, 7 disposed | 0.0 | 2.2 | 1.7 | 0.0 | 0.4 | 1.2 | 1.0 |
+| 8, 7 hidden but mounted | 0.0 | 2.3 | 2.8 | 0.0 | 1.3 | 1.4 | 0.9 |
+| 8, DOM renderer | 0.0 | 7.1 | 11.3 | 0.0 | 1.4 | 1.4 | 0.8 |
+| 8, DOM renderer, no GPU at all | 1.1 | 15.2 | 21.4 | 0.0 | 1.7 | 1.8 | 0.9 |
+| 8, DOM renderer, no GPU rasterization | 0.0 | 2.9 | 23.6 | 0.0 | 1.7 | 1.7 | 0.8 |
+| 8, node-pty in the app | 0.0 | 6.3 | 5.9 | 0.0 | 1.9 | – | 0.9 |
+| 8, Rust host | 0.0 | 6.1 | 5.4 | 0.0 | 1.8 | 0.4 | 1.0 |
+| 16 terminals | 0.0 | 10.5 | 10.1 | 0.0 | 2.6 | 2.3 | 1.7 |
+
+### The detached helper with one terminal
+
+| Runs in | processes | footprint MB | RSS MB |
+|---|---:|---:|---:|
+| Electron as Node | 1 | 17 | 70 |
+| Node | 1 | 21 | 51 |
+| Electron without a window | 3 | 45 | 224 |
+
+### Key to echo, milliseconds
+
+|  | samples | read p50 | read p95 | painted p50 | painted p95 | painted max |
+|---|---:|---:|---:|---:|---:|---:|
+| helper, webgl, quiet | 300 | 0.5 | 0.7 | 9.0 | 16.5 | 18.9 |
+| helper, webgl, 4 streaming | 300 | 0.5 | 0.6 | 10.1 | 16.7 | 17.7 |
+| helper, webgl, 1 flooding | 300 | 3.3 | 5.8 | 14.7 | 19.0 | 22.1 |
+| app, webgl, quiet | 300 | 0.4 | 0.7 | 9.2 | 16.6 | 18.0 |
+| app, webgl, 4 streaming | 300 | 0.4 | 0.6 | 9.6 | 16.3 | 18.2 |
+| app, webgl, 1 flooding | 300 | 0.6 | 2.2 | 12.9 | 17.4 | 18.8 |
+| rust+checkpoints, webgl, quiet | 300 | 0.5 | 0.9 | 8.9 | 15.3 | 17.6 |
+| rust+checkpoints, webgl, 4 streaming | 300 | 0.4 | 0.7 | 9.1 | 16.5 | 17.5 |
+| rust+checkpoints, webgl, 1 flooding | 300 | 11.1 | 22.6 | 22.7 | 35.3 | 41.7 |
+| helper, dom, quiet | 300 | 0.5 | 0.8 | 8.7 | 16.3 | 18.0 |
+| helper, dom, 4 streaming | 300 | 0.5 | 0.7 | 9.7 | 16.7 | 19.2 |
+| helper, dom, 1 flooding | 300 | 3.0 | 7.1 | 14.3 | 19.6 | 76.9 |
+
+### Frame intervals, milliseconds
+
+|  | p50 | p95 | max | late frames | longest task |
+|---|---:|---:|---:|---:|---:|
+| webgl, 4 streaming | 8.3 | 9.0 | 10.1 | 0 of 1799 | 0 |
+| webgl, 1 flooding | 8.3 | 9.2 | 9.4 | 0 of 1800 | 0 |
+| dom, 4 streaming | 8.3 | 9.1 | 10.7 | 0 of 1802 | 0 |
+| dom, 1 flooding | 8.3 | 9.2 | 9.6 | 0 of 1800 | 0 |
+
+### Speed
+
+|  | median | all |
+|---|---:|---:|
+| read log output, headless, MB/s | 60 | 60, 59, 61 |
+| read log output, dom, MB/s | 55 | 51, 55, 61 |
+| read log output, webgl, MB/s | 58 | 46, 59, 58 |
+| 100,000 lines, program to painted, helper, webgl, ms | 249 | 273, 249, 235 |
+| 100,000 lines, program to painted, app, webgl, ms | 298 | 323, 298, 298 |
+| 100,000 lines, program to painted, rust+checkpoints, webgl, ms | 831 | 831, 848, 819 |
+| 100,000 lines, program to painted, helper, dom, ms | 318 | 318, 357, 248 |
+| bring back a disposed terminal with 1000 lines, ms | 29 | 30, 28, 30, 29, 29 |
+| bring back a disposed terminal with 5000 lines, ms | 48 | 50, 52, 43, 42, 48 |
+| bring back a disposed terminal with 10000 lines, ms | 83 | 86, 85, 82, 83, 82 |
+
+### WebGL contexts
+- Limit default: of 20 terminals, 4 lost their context (1, 2, 3, 4), noticed after 3001 ms. Light pixels at once 0, after more output 1175576, after the fallback 6970. Text back: true.
+- Limit 32: of 20 terminals, 0 lost their context (none), noticed after – ms. Light pixels at once 4453, after more output 4453, after the fallback 4453. Text back: true.
+
+### Features
+```json
+{"renderer":"webgl","alternateScreen":true,"truecolor":true,"widths":{"CJK":"ok","full width":"ok","Hangul":"ok","emoji":"ok","combining mark":"ok","box drawing":"ok","emoji with skin tone":"4 cells instead of 2","joined family emoji":"6 cells instead of 2","flag":"ok","heart with emoji style":"1 cells instead of 2"},"bracketedPaste":true,"mouse":true,"applicationCursorKeys":true,"answersWithView":1,"kittyKeyboard":"not supported","answersWithoutView":1,"reflow":{"to 60":{"rows":6,"textKept":true,"copySame":true},"to 130":{"rows":3,"textKept":true,"copySame":true},"to 37":{"rows":9,"textKept":true,"copySame":true},"to 100":{"rows":4,"textKept":true,"copySame":true}},"linkRestored":true}
+{"renderer":"dom","alternateScreen":true,"truecolor":true,"widths":{"CJK":"ok","full width":"ok","Hangul":"ok","emoji":"ok","combining mark":"ok","box drawing":"ok","emoji with skin tone":"4 cells instead of 2","joined family emoji":"6 cells instead of 2","flag":"ok","heart with emoji style":"1 cells instead of 2"},"bracketedPaste":true,"mouse":true,"applicationCursorKeys":true,"answersWithView":1,"kittyKeyboard":"not supported","answersWithoutView":1,"reflow":{"to 60":{"rows":6,"textKept":true,"copySame":true},"to 130":{"rows":3,"textKept":true,"copySame":true},"to 37":{"rows":9,"textKept":true,"copySame":true},"to 100":{"rows":4,"textKept":true,"copySame":true}},"linkRestored":true}
+```
+
+### Snapshots cut at random bytes
+
+|  | identical | ms p50 | ms p95 | KB p50 |
+|---|---:|---:|---:|---:|
+| our snapshot | 2300 of 2300 | 1.5 | 3.8 | 39 |
+| xterm's SerializeAddon | 0 of 230 | 1.4 | 3.5 | 33 |
+
+Characters lost when a chunk of bytes ends inside them: “”‘’–—…•†、。「」 of “”‘’–—…•†、。「」é漢😀─→✓. As text: none.
+
+### Killing the app
+
+|  | helper | rust+checkpoints | rust | helper in Electron |
+|---|---:|---:|---:|---:|
+| identical after SIGKILL | 80 of 80 | 80 of 80 | 4 of 80 | 20 of 20 |
+| of these, visible part identical | 80 of 80 | 80 of 80 | 40 of 80 | 20 of 20 |
+| identical after an ordinary quit | 16 of 16 | 0 of 16 | 0 of 16 | 4 of 4 |
+| identical after a two-second freeze | 4 of 4 | 4 of 4 | 0 of 4 | 4 of 4 |
+| identical after 5 MB printed without the app | 4 of 4 | 0 of 4 | 0 of 4 | 4 of 4 |
+| first wrong screen in restart | none | 21 of 24 | 2 of 24 | none |
+| printed while away, KB: most that was exact / least that was not | 5878 / none | 432 / 1508 | – | 5999 / none |
+| places with wrong bytes | 0 | 0 | 0 | 0 |
+| live MB compared | 62 | 67 | 0 | 26 |
+| changed process numbers | 0 | 0 | 0 | 0 |
+| Electron processes left | 0 | 0 | 0 | 0 |
+| bytes written = arrived | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
+| restore one terminal, ms p50 / p95 | 130 / 277 | 123 / 219 | 114 / 232 | 123 / 220 |
+| app start until ready, ms p50 / p95 | 481 / 1162 | 818 / 1229 | 703 / 1079 | 886 / 1332 |
+| until every process of the app is gone, ms, SIGKILL / quit (longest) | 219 / 3543 | 222 / 8560 | 478 / 4628 | 131 / 10478 |
+
+rust+checkpoints, what differed: wild cells 5, wild hidden 8, app cursor 4, app modes 4, app hidden 4, fullscreen cells 4, fullscreen cursor 4, fullscreen screen 4, fullscreen modes 4, fullscreen hidden 4, wild cursor 1.
+
+rust, what differed: wild cells 45, wild hidden 46, app cursor 23, app modes 23, app hidden 23, fullscreen cells 23, fullscreen cursor 23, fullscreen screen 23, fullscreen modes 23, fullscreen hidden 23.
+
+### Two copies at once, bare clients
+
+|  | helper | rust |
+|---|---:|---:|
+| pairs | 100 | 100 |
+| exactly one connected | 100 | 100 |
+| both connected | 0 | 0 |
+| none connected | 0 | 0 |
+| two owners alive | 0 | 6 |
+
+### Other checks
+```json
+{"owner":"helper","pairs":5,"bothRefused":0,"bothConnected":0,"extraOwners":0,"ready":[726,2392,1688,1004,1267],"message":"Error: busy"}
+{"owner":"rust+checkpoints","pairs":5,"bothRefused":0,"bothConnected":0,"extraOwners":0,"ready":[580,511,500,434,444],"message":"Error: the host is gone"}
+{"owner":"helper","sameOwner":true,"samePid":true,"sameScreen":true,"newTerminalAfterReplacing":"works","newTerminalAfterMovingTheApp":"Error: Error: posix_spawnp failed.","survivors":0}
+{"owner":"rust+checkpoints","sameOwner":true,"samePid":true,"sameScreen":false,"newTerminalAfterReplacing":"works","newTerminalAfterMovingTheApp":"works","survivors":0}
+{"owner":"helper","sameOwner":true,"samePid":true,"sameScreen":true,"newTerminalAfterReplacing":"works","newTerminalAfterMovingTheApp":"Error: Error: posix_spawnp failed.","survivors":0}
+{"owner":"rust+checkpoints","sameOwner":true,"samePid":true,"sameScreen":true,"newTerminalAfterReplacing":"works","newTerminalAfterMovingTheApp":"works","survivors":0}
+{"owner":"helper","sameOwner":true,"samePid":true,"sameScreen":true,"newTerminalAfterReplacing":"works","newTerminalAfterMovingTheApp":"Error: Error: posix_spawnp failed.","survivors":0}
+{"owner":"rust+checkpoints","sameOwner":true,"samePid":true,"sameScreen":true,"newTerminalAfterReplacing":"works","newTerminalAfterMovingTheApp":"works","survivors":0}
+{"owner":"helper","how":"close","ms":0,"started":6,"left":["main program","ignores signals","own session","daemon, macOS program","own process group","daemon"]}
+{"owner":"helper","how":"stop all","ms":12154,"started":6,"left":["daemon, macOS program"]}
+{"owner":"rust","how":"close","ms":0,"started":6,"left":["own session","daemon, macOS program","own process group","daemon"]}
+{"owner":"rust","how":"stop all","ms":2330,"started":6,"left":["daemon, macOS program"]}
+{"owner":"helper","how":"close","ms":0,"started":6,"left":["main program","ignores signals","own session","own process group","daemon, macOS program","daemon"]}
+{"owner":"helper","how":"stop all","ms":2149,"started":6,"left":["daemon, macOS program"]}
+{"owner":"rust","how":"close","ms":0,"started":6,"left":["daemon, macOS program","own process group","own session","daemon"]}
+{"owner":"rust","how":"stop all","ms":2306,"started":6,"left":["daemon, macOS program"]}
+{"owner":"helper","how":"close","ms":0,"started":6,"left":["main program","own session","ignores signals","own process group","daemon, macOS program","daemon"]}
+{"owner":"helper","how":"stop all","ms":2221,"started":6,"left":["daemon, macOS program"]}
+{"owner":"rust","how":"close","ms":3,"started":6,"left":["own process group","daemon, macOS program","own session","daemon"]}
+{"owner":"rust","how":"stop all","ms":2475,"started":6,"left":["daemon, macOS program"]}
+{"crash":"was ended","host after crash":"still runs","detach":"still runs","host after detach":"still runs"}
+```

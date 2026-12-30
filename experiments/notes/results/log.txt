@@ -1,0 +1,68 @@
+[18:11:49] measure start  quick=false full=false  scratch=/private/tmp/paradox-experiments/exp-notes  live extension: ./prototype/src/markdown/live.ts
+[18:11:49] start generate fixtures  (load 16.9 21.6 20.6)
+[18:11:49] done  generate fixtures in 0 s
+[18:11:49] start A0 runtime probe (system node, Electron as node)  (load 16.9 21.6 20.6)
+[18:11:50] done  A0 runtime probe (system node, Electron as node) in 0 s
+[18:11:50] start A1 extraction: scanner against @lezer/markdown  (load 16.9 21.6 20.6)
+[18:12:17] done  A1 extraction: scanner against @lezer/markdown in 27 s
+[18:12:17] start A2 index 1,000 notes, six tokenizer set-ups  (load 13.1 20.3 20.1)
+[18:12:17]   index n=1000 u61 rep=0
+[18:12:20]   index n=1000 u61 rep=1
+[18:12:23]   index n=1000 u61 rep=2
+[18:12:26]   index n=1000 u61_p23 rep=0
+[18:12:28]   index n=1000 u61_p23 rep=1
+[18:12:30]   index n=1000 u61_p23 rep=2
+[18:12:32]   index n=1000 u61cjk rep=0
+[18:12:35]   index n=1000 u61cjk rep=1
+[18:12:38]   index n=1000 u61cjk rep=2
+[18:12:41]   index n=1000 u61cjk_p23 rep=0
+[18:12:44]   index n=1000 u61cjk_p23 rep=1
+[18:12:46]   index n=1000 u61cjk_p23 rep=2
+[18:12:48]   index n=1000 u61seg rep=0
+[18:12:52]   index n=1000 u61seg rep=1
+[18:12:55]   index n=1000 u61seg rep=2
+[18:12:58]   index n=1000 trigram rep=0
+[18:13:02]   index n=1000 trigram rep=1
+[18:13:04]   index n=1000 trigram rep=2
+[18:13:07] done  A2 index 1,000 notes, six tokenizer set-ups in 50 s
+[18:13:07] start A3 index 1,000 notes on the main thread (control)  (load 10.8 18.5 19.4)
+[18:13:07]   index n=1000 u61cjk_p23 rep=0
+[18:13:08]   index n=1000 u61cjk_p23 rep=1
+[18:13:08]   index n=1000 u61cjk_p23 rep=2
+[18:13:09] done  A3 index 1,000 notes on the main thread (control) in 2 s
+[18:13:09] start A4 index 10,000 notes  (load 10.8 18.5 19.4)
+[18:13:09]   index n=10000 u61 rep=0
+[18:13:32]   index n=10000 u61 rep=1
+[18:13:53]   index n=10000 u61 rep=2
+[18:14:13]   index n=10000 u61cjk_p23 rep=0
+[18:14:30]   index n=10000 u61cjk_p23 rep=1
+[18:14:40]   index n=10000 u61cjk_p23 rep=2
+[18:14:50]   index n=10000 trigram rep=0
+[18:15:11]   index n=10000 trigram rep=1
+[18:15:24]   index n=10000 trigram rep=2
+[18:15:38]   index n=10000 u61seg rep=0
+[18:16:05]   index n=10000 u61cjk rep=0
+[18:16:34] done  A4 index 10,000 notes in 205 s
+[18:16:34] start A5 index 10,000 notes in Electron as node  (load 10.8 14.8 17.6)
+[18:16:34]   index n=10000 u61cjk_p23 rep=0 (electron)
+[18:16:48]   index n=10000 u61cjk_p23 rep=1 (electron)
+[18:16:58]   index n=10000 u61cjk_p23 rep=2 (electron)
+[18:17:09] done  A5 index 10,000 notes in Electron as node in 36 s
+[18:17:09] start A6 index 50,000 notes  (load 9.6 14.0 17.2)
+[18:17:09]   index n=50000 u61cjk_p23 rep=0
+[18:18:07]   index n=50000 u61cjk_p23 rep=1
+[18:19:14]   index n=50000 u61cjk_p23 rep=2
+[18:19:51]   index n=50000 trigram rep=0
+[18:21:05] done  A6 index 50,000 notes in 236 s
+[18:21:05] start B source preservation (CodeMirror 6, 1,000 files, three seeds)  (load 13.0 15.8 17.4)
+[18:21:08] done  B source preservation (CodeMirror 6, 1,000 files, three seeds) in 3 s
+[18:21:08] start C1 fs.watch against changes by other programs (10,000 notes)  (load 13.4 15.8 17.4)
+[18:22:34] done  C1 fs.watch against changes by other programs (10,000 notes) in 86 s
+[18:22:34] start C2 full rescan by size and mtime  (load 11.9 14.6 16.7)
+[18:22:52] done  C2 full rescan by size and mtime in 18 s
+[18:22:52] start C3 safe save by rename against a second writer  (load 12.8 14.6 16.7)
+[18:23:18] done  C3 safe save by rename against a second writer in 26 s
+[18:23:18] start D typing speed in an Electron window  (load 12.7 14.4 16.6)
+[18:23:19]   Electron window process pid 12168
+[18:27:28] done  D typing speed in an Electron window in 249 s
+[18:27:28] summary written to results/summary.md

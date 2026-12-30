@@ -1,0 +1,97 @@
+{
+ "started": "2026-12-26T18:11:49.821Z",
+ "quick": false,
+ "full": false,
+ "node": "v26.15.0",
+ "machine": "Apple M3 Max",
+ "cpus": 14,
+ "memory_gb": 36,
+ "os": "26.6.2",
+ "load_start": [
+  16.92578125,
+  21.642578125,
+  20.55322265625
+ ],
+ "power": "Now drawing from 'AC Power'",
+ "low_power_mode": "",
+ "free_memory_gb": 0.7,
+ "live_extension": {
+  "path": "./prototype/src/markdown/live.ts",
+  "files": "blocks.ts:e295995122:18:06:54 blockview.ts:b3c25825db:18:06:54 code.ts:e05c48d4c6:18:06:54 commands.ts:4d3851b581:18:06:54 completion.ts:56276d6221:18:06:54 config.ts:922da8c272:18:06:54 inline.ts:3f9165ac3b:18:06:54 layout.ts:565ca4f625:18:06:54 live.css:fb89172106:18:06:53 live.ts:b00f50a3a4:18:06:54 render.ts:922079fc73:18:06:54 widgets.ts:a47fad9bc9:18:06:54"
+ },
+ "finished": "2026-12-26T18:27:28.241Z",
+ "total_seconds": 938,
+ "load_end": [
+  18.212890625,
+  18.1279296875,
+  17.80419921875
+ ],
+ "steps": [
+  {
+   "name": "generate fixtures",
+   "seconds": 0,
+   "load_at_start": 16.92578125
+  },
+  {
+   "name": "A0 runtime probe (system node, Electron as node)",
+   "seconds": 0,
+   "load_at_start": 16.92578125
+  },
+  {
+   "name": "A1 extraction: scanner against @lezer/markdown",
+   "seconds": 27,
+   "load_at_start": 13.11376953125
+  },
+  {
+   "name": "A2 index 1,000 notes, six tokenizer set-ups",
+   "seconds": 50,
+   "load_at_start": 10.767578125
+  },
+  {
+   "name": "A3 index 1,000 notes on the main thread (control)",
+   "seconds": 2,
+   "load_at_start": 10.767578125
+  },
+  {
+   "name": "A4 index 10,000 notes",
+   "seconds": 205,
+   "load_at_start": 10.78515625
+  },
+  {
+   "name": "A5 index 10,000 notes in Electron as node",
+   "seconds": 36,
+   "load_at_start": 9.58740234375
+  },
+  {
+   "name": "A6 index 50,000 notes",
+   "seconds": 236,
+   "load_at_start": 13.041015625
+  },
+  {
+   "name": "B source preservation (CodeMirror 6, 1,000 files, three seeds)",
+   "seconds": 3,
+   "load_at_start": 13.35791015625
+  },
+  {
+   "name": "C1 fs.watch against changes by other programs (10,000 notes)",
+   "seconds": 86,
+   "load_at_start": 11.86376953125
+  },
+  {
+   "name": "C2 full rescan by size and mtime",
+   "seconds": 18,
+   "load_at_start": 12.7509765625
+  },
+  {
+   "name": "C3 safe save by rename against a second writer",
+   "seconds": 26,
+   "load_at_start": 12.72412109375
+  },
+  {
+   "name": "D typing speed in an Electron window",
+   "seconds": 249,
+   "load_at_start": 18.212890625
+  }
+ ],
+ "failures": []
+}

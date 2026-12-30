@@ -1,0 +1,42 @@
+{
+ "system": {
+  "node": "26.15.0",
+  "electron": null,
+  "sqlite": "3.55.0",
+  "unicode61": "ok",
+  "trigram": "ok",
+  "unicode61 remove_diacritics 2": "ok",
+  "porter unicode61": "ok",
+  "matchHello": 1,
+  "matchArabic": 1,
+  "matchChineseWord": 1,
+  "matchChinesePart": 0,
+  "compile": [
+   "ENABLE_FTS3",
+   "ENABLE_FTS3_PARENTHESIS",
+   "ENABLE_FTS5",
+   "THREADSAFE=1"
+  ],
+  "stmtColumns": "function"
+ },
+ "electron_as_node": {
+  "node": "24.24.0",
+  "electron": "45.8.2",
+  "sqlite": "3.54.1",
+  "unicode61": "ok",
+  "trigram": "ok",
+  "unicode61 remove_diacritics 2": "ok",
+  "porter unicode61": "ok",
+  "matchHello": 1,
+  "matchArabic": 1,
+  "matchChineseWord": 1,
+  "matchChinesePart": 0,
+  "compile": [
+   "ENABLE_FTS3",
+   "ENABLE_FTS3_PARENTHESIS",
+   "ENABLE_FTS5",
+   "THREADSAFE=1"
+  ],
+  "stmtColumns": "function"
+ }
+}

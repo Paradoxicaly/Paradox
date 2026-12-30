@@ -1,0 +1,679 @@
+{
+ "runtime": {
+  "node": "26.15.0",
+  "platform": "darwin"
+ },
+ "notes": 10000,
+ "reps": 3,
+ "ops_per_rep": 10,
+ "watcher": {
+  "setup_ms": 2.9,
+  "rss_delta_mb": 0
+ },
+ "scenarios": {
+  "in_place_overwrite": {
+   "sample_events": [
+    "change:d0000/Baigolaim Gaha Rousar.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.2,
+     "first_p95": 12.2,
+     "settle_p50": 11.2,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 12.2,
+     "first_p95": 12.3,
+     "settle_p50": 12.2,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.1,
+     "first_p95": 12.2,
+     "settle_p50": 11.1,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.2,
+   "first_event_ms_p95_worst_rep": 12.3
+  },
+  "append": {
+   "sample_events": [
+    "change:d0075/Roplu Bos Pluzoubai.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11,
+     "first_p95": 12.2,
+     "settle_p50": 11,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.9,
+     "first_p95": 12.3,
+     "settle_p50": 11.9,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 12.1,
+     "first_p95": 12.7,
+     "settle_p50": 12.1,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.9,
+   "first_event_ms_p95_worst_rep": 12.7
+  },
+  "create": {
+   "sample_events": [
+    "rename:d0051/Kala Kouluning new70.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.5,
+     "first_p95": 12.2,
+     "settle_p50": 11.5,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.6,
+     "first_p95": 12.2,
+     "settle_p50": 11.6,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 12.1,
+     "first_p95": 12.5,
+     "settle_p50": 12.1,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.6,
+   "first_event_ms_p95_worst_rep": 12.5
+  },
+  "delete": {
+   "sample_events": [
+    "rename:d0005/Titrema Ralailoning Naibes.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.6,
+     "first_p95": 11.9,
+     "settle_p50": 11.6,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.4,
+     "first_p95": 12.3,
+     "settle_p50": 11.4,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 12,
+     "first_p95": 12.3,
+     "settle_p50": 12,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.6,
+   "first_event_ms_p95_worst_rep": 12.3
+  },
+  "rename_same_folder": {
+   "sample_events": [
+    "rename:d0002/Sunesaim Loutourur.md",
+    "rename:d0002/Sunesaim Loutourur mv.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.7,
+     "first_p95": 12.3,
+     "settle_p50": 11.7,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.8,
+     "first_p95": 12.3,
+     "settle_p50": 11.8,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 12.2,
+     "first_p95": 12.4,
+     "settle_p50": 12.2,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.8,
+   "first_event_ms_p95_worst_rep": 12.4
+  },
+  "rename_other_folder": {
+   "sample_events": [
+    "rename:d0078/Migox Zaizen.md",
+    "rename:d0000/Migox Zaizen moved160.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.8,
+     "first_p95": 12.3,
+     "settle_p50": 11.8,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.6,
+     "first_p95": 12.3,
+     "settle_p50": 11.6,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 12.1,
+     "first_p95": 12.4,
+     "settle_p50": 12.1,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.8,
+   "first_event_ms_p95_worst_rep": 12.4
+  },
+  "safe_save_temp_then_rename": {
+   "sample_events": [
+    "rename:d0054/.Brahaitraim Dovuploed Kofaham.md.tmp190",
+    "rename:d0054/Brahaitraim Dovuploed Kofaham.md",
+    "rename:d0054/Brahaitraim Dovuploed Kofaham.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.9,
+     "first_p95": 12,
+     "settle_p50": 11.9,
+     "events_for_op_median": 3,
+     "events_for_op_max": 3,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.4,
+     "first_p95": 12,
+     "settle_p50": 11.4,
+     "events_for_op_median": 3,
+     "events_for_op_max": 3,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.1,
+     "first_p95": 12.1,
+     "settle_p50": 11.1,
+     "events_for_op_median": 3,
+     "events_for_op_max": 3,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.4,
+   "first_event_ms_p95_worst_rep": 12.1
+  },
+  "editor_backup_style": {
+   "sample_events": [
+    "rename:d0029/Statrix Rotraibrul.md",
+    "rename:d0029/Statrix Rotraibrul.md",
+    "rename:d0029/Statrix Rotraibrul.md~"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 12.1,
+     "first_p95": 12.3,
+     "settle_p50": 12.1,
+     "events_for_op_median": 3,
+     "events_for_op_max": 3,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.3,
+     "first_p95": 12.1,
+     "settle_p50": 11.3,
+     "events_for_op_median": 3,
+     "events_for_op_max": 3,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.9,
+     "first_p95": 12.4,
+     "settle_p50": 11.9,
+     "events_for_op_median": 3,
+     "events_for_op_max": 3,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.9,
+   "first_event_ms_p95_worst_rep": 12.4
+  },
+  "touch_only_mtime": {
+   "sample_events": [
+    "change:d0005/Kiboupoum.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 12.2,
+     "first_p95": 15.2,
+     "settle_p50": 12.2,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 12.1,
+     "first_p95": 12.5,
+     "settle_p50": 12.1,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.6,
+     "first_p95": 12.3,
+     "settle_p50": 11.6,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 12.1,
+   "first_event_ms_p95_worst_rep": 15.2
+  },
+  "chmod_only": {
+   "sample_events": [
+    "change:d0081/Gux Loutamed.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.8,
+     "first_p95": 12.3,
+     "settle_p50": 11.8,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 10.8,
+     "first_p95": 12.4,
+     "settle_p50": 10.8,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 10.9,
+     "first_p95": 12.3,
+     "settle_p50": 10.9,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 10.9,
+   "first_event_ms_p95_worst_rep": 12.4
+  },
+  "same_size_edit_mtime_restored": {
+   "sample_events": [
+    "change:d0056/Train Statrexing Vaigon.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 5.7,
+     "first_p95": 14.3,
+     "settle_p50": 10.4,
+     "events_for_op_median": 1,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.5,
+     "first_p95": 12.1,
+     "settle_p50": 11.5,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.4,
+     "first_p95": 12.1,
+     "settle_p50": 11.4,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.4,
+   "first_event_ms_p95_worst_rep": 14.3
+  },
+  "case_only_rename": {
+   "sample_events": [
+    "rename:d0032/Mouster.md",
+    "rename:d0032/MOUSTER.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.4,
+     "first_p95": 12.2,
+     "settle_p50": 11.4,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.6,
+     "first_p95": 12.7,
+     "settle_p50": 11.6,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.5,
+     "first_p95": 12.4,
+     "settle_p50": 11.5,
+     "events_for_op_median": 2,
+     "events_for_op_max": 2,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.5,
+   "first_event_ms_p95_worst_rep": 12.7
+  },
+  "nfc_name_create": {
+   "sample_events": [
+    "rename:d0000/café 370.md"
+   ],
+   "reps": [
+    {
+     "missed": 0,
+     "first_p50": 11.5,
+     "first_p95": 12.2,
+     "settle_p50": 11.5,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 10.7,
+     "first_p95": 11.9,
+     "settle_p50": 10.7,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    },
+    {
+     "missed": 0,
+     "first_p50": 11.7,
+     "first_p95": 12.2,
+     "settle_p50": 11.7,
+     "events_for_op_median": 1,
+     "events_for_op_max": 1,
+     "other_events_median": 0
+    }
+   ],
+   "total_ops": 30,
+   "total_missed": 0,
+   "first_event_ms_median_of_reps": 11.5,
+   "first_event_ms_p95_worst_rep": 12.2
+  }
+ },
+ "nfc_name_events_sample": [
+  "rename:d0000/cafU+e9 370.md",
+  "rename:d0000/cafU+e9 370.md",
+  "rename:d0000/cafU+e9 370.md"
+ ],
+ "bulk": {
+  "mkdir_with_200_files": [
+   {
+    "events": 201,
+    "unique_names": 201,
+    "per_file_paths_reported": 200,
+    "expected_per_file": 200,
+    "first_ms": 13,
+    "last_ms": 55
+   },
+   {
+    "events": 201,
+    "unique_names": 201,
+    "per_file_paths_reported": 200,
+    "expected_per_file": 200,
+    "first_ms": 12,
+    "last_ms": 55
+   },
+   {
+    "events": 201,
+    "unique_names": 201,
+    "per_file_paths_reported": 200,
+    "expected_per_file": 200,
+    "first_ms": 12,
+    "last_ms": 55
+   }
+  ],
+  "rename_folder_of_200": [
+   {
+    "events": 2,
+    "unique_names": 2,
+    "per_file_paths_reported": 0,
+    "expected_per_file": 200,
+    "first_ms": 11,
+    "last_ms": 11
+   },
+   {
+    "events": 2,
+    "unique_names": 2,
+    "per_file_paths_reported": 0,
+    "expected_per_file": 200,
+    "first_ms": 11,
+    "last_ms": 11
+   },
+   {
+    "events": 2,
+    "unique_names": 2,
+    "per_file_paths_reported": 0,
+    "expected_per_file": 200,
+    "first_ms": 11,
+    "last_ms": 11
+   }
+  ],
+  "delete_folder_of_200": [
+   {
+    "events": 201,
+    "unique_names": 201,
+    "per_file_paths_reported": 200,
+    "expected_per_file": 200,
+    "first_ms": 9,
+    "last_ms": 57
+   },
+   {
+    "events": 201,
+    "unique_names": 201,
+    "per_file_paths_reported": 200,
+    "expected_per_file": 200,
+    "first_ms": 8,
+    "last_ms": 56
+   },
+   {
+    "events": 201,
+    "unique_names": 201,
+    "per_file_paths_reported": 200,
+    "expected_per_file": 200,
+    "first_ms": 7,
+    "last_ms": 56
+   }
+  ],
+  "burst_1000_files_written": [
+   {
+    "events": 1001,
+    "unique_names": 1000,
+    "per_file_paths_reported": 1000,
+    "expected_per_file": 1000,
+    "first_ms": 64,
+    "last_ms": 107
+   },
+   {
+    "events": 1000,
+    "unique_names": 1000,
+    "per_file_paths_reported": 1000,
+    "expected_per_file": 1000,
+    "first_ms": 65,
+    "last_ms": 104
+   },
+   {
+    "events": 1000,
+    "unique_names": 1000,
+    "per_file_paths_reported": 1000,
+    "expected_per_file": 1000,
+    "first_ms": 69,
+    "last_ms": 111
+   }
+  ],
+  "same_file_100_rapid_appends": [
+   {
+    "events": 1,
+    "unique_names": 1,
+    "per_file_paths_reported": 0,
+    "expected_per_file": 1,
+    "first_ms": 12,
+    "last_ms": 12
+   },
+   {
+    "events": 1,
+    "unique_names": 1,
+    "per_file_paths_reported": 0,
+    "expected_per_file": 1,
+    "first_ms": 11,
+    "last_ms": 11
+   },
+   {
+    "events": 1,
+    "unique_names": 1,
+    "per_file_paths_reported": 0,
+    "expected_per_file": 1,
+    "first_ms": 11,
+    "last_ms": 11
+   }
+  ]
+ },
+ "mass_change_10000": [
+  {
+   "files": 10000,
+   "write_ms": 846,
+   "events": 8896,
+   "files_reported": 8896,
+   "files_missed": 1104,
+   "last_event_after_write_ms": 31
+  },
+  {
+   "files": 10000,
+   "write_ms": 326,
+   "events": 5639,
+   "files_reported": 5639,
+   "files_missed": 4361,
+   "last_event_after_write_ms": 52
+  },
+  {
+   "files": 10000,
+   "write_ms": 330,
+   "events": 5217,
+   "files_reported": 5217,
+   "files_missed": 4783,
+   "last_event_after_write_ms": 54
+  }
+ ]
+}

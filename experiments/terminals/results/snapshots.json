@@ -1,0 +1,79 @@
+{
+ "began": "2026-12-26T19:21:47.579Z",
+ "machine": {
+  "model": "Mac15,10",
+  "chip": "Apple M3 Max",
+  "cores": 14,
+  "memoryGB": 36,
+  "macOS": "26.6.2 (25G83)",
+  "power": "Battery Power",
+  "lowPowerMode": false,
+  "node": "v26.15.0",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "electron": "45.8.2",
+  "packages": {
+   "@xterm/xterm": "6.0.0",
+   "@xterm/addon-webgl": "0.19.0",
+   "node-pty": "1.1.0"
+  },
+  "display": {
+   "size": {
+    "width": 1512,
+    "height": 982
+   },
+   "scale": 2,
+   "hz": 120
+  }
+ },
+ "load": {
+  "before": 7.2349,
+  "after": 8.8789
+ },
+ "ours": {
+  "how": "ours",
+  "compared": 2300,
+  "identical": 2300,
+  "differ": {},
+  "ms": {
+   "p50": 1.5463,
+   "p95": 3.7926
+  },
+  "kilobytes": {
+   "p50": 38.751,
+   "p95": 88.059
+  }
+ },
+ "addon": {
+  "how": "addon",
+  "compared": 230,
+  "identical": 0,
+  "differ": {
+   "cells: normal": 230,
+   "hidden: active": 196,
+   "hidden: pen": 22,
+   "hidden: title": 167,
+   "cursor: style": 84,
+   "cursor: blink": 84,
+   "hidden: charset": 81,
+   "cursor: y": 4,
+   "cursor: hidden": 29,
+   "modes: mouseEncoding": 72,
+   "hidden: saved": 23,
+   "cells: alternate": 15,
+   "cursor: x": 6
+  },
+  "ms": {
+   "p50": 1.4262,
+   "p95": 3.493
+  },
+  "kilobytes": {
+   "p50": 32.841,
+   "p95": 85.875
+  }
+ },
+ "splitCharacters": {
+  "tried": "“”‘’–—…•†、。「」é漢😀─→✓",
+  "lostAsBytes": "“”‘’–—…•†、。「」",
+  "lostAsText": ""
+ }
+}

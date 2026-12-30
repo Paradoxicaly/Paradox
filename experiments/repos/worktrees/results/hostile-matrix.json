@@ -1,0 +1,248 @@
+[
+ {
+  "command": "status --porcelain=v2",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor",
+   "hook-post-index-change"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "diff --raw",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "diff (patch)",
+  "none": [
+   "diff-driver",
+   "diff-external",
+   "filter-clean",
+   "filter-process",
+   "filter-smudge",
+   "fsmonitor"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "diff-driver",
+   "diff-external",
+   "filter-clean",
+   "filter-process",
+   "filter-smudge"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [
+   "diff-driver",
+   "diff-external"
+  ],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "diff --no-ext-diff --no-textconv",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "diff-files -p",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "diff-index --raw HEAD",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "ls-files -o -m",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "log -1 -p",
+  "none": [
+   "textconv"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "textconv"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [
+   "textconv"
+  ],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "log -1 -p --no-textconv --no-ext-diff",
+  "none": [],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "snapshot: read-tree + add -A + write-tree (own index)",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor",
+   "hook-post-index-change"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": [],
+  "separate git dir exit": 0
+ },
+ {
+  "command": "update-ref",
+  "none": [
+   "hook-reference-transaction"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": null
+ },
+ {
+  "command": "commit -m (hooks, gpg)",
+  "none": [
+   "filter-clean",
+   "filter-process",
+   "fsmonitor",
+   "gpg",
+   "hook-post-index-change",
+   "hook-pre-commit"
+  ],
+  "none exit": 128,
+  "hooksPath+fsmonitor off": [
+   "filter-clean",
+   "filter-process",
+   "gpg"
+  ],
+  "hooksPath+fsmonitor off exit": 128,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": null
+ },
+ {
+  "command": "worktree add -b",
+  "none": [
+   "filter-process",
+   "filter-smudge",
+   "fsmonitor",
+   "hook-post-checkout",
+   "hook-post-index-change",
+   "hook-reference-transaction"
+  ],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [
+   "filter-process",
+   "filter-smudge"
+  ],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": null
+ },
+ {
+  "command": "worktree list / rev-parse HEAD",
+  "none": [],
+  "none exit": 0,
+  "hooksPath+fsmonitor off": [],
+  "hooksPath+fsmonitor off exit": 0,
+  "+ filters off, no gpg": [],
+  "+ filters off, no gpg exit": 0,
+  "separate git dir": null
+ }
+]

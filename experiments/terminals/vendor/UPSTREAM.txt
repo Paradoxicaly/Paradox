@@ -1,0 +1,9 @@
+orca-terminal-host/ is a copy of native/orca-terminal-host from https://github.com/stablyai/orca,
+v1.4.323, commit d0ea8932dcc60124d16507afa9c7b3b31a541d27, MIT (LICENSE copied from the repository's root).
+
+Two changes, both only so that it builds with Rust below 1.101 on a Mac:
+- Cargo.toml: the line `trim-paths = "object"` is removed. A release build should put it back.
+- src/main.rs: `#[cfg(windows)]` on `mod startup_vt_filter;`
+
+checkpoint.patch is ours. `npm run setup` applies it to a second copy, so both versions are built:
+the host as shipped, and the host with a byte counter, a 1 MB ring and the `setCheckpoint` call.

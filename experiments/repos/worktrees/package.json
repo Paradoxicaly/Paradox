@@ -1,0 +1,1 @@
+{"name":"worktree-experiment","private":true,"version":"0.0.0","license":"Apache-2.0","scripts":{"test":"node --test test/","measure":"node measure.js"}}

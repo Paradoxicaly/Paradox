@@ -1,0 +1,272 @@
+{
+ "runtime": {
+  "node": "26.15.0"
+ },
+ "reps": 3,
+ "trials_per_rep": 1000,
+ "swap_trials_per_rep": 100,
+ "results": {
+  "check_then_rename / other program: inplace": [
+   {
+    "trials": 1000,
+    "spread_us": 170,
+    "lost": 197,
+    "lost_pct": 19.7,
+    "conflicts_detected": 0,
+    "app_text_is_final": 197,
+    "check_to_rename_us_median": 91
+   },
+   {
+    "trials": 1000,
+    "spread_us": 150,
+    "lost": 224,
+    "lost_pct": 22.4,
+    "conflicts_detected": 0,
+    "app_text_is_final": 224,
+    "check_to_rename_us_median": 88
+   },
+   {
+    "trials": 1000,
+    "spread_us": 153,
+    "lost": 213,
+    "lost_pct": 21.3,
+    "conflicts_detected": 0,
+    "app_text_is_final": 213,
+    "check_to_rename_us_median": 85
+   }
+  ],
+  "check_then_rename / other program: atomic_rename": [
+   {
+    "trials": 1000,
+    "spread_us": 152,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 0,
+    "app_text_is_final": 0,
+    "check_to_rename_us_median": 85
+   },
+   {
+    "trials": 1000,
+    "spread_us": 173,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 0,
+    "app_text_is_final": 0,
+    "check_to_rename_us_median": 86
+   },
+   {
+    "trials": 1000,
+    "spread_us": 191,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 0,
+    "app_text_is_final": 0,
+    "check_to_rename_us_median": 85
+   }
+  ],
+  "check_then_rename / other program: held_fd": [
+   {
+    "trials": 1000,
+    "spread_us": 170,
+    "lost": 988,
+    "lost_pct": 98.8,
+    "conflicts_detected": 0,
+    "app_text_is_final": 988,
+    "check_to_rename_us_median": 71
+   },
+   {
+    "trials": 1000,
+    "spread_us": 183,
+    "lost": 996,
+    "lost_pct": 99.6,
+    "conflicts_detected": 0,
+    "app_text_is_final": 996,
+    "check_to_rename_us_median": 70
+   },
+   {
+    "trials": 1000,
+    "spread_us": 159,
+    "lost": 993,
+    "lost_pct": 99.3,
+    "conflicts_detected": 0,
+    "app_text_is_final": 993,
+    "check_to_rename_us_median": 69
+   }
+  ],
+  "hardlink_then_rename / other program: inplace": [
+   {
+    "trials": 1000,
+    "spread_us": 537,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 451,
+    "app_text_is_final": 451,
+    "check_to_rename_us_median": 327
+   },
+   {
+    "trials": 1000,
+    "spread_us": 500,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 457,
+    "app_text_is_final": 457,
+    "check_to_rename_us_median": 321
+   },
+   {
+    "trials": 1000,
+    "spread_us": 527,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 466,
+    "app_text_is_final": 466,
+    "check_to_rename_us_median": 327
+   }
+  ],
+  "hardlink_then_rename / other program: atomic_rename": [
+   {
+    "trials": 1000,
+    "spread_us": 873,
+    "lost": 61,
+    "lost_pct": 6.1,
+    "conflicts_detected": 88,
+    "app_text_is_final": 149,
+    "check_to_rename_us_median": 332
+   },
+   {
+    "trials": 1000,
+    "spread_us": 831,
+    "lost": 58,
+    "lost_pct": 5.8,
+    "conflicts_detected": 111,
+    "app_text_is_final": 169,
+    "check_to_rename_us_median": 325
+   },
+   {
+    "trials": 1000,
+    "spread_us": 794,
+    "lost": 72,
+    "lost_pct": 7.2,
+    "conflicts_detected": 113,
+    "app_text_is_final": 185,
+    "check_to_rename_us_median": 328
+   }
+  ],
+  "hardlink_then_rename / other program: held_fd": [
+   {
+    "trials": 1000,
+    "spread_us": 489,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 519,
+    "app_text_is_final": 1000,
+    "check_to_rename_us_median": 311
+   },
+   {
+    "trials": 1000,
+    "spread_us": 498,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 521,
+    "app_text_is_final": 1000,
+    "check_to_rename_us_median": 309
+   },
+   {
+    "trials": 1000,
+    "spread_us": 501,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 521,
+    "app_text_is_final": 1000,
+    "check_to_rename_us_median": 313
+   }
+  ],
+  "swap / other program: inplace": [
+   {
+    "trials": 100,
+    "spread_us": 20028,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 51,
+    "app_text_is_final": 51,
+    "check_to_rename_us_median": null
+   },
+   {
+    "trials": 100,
+    "spread_us": 19781,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 50,
+    "app_text_is_final": 50,
+    "check_to_rename_us_median": null
+   },
+   {
+    "trials": 100,
+    "spread_us": 19161,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 52,
+    "app_text_is_final": 52,
+    "check_to_rename_us_median": null
+   }
+  ],
+  "swap / other program: atomic_rename": [
+   {
+    "trials": 100,
+    "spread_us": 19514,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 60,
+    "app_text_is_final": 60,
+    "check_to_rename_us_median": null
+   },
+   {
+    "trials": 100,
+    "spread_us": 19728,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 60,
+    "app_text_is_final": 60,
+    "check_to_rename_us_median": null
+   },
+   {
+    "trials": 100,
+    "spread_us": 19953,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 54,
+    "app_text_is_final": 54,
+    "check_to_rename_us_median": null
+   }
+  ],
+  "swap / other program: held_fd": [
+   {
+    "trials": 100,
+    "spread_us": 19344,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 69,
+    "app_text_is_final": 100,
+    "check_to_rename_us_median": null
+   },
+   {
+    "trials": 100,
+    "spread_us": 19967,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 67,
+    "app_text_is_final": 100,
+    "check_to_rename_us_median": null
+   },
+   {
+    "trials": 100,
+    "spread_us": 20031,
+    "lost": 0,
+    "lost_pct": 0,
+    "conflicts_detected": 58,
+    "app_text_is_final": 100,
+    "check_to_rename_us_median": null
+   }
+  ]
+ },
+ "notes": "lost = the other program wrote the bytes, and they are neither in the file afterwards nor in what the app read back"
+}

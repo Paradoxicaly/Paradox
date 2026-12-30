@@ -1,0 +1,186 @@
+--- a/src/main.rs	2026-12-26 09:36:43
++++ b/src/main.rs	2026-12-26 10:06:40
+@@ -135,6 +135,12 @@
+         pty_id: u32,
+     },
+     #[serde(rename_all = "camelCase")]
++    SetCheckpoint {
++        pty_id: u32,
++        offset: u64,
++        data_base64: String,
++    },
++    #[serde(rename_all = "camelCase")]
+     PrepareHandover {
+         handover_id: Option<String>,
+     },
+@@ -764,6 +770,9 @@
+                 }
+                 CommandOp::GetReplayBuffer { pty_id } => {
+                     state.hub.get_replay_buffer(epoch, id, pty_id);
++                }
++                CommandOp::SetCheckpoint { pty_id, offset, data_base64 } => {
++                    state.hub.set_checkpoint(epoch, id, pty_id, offset, data_base64);
+                 }
+                 CommandOp::PrepareHandover { handover_id } => {
+                     state.hub.prepare_handover(epoch, id, handover_id);
+--- a/src/server.rs	2026-12-26 09:36:11
++++ b/src/server.rs	2026-12-26 10:06:40
+@@ -9,7 +9,7 @@
+ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+ 
+ const MAX_RECONNECT_BUFFER_BYTES: usize = 4 * 1024 * 1024;
+-pub const REPLAY_RING_BUFFER_BYTES: usize = 512 * 1024;
++pub const REPLAY_RING_BUFFER_BYTES: usize = 1024 * 1024; // was 512 KB; must exceed the distance between checkpoints
+ const UNACKED_EXIT_ORPHAN_TTL: Duration = Duration::from_secs(300);
+ const WRITER_BUF_BYTES: usize = 64 * 1024 + 64;
+ 
+@@ -19,6 +19,7 @@
+     full: bool,
+     cap: usize,
+     truncated: bool,
++    total: u64, // bytes ever pushed, so that a saved screen can be lined up with the ring
+ }
+ 
+ impl Default for ReplayRingBuffer {
+@@ -35,6 +36,7 @@
+             full: false,
+             cap,
+             truncated: false,
++            total: 0,
+         }
+     }
+ 
+@@ -42,6 +44,7 @@
+         if bytes.is_empty() || self.cap == 0 {
+             return;
+         }
++        self.total += bytes.len() as u64;
+         if bytes.len() >= self.cap {
+             let keep_from = bytes.len() - self.cap;
+             if keep_from > 0 || !self.buf.is_empty() {
+@@ -251,6 +254,8 @@
+     active: Option<ActiveController>,
+     pending: HashMap<u32, SessionReconnectBuffer>,
+     replay_buffers: HashMap<u32, ReplayRingBuffer>,
++    /// The controller's own saved screen for each PTY, never read here, and the offset it belongs to.
++    checkpoints: HashMap<u32, Checkpoint>,
+     exited_unacked: HashMap<u32, ExitedUnackedEntry>,
+     last_idle_since: Option<Instant>,
+     shutting_down: bool,
+@@ -337,12 +342,21 @@
+     retiring: bool,
+ }
+ 
++#[derive(Clone, Serialize)]
++#[serde(rename_all = "camelCase")]
++struct Checkpoint {
++    offset: u64,
++    data_base64: String,
++}
++
+ #[derive(Serialize)]
+ #[serde(rename_all = "camelCase")]
+ struct ReplayBufferPayload {
+     pty_id: u32,
+     data_base64: String,
+     truncated: bool,
++    end_offset: u64,
++    checkpoint: Option<Checkpoint>,
+ }
+ 
+ #[derive(Serialize)]
+@@ -435,6 +449,7 @@
+                 active: None,
+                 pending: HashMap::new(),
+                 replay_buffers: HashMap::new(),
++                checkpoints: HashMap::new(),
+                 exited_unacked: HashMap::new(),
+                 last_idle_since: None,
+                 shutting_down: false,
+@@ -506,6 +521,7 @@
+                         if wire::write_json_frame(&mut ctrl.writer, &event).is_ok() {
+                             if let HostEvent::Exit { pty_id, .. } = &event {
+                                 guard.replay_buffers.remove(pty_id);
++                                guard.checkpoints.remove(pty_id);
+                             }
+                             return;
+                         }
+@@ -674,6 +690,7 @@
+                 for pty_id in delivered_exits {
+                     guard.exited_unacked.remove(&pty_id);
+                     guard.replay_buffers.remove(&pty_id);
++            guard.checkpoints.remove(&pty_id);
+                 }
+             }
+         } else {
+@@ -763,7 +780,7 @@
+             );
+             return;
+         };
+-        let (snapshot, truncated, data_seq_watermark, dropped_at_snapshot) = {
++        let (snapshot, truncated, end_offset, checkpoint, data_seq_watermark, dropped_at_snapshot) = {
+             let mut guard = state.lock().unwrap_or_else(|e| e.into_inner());
+             if !guard
+                 .active
+@@ -774,21 +791,24 @@
+             }
+             // Reading the replay is how a reconnecting daemon adopts a PTY (#63405).
+             guard.crash_orphans.remove(&pty_id);
+-            let (bytes, truncated) = match guard.replay_buffers.get(&pty_id) {
+-                Some(buf) => (buf.snapshot(), buf.truncated),
+-                None => (Vec::new(), false),
++            let (bytes, truncated, end_offset) = match guard.replay_buffers.get(&pty_id) {
++                Some(buf) => (buf.snapshot(), buf.truncated, buf.total),
++                None => (Vec::new(), false, 0),
+             };
++            let checkpoint = guard.checkpoints.get(&pty_id).cloned();
+             let (watermark, dropped) = guard
+                 .pending
+                 .get(&pty_id)
+                 .map(|b| (b.next_data_seq, b.dropped_bytes))
+                 .unwrap_or((0, 0));
+-            (bytes, truncated, watermark, dropped)
++            (bytes, truncated, end_offset, checkpoint, watermark, dropped)
+         };
+         let payload = ReplayBufferPayload {
+             pty_id,
+             data_base64: encode_base64(&snapshot),
+             truncated,
++            end_offset,
++            checkpoint,
+         };
+         let mut guard = state.lock().unwrap_or_else(|e| e.into_inner());
+         let Some(ctrl) = guard.active.as_mut() else {
+@@ -822,12 +842,24 @@
+         }
+     }
+ 
++    pub fn set_checkpoint(&self, target_epoch: u64, id: Option<u64>, pty_id: u32, offset: u64, data_base64: String) {
++        if let HubInner::Server { state, .. } = &self.0 {
++            let mut guard = state.lock().unwrap_or_else(|e| e.into_inner());
++            // Only for a live PTY and from the current controller, or it would never be removed again.
++            if guard.active.as_ref().is_some_and(|c| c.epoch == target_epoch) && guard.replay_buffers.contains_key(&pty_id) {
++                guard.checkpoints.insert(pty_id, Checkpoint { offset, data_base64 });
++            }
++        }
++        self.send_reply(target_epoch, id, Ok(serde_json::json!({})));
++    }
++
+     pub fn clear_pending_for_pty(&self, pty_id: u32) {
+         if let HubInner::Server { state, .. } = &self.0 {
+             let mut guard = state.lock().unwrap_or_else(|e| e.into_inner());
+             guard.pending.remove(&pty_id);
+             guard.exited_unacked.remove(&pty_id);
+             guard.replay_buffers.remove(&pty_id);
++            guard.checkpoints.remove(&pty_id);
+             guard.crash_orphans.remove(&pty_id);
+         }
+     }
+@@ -1003,6 +1035,7 @@
+             for pty_id in expired_exits {
+                 guard.pending.remove(&pty_id);
+                 guard.replay_buffers.remove(&pty_id);
++            guard.checkpoints.remove(&pty_id);
+             }
+             if !sessions_empty || !in_flight_empty || !guard.exited_unacked.is_empty() {
+                 guard.last_idle_since = None;

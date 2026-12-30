@@ -1,0 +1,342 @@
+{
+ "config": {
+  "n": 10000,
+  "variant": "u61cjk",
+  "extractor": "lezer",
+  "updates": false,
+  "tokenizer": true,
+  "inline": false,
+  "queries": 60,
+  "out": "./experiments/notes/results/index/10000-u61cjk-0.json"
+ },
+ "runtime": {
+  "node": "26.15.0",
+  "electron": null
+ },
+ "fixture": {
+  "count": 10000,
+  "bytes": 20300410,
+  "avg": 2030,
+  "seed": 42,
+  "v": 2
+ },
+ "machine": {
+  "cpus": 14
+ },
+ "sqlite": {
+  "sqlite": "3.55.0"
+ },
+ "build": {
+  "wall_ms": 4313,
+  "notes_per_s": 2319,
+  "walk_ms": 46,
+  "read_ms": 663,
+  "extract_ms": 1759,
+  "prep_ms": 64,
+  "sql_ms": 1488,
+  "main_thread_lag": {
+   "p50_ms": 6.3,
+   "p99_ms": 6.3,
+   "max_ms": 6.3
+  },
+  "peak_rss_mb": 127,
+  "rss_before_mb": 28,
+  "extra_peak_rss_mb": 98,
+  "max_rss_mb": 157
+ },
+ "stats": {
+  "notes": 10000,
+  "links": 20639,
+  "tags": 27754,
+  "headings": 39885,
+  "aliases": 10000,
+  "db_bytes": 49184768
+ },
+ "search": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 3.84,
+   "p95": 58.11,
+   "max": 61.46,
+   "zero_result_pct": 0
+  },
+  "word1_full": {
+   "n": 60,
+   "p50": 1.59,
+   "p95": 14.55,
+   "max": 32.02,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 4.31,
+   "p95": 81.04,
+   "max": 137.84,
+   "zero_result_pct": 0
+  },
+  "words3": {
+   "n": 60,
+   "p50": 10.19,
+   "p95": 80.41,
+   "max": 107.01,
+   "zero_result_pct": 3
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 32.88,
+   "p95": 89.71,
+   "max": 91.62,
+   "zero_result_pct": 0
+  },
+  "prefix2chars": {
+   "n": 60,
+   "p50": 58.74,
+   "p95": 244.38,
+   "max": 337.34,
+   "zero_result_pct": 0
+  },
+  "zh": {
+   "n": 60,
+   "p50": 6.69,
+   "p95": 10.36,
+   "max": 14.93,
+   "zero_result_pct": 0
+  },
+  "zh_two_words": {
+   "n": 60,
+   "p50": 6.73,
+   "p95": 9.55,
+   "max": 11.68,
+   "zero_result_pct": 0
+  },
+  "arabic": {
+   "n": 60,
+   "p50": 3.42,
+   "p95": 4.11,
+   "max": 4.19,
+   "zero_result_pct": 0
+  },
+  "infix_in_word": {
+   "n": 60,
+   "p50": 0.2,
+   "p95": 44.21,
+   "max": 66.39,
+   "zero_result_pct": 67
+  },
+  "palette_title_alias_prefix": {
+   "n": 60,
+   "p50": 2.97,
+   "p95": 18.05,
+   "max": 20.68,
+   "zero_result_pct": 0
+  }
+ },
+ "search_main_thread_lag": {
+  "p50_ms": 6.3,
+  "p99_ms": 6.4,
+  "max_ms": 7
+ },
+ "search_naive_snippets": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 2.73,
+   "p95": 14.68,
+   "max": 16.69,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 1.57,
+   "p95": 13.91,
+   "max": 17.06,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 12.06,
+   "p95": 15.6,
+   "max": 16.21,
+   "zero_result_pct": 0
+  }
+ },
+ "graph": {
+  "backlinks_random": {
+   "n": 200,
+   "p50": 0.06,
+   "p95": 0.1,
+   "max": 0.65,
+   "mean_results": 3,
+   "max_results": 204
+  },
+  "backlinks_hubs": {
+   "n": 200,
+   "p50": 0.06,
+   "p95": 0.12,
+   "max": 0.66,
+   "mean_results": 7.4,
+   "max_results": 204
+  },
+  "outgoing": {
+   "n": 200,
+   "p50": 0.04,
+   "p95": 0.05,
+   "max": 0.1,
+   "mean_results": 2.2,
+   "max_results": 8
+  },
+  "unlinked_random": {
+   "n": 100,
+   "p50": 0.24,
+   "p95": 1.01,
+   "max": 1.09,
+   "mean_results": 14.1,
+   "max_results": 50
+  },
+  "unlinked_one_word_titles": {
+   "n": 60,
+   "p50": 0.98,
+   "p95": 1.21,
+   "max": 1.34,
+   "mean_results": 50,
+   "max_results": 50
+  },
+  "tag_notes": {
+   "n": 200,
+   "p50": 0.17,
+   "p95": 0.42,
+   "max": 0.64,
+   "mean_results": 122.8,
+   "max_results": 500
+  },
+  "tag_list": {
+   "n": 30,
+   "p50": 1.38,
+   "p95": 1.47,
+   "max": 1.53
+  }
+ },
+ "tokenizer_truth": {
+  "latin_word_prefix": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 0.992,
+   "truth_total": 109728,
+   "found_total": 110579,
+   "ms_p50": 1.08
+  },
+  "latin_infix": {
+   "queries": 25,
+   "recall": 0.046,
+   "precision": 0.971,
+   "truth_total": 99437,
+   "found_total": 4677,
+   "ms_p50": 0.28
+  },
+  "latin_2char_prefix": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 0.996,
+   "truth_total": 221502,
+   "found_total": 222429,
+   "ms_p50": 7.05
+  },
+  "zh_2char": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 25086,
+   "found_total": 25086,
+   "ms_p50": 0.65
+  },
+  "zh_word": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 25220,
+   "found_total": 25220,
+   "ms_p50": 0.69
+  },
+  "zh_1char": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 28998,
+   "found_total": 28998,
+   "ms_p50": 0.54
+  },
+  "zh_across_words": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 1268,
+   "found_total": 1268,
+   "ms_p50": 0.52
+  },
+  "ja_word": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 17411,
+   "found_total": 17411,
+   "ms_p50": 1.02
+  },
+  "ja_part": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 15335,
+   "found_total": 15335,
+   "ms_p50": 1.13
+  },
+  "arabic_word": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 19766,
+   "found_total": 19766,
+   "ms_p50": 0.52
+  },
+  "arabic_prefix": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 19831,
+   "found_total": 19831,
+   "ms_p50": 0.52
+  },
+  "russian_prefix": {
+   "queries": 25,
+   "recall": 1,
+   "precision": 1,
+   "truth_total": 15405,
+   "found_total": 15405,
+   "ms_p50": 0.49
+  }
+ },
+ "optimize_ms": 167,
+ "search_after_optimize": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 4.49,
+   "p95": 131.94,
+   "max": 168.93,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 62.02,
+   "p95": 121.1,
+   "max": 171.48,
+   "zero_result_pct": 0
+  }
+ },
+ "stats_after_optimize": {
+  "notes": 10000,
+  "links": 20639,
+  "tags": 27754,
+  "headings": 39885,
+  "aliases": 10000,
+  "db_bytes": 53313536
+ },
+ "peak_rss_mb": 241
+}

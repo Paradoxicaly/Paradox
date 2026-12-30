@@ -1,0 +1,244 @@
+{
+ "config": {
+  "n": 10000,
+  "variant": "u61cjk_p23",
+  "extractor": "lezer",
+  "updates": false,
+  "tokenizer": false,
+  "inline": false,
+  "queries": 60,
+  "out": "./experiments/notes/results/index/electron-10000-u61cjk_p23-1.json"
+ },
+ "runtime": {
+  "node": "24.24.0",
+  "electron": "45.8.2"
+ },
+ "fixture": {
+  "count": 10000,
+  "bytes": 20300410,
+  "avg": 2030,
+  "seed": 42,
+  "v": 2
+ },
+ "machine": {
+  "cpus": 14
+ },
+ "sqlite": {
+  "sqlite": "3.54.1"
+ },
+ "build": {
+  "wall_ms": 5428,
+  "notes_per_s": 1842,
+  "walk_ms": 23,
+  "read_ms": 873,
+  "extract_ms": 1599,
+  "prep_ms": 66,
+  "sql_ms": 2436,
+  "main_thread_lag": {
+   "p50_ms": 6.3,
+   "p99_ms": 6.3,
+   "max_ms": 6.4
+  },
+  "peak_rss_mb": 191,
+  "rss_before_mb": 80,
+  "extra_peak_rss_mb": 111,
+  "max_rss_mb": 191
+ },
+ "stats": {
+  "notes": 10000,
+  "links": 20639,
+  "tags": 27754,
+  "headings": 39885,
+  "aliases": 10000,
+  "db_bytes": 64843776
+ },
+ "search": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 2.6,
+   "p95": 19.41,
+   "max": 22.91,
+   "zero_result_pct": 0
+  },
+  "word1_full": {
+   "n": 60,
+   "p50": 1.4,
+   "p95": 7.04,
+   "max": 11.12,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 2.29,
+   "p95": 11.3,
+   "max": 26.68,
+   "zero_result_pct": 0
+  },
+  "words3": {
+   "n": 60,
+   "p50": 3.22,
+   "p95": 34.35,
+   "max": 47.06,
+   "zero_result_pct": 3
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 4.33,
+   "p95": 5.28,
+   "max": 5.5,
+   "zero_result_pct": 0
+  },
+  "prefix2chars": {
+   "n": 60,
+   "p50": 4.63,
+   "p95": 5.54,
+   "max": 6.14,
+   "zero_result_pct": 0
+  },
+  "zh": {
+   "n": 60,
+   "p50": 3.11,
+   "p95": 4.9,
+   "max": 4.95,
+   "zero_result_pct": 0
+  },
+  "zh_two_words": {
+   "n": 60,
+   "p50": 4.99,
+   "p95": 6.94,
+   "max": 7.42,
+   "zero_result_pct": 0
+  },
+  "arabic": {
+   "n": 60,
+   "p50": 1.42,
+   "p95": 1.79,
+   "max": 2.11,
+   "zero_result_pct": 0
+  },
+  "infix_in_word": {
+   "n": 60,
+   "p50": 0.08,
+   "p95": 4.24,
+   "max": 31.06,
+   "zero_result_pct": 67
+  },
+  "palette_title_alias_prefix": {
+   "n": 60,
+   "p50": 1.47,
+   "p95": 7.66,
+   "max": 9.48,
+   "zero_result_pct": 0
+  }
+ },
+ "search_main_thread_lag": {
+  "p50_ms": 5.4,
+  "p99_ms": 6.4,
+  "max_ms": 6.8
+ },
+ "search_naive_snippets": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 2.4,
+   "p95": 6.92,
+   "max": 7.52,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 1.21,
+   "p95": 6.26,
+   "max": 6.79,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 6.47,
+   "p95": 6.92,
+   "max": 7.08,
+   "zero_result_pct": 0
+  }
+ },
+ "graph": {
+  "backlinks_random": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.08,
+   "max": 0.29,
+   "mean_results": 3,
+   "max_results": 204
+  },
+  "backlinks_hubs": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.09,
+   "max": 0.29,
+   "mean_results": 7.4,
+   "max_results": 204
+  },
+  "outgoing": {
+   "n": 200,
+   "p50": 0.04,
+   "p95": 0.05,
+   "max": 0.1,
+   "mean_results": 2.2,
+   "max_results": 8
+  },
+  "unlinked_random": {
+   "n": 100,
+   "p50": 0.17,
+   "p95": 0.86,
+   "max": 0.95,
+   "mean_results": 14.1,
+   "max_results": 50
+  },
+  "unlinked_one_word_titles": {
+   "n": 60,
+   "p50": 0.81,
+   "p95": 0.88,
+   "max": 2.21,
+   "mean_results": 50,
+   "max_results": 50
+  },
+  "tag_notes": {
+   "n": 200,
+   "p50": 0.14,
+   "p95": 0.25,
+   "max": 0.55,
+   "mean_results": 122.8,
+   "max_results": 500
+  },
+  "tag_list": {
+   "n": 30,
+   "p50": 1.11,
+   "p95": 1.18,
+   "max": 1.18
+  }
+ },
+ "optimize_ms": 270,
+ "search_after_optimize": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 1.77,
+   "p95": 10.21,
+   "max": 28.81,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 4.81,
+   "p95": 5.3,
+   "max": 5.51,
+   "zero_result_pct": 0
+  }
+ },
+ "stats_after_optimize": {
+  "notes": 10000,
+  "links": 20639,
+  "tags": 27754,
+  "headings": 39885,
+  "aliases": 10000,
+  "db_bytes": 68755456
+ },
+ "peak_rss_mb": 197
+}

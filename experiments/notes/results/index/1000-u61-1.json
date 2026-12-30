@@ -1,0 +1,244 @@
+{
+ "config": {
+  "n": 1000,
+  "variant": "u61",
+  "extractor": "lezer",
+  "updates": false,
+  "tokenizer": false,
+  "inline": false,
+  "queries": 60,
+  "out": "./experiments/notes/results/index/1000-u61-1.json"
+ },
+ "runtime": {
+  "node": "26.15.0",
+  "electron": null
+ },
+ "fixture": {
+  "count": 1000,
+  "bytes": 2067311,
+  "avg": 2067,
+  "seed": 42,
+  "v": 2
+ },
+ "machine": {
+  "cpus": 14
+ },
+ "sqlite": {
+  "sqlite": "3.55.0"
+ },
+ "build": {
+  "wall_ms": 397,
+  "notes_per_s": 2520,
+  "walk_ms": 1,
+  "read_ms": 32,
+  "extract_ms": 205,
+  "prep_ms": 2,
+  "sql_ms": 136,
+  "main_thread_lag": {
+   "p50_ms": 6.3,
+   "p99_ms": 6.3,
+   "max_ms": 6.4
+  },
+  "peak_rss_mb": 50,
+  "rss_before_mb": 28,
+  "extra_peak_rss_mb": 21,
+  "max_rss_mb": 82
+ },
+ "stats": {
+  "notes": 1000,
+  "links": 2153,
+  "tags": 2835,
+  "headings": 4038,
+  "aliases": 1000,
+  "db_bytes": 5238784
+ },
+ "search": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 1.49,
+   "p95": 7.65,
+   "max": 8.83,
+   "zero_result_pct": 0
+  },
+  "word1_full": {
+   "n": 60,
+   "p50": 1.06,
+   "p95": 2.11,
+   "max": 3.89,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 1.99,
+   "p95": 9.06,
+   "max": 10.1,
+   "zero_result_pct": 2
+  },
+  "words3": {
+   "n": 60,
+   "p50": 1.04,
+   "p95": 11.31,
+   "max": 13.57,
+   "zero_result_pct": 12
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 6.27,
+   "p95": 9.61,
+   "max": 9.98,
+   "zero_result_pct": 0
+  },
+  "prefix2chars": {
+   "n": 60,
+   "p50": 5.49,
+   "p95": 33.81,
+   "max": 34.05,
+   "zero_result_pct": 0
+  },
+  "zh": {
+   "n": 60,
+   "p50": 0.7,
+   "p95": 1.09,
+   "max": 1.13,
+   "zero_result_pct": 0
+  },
+  "zh_two_words": {
+   "n": 60,
+   "p50": 0.08,
+   "p95": 0.34,
+   "max": 1.4,
+   "zero_result_pct": 83
+  },
+  "arabic": {
+   "n": 60,
+   "p50": 1.22,
+   "p95": 1.32,
+   "max": 1.53,
+   "zero_result_pct": 0
+  },
+  "infix_in_word": {
+   "n": 60,
+   "p50": 0.07,
+   "p95": 3.33,
+   "max": 5.9,
+   "zero_result_pct": 67
+  },
+  "palette_title_alias_prefix": {
+   "n": 60,
+   "p50": 0.31,
+   "p95": 2.63,
+   "max": 3.22,
+   "zero_result_pct": 15
+  }
+ },
+ "search_main_thread_lag": {
+  "p50_ms": 5.5,
+  "p99_ms": 6.7,
+  "max_ms": 6.9
+ },
+ "search_naive_snippets": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 1.33,
+   "p95": 2.55,
+   "max": 2.99,
+   "zero_result_pct": 0
+  },
+  "words2": {
+   "n": 60,
+   "p50": 0.62,
+   "p95": 1.74,
+   "max": 2.18,
+   "zero_result_pct": 3
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 2.16,
+   "p95": 2.96,
+   "max": 3.02,
+   "zero_result_pct": 0
+  }
+ },
+ "graph": {
+  "backlinks_random": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.08,
+   "max": 0.39,
+   "mean_results": 2,
+   "max_results": 17
+  },
+  "backlinks_hubs": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.07,
+   "max": 0.13,
+   "mean_results": 4.7,
+   "max_results": 72
+  },
+  "outgoing": {
+   "n": 200,
+   "p50": 0.03,
+   "p95": 0.04,
+   "max": 0.08,
+   "mean_results": 2.2,
+   "max_results": 7
+  },
+  "unlinked_random": {
+   "n": 100,
+   "p50": 0.15,
+   "p95": 0.74,
+   "max": 0.82,
+   "mean_results": 7.9,
+   "max_results": 50
+  },
+  "unlinked_one_word_titles": {
+   "n": 60,
+   "p50": 0.48,
+   "p95": 0.82,
+   "max": 1.39,
+   "mean_results": 30.3,
+   "max_results": 50
+  },
+  "tag_notes": {
+   "n": 200,
+   "p50": 0.05,
+   "p95": 0.07,
+   "max": 0.12,
+   "mean_results": 15.1,
+   "max_results": 87
+  },
+  "tag_list": {
+   "n": 30,
+   "p50": 0.26,
+   "p95": 0.34,
+   "max": 0.35
+  }
+ },
+ "optimize_ms": 14,
+ "search_after_optimize": {
+  "word1_prefix": {
+   "n": 60,
+   "p50": 0.94,
+   "p95": 7.51,
+   "max": 8.32,
+   "zero_result_pct": 0
+  },
+  "hot_prefix3": {
+   "n": 60,
+   "p50": 3.02,
+   "p95": 7.91,
+   "max": 8.27,
+   "zero_result_pct": 0
+  }
+ },
+ "stats_after_optimize": {
+  "notes": 1000,
+  "links": 2153,
+  "tags": 2835,
+  "headings": 4038,
+  "aliases": 1000,
+  "db_bytes": 6565888
+ },
+ "peak_rss_mb": 60
+}

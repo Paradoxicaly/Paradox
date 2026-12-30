@@ -1,0 +1,22 @@
+{
+  "name": "paradox-notes-experiment",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "measure": "node run-all.mjs",
+    "measure:quick": "QUICK=1 node run-all.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/language": "^6",
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "@lezer/markdown": "^1",
+    "electron": "45.8.2",
+    "esbuild": "^0.25"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2"
+  }
+}
