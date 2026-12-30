@@ -48,8 +48,27 @@ A linked Git worktree is valuable for reviewing changes. It shares repository ob
 
 **The trust question.** Before the first agent starts in a project, Paradox lists the repository's files that can run commands or change what an agent may do, such as `.claude/`, `.codex/` and `.mcp.json`, and asks. It keeps a digest of that list and asks again when the files change, for example on a branch from someone else. Two provider behaviors make this necessary.
 
-- **Codex trusts a folder by itself.** When a thread that can write starts in a project with no recorded decision, the app-server [saves the project as trusted](https://github.com/openai/codex/blob/f8cc658d4616a071489aa0d2d67a04b57cb20412/codex-rs/app-server/src/request_processors/thread_processor.rs#L1682). That lets the project's own Codex configuration take effect. Paradox sets the experimental `disableImplicitProjectTrust` option, and starts Codex read-only until the user has answered.
+- **Codex trusts a folder by itself.** When a thread that can write starts in a project with no recorded decision, the app-server [saves the project as trusted](https://github.com/openai/codex/blob/f8cc658d4616a071489aa0d2d67a04b57cb20412/codex-rs/app-server/src/request_processors/thread_processor.rs#L1682). That lets the project's own Codex configuration take effect. Paradox therefore sends the user's decision with every thread, as the setting `projects.<folder>.trust_level`, and for a worktree also the one for its main folder. In a [test with 0.180.0](../experiments/providers/RESULTS.md) Codex then recorded nothing. Until the user has answered, Codex starts read-only. The option `disableImplicitProjectTrust` looks made for this, but that version ignores it without a word.
 - **Claude Code extends trust to worktrees.** In a worktree it [uses the trust given to the main checkout](https://code.claude.com/docs/en/permissions). A branch that adds hooks is therefore trusted the moment its worktree opens, unless Paradox asks first.
+
+### All permissions open
+
+**Decided by the owner on December 30:** every agent starts with all permissions open, and one setting turns that off. Nothing about this is built yet except the switch in the [prototype](DESIGN_PROTOTYPE.md#a-simple-start).
+
+Both vendors advise against this mode on an ordinary computer. Anthropic says to use it [only in isolated environments](https://code.claude.com/docs/en/permission-modes) such as containers or virtual machines without internet access. OpenAI lists it as [“no sandbox; no approvals”, not recommended](https://developers.openai.com/codex/agent-approvals-security).
+
+- **A copy is not a wall.** A worktree keeps an agent's normal edits away from your project. It does not stop a command from reaching your home folder, your keys, the network or the original repository. Keep it and Undo cover the project's files and nothing else.
+- **Text can steer an agent.** An instruction hidden in a web page, an issue or a package can lead to a command, and nobody is asked before it runs.
+
+What Paradox does about it:
+
+1. **It says so** in plain words where a project is added and where a session starts, with a link to the setting. The header names the mode for the whole session.
+2. **The trust question stays.** It comes before the first agent in a folder with files that can run commands. In this mode it is the last question before they do.
+3. **Claude Code's own warning is answered by the user.** The first interactive start in this mode asks the user to accept responsibility and remembers the answer in `~/.claude/settings.json`. Paradox shows that screen and never writes the key itself.
+4. **Rules that block stay.** Claude Code applies deny rules in every mode, and it still asks before it removes a critical path. Paradox does not turn that off.
+5. **Someone has to be there.** The mode covers work that you started while the app is open. Work with nobody present needs the isolation described below.
+
+**A middle way worth testing in E3.** Codex can stop asking and still keep its sandbox (`workspace-write` with approvals set to `never`). Claude Code has an [`auto` mode](https://code.claude.com/docs/en/permission-modes) in which a classifier checks actions instead of the user. Both would be almost as quiet and much safer. They are a proposal and not what the owner chose.
 
 **Browsing an untrusted repository.** Even `git status` can start programs that the repository's own configuration names. In a [probe](TECH_STACK.md#observed-in-small-probes) it ran both an [`fsmonitor`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor) program and a [clean filter](https://git-scm.com/docs/gitattributes), and turning off `fsmonitor` did not stop the filter. Read such a folder through separate Git metadata that borrows its objects and ignores its configuration. Skip submodules, which carry configuration of their own. Files that depend on a filter, such as Git LFS content, may then look modified, so label the view as unfiltered.
 
@@ -88,7 +107,7 @@ MCP configuration belongs to a specific trusted runtime or user decision. Distin
 | Socket | From | What another program of the same user could do with it |
 | --- | --- | --- |
 | Hook reports | M1 | Change the status shown for a session |
-| Detached terminal host | M2 | Nothing without its token. With the token, type into Claude's terminals. |
+| Detached terminal helper | M2 | Nothing without its token. With the token, type into Claude's terminals. The helper is ours, so the token and a check of the connecting user have to be written and tested. |
 | Detached Codex app-server | M2 | Use Codex with the user's sign-in. Codex documents no access check of its own for this socket. |
 
 Agents run as the same user, so they count as such programs. This gives them no new power, since they could start Codex or read the user's files anyway. Paradox says so plainly and never calls these sockets protected.

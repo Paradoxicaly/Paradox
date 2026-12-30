@@ -1,6 +1,6 @@
 # Technology stack
 
-**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** Nothing here has been built or benchmarked. Ratings are engineering judgment for one developer working with agents. Items marked *observed* come from small probes on one machine. [ADR 0001](decisions/0001-technology-stack.md) records this decision. [ADR 0002](decisions/0002-build-or-fork.md) records which parts are written and which are reused.
+**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** Updated December 29 with the results of the [experiments](#measured-in-experiments). The app itself is not built. Ratings are engineering judgment for one developer working with agents. Items marked *observed* come from small probes on one machine. [ADR 0001](decisions/0001-technology-stack.md) records this decision. [ADR 0002](decisions/0002-build-or-fork.md) records which parts are written and which are reused.
 
 ## Recommendation
 
@@ -10,10 +10,10 @@
 | Look and controls | Own tokens and components over Base UI, styled with Tailwind | Own design on an unstyled base |
 | Panes | Own layout model with `react-resizable-panels` for the dividers | Own, small library |
 | Notes and files | CodeMirror | Library |
-| Diffs and review | Pierre diffs | Library |
+| Diffs and review | CodeMirror, with our own line comparison | Library, small own part |
 | Terminals on screen | xterm.js | Library |
 | Host | A TypeScript module inside the app, in its own process | Own |
-| Terminals underneath | Orca's Rust terminal host, with node-pty as the fallback | Pinned copy, decided by a trial |
+| Terminals underneath | node-pty in a small helper process, with Orca's Rust terminal host as the fallback | Library and own helper, [decided by a trial](../experiments/terminals/RESULTS.md) |
 | Storage | SQLite for state, ordinary Markdown files for notes | Library and plain files |
 | Codex | Its app-server, through our own small client | Own, on generated types |
 | Claude Code | The user's own unmodified CLI in a terminal, with session hooks | Own |
@@ -50,7 +50,7 @@ Terminals, editors, diffs and previews are all web surfaces, so one engine means
 
 Electron can still feel like a Mac app. It supports [an inset title bar, placement of the window buttons and the system's window materials](https://www.electronjs.org/docs/latest/api/structures/base-window-options), native menus and the system font. The rest is discipline in the [design system](DESIGN_SYSTEM.md).
 
-Memory is the weak point, so [E18](IMPLEMENTATION_PLAN.md#before-m1) measures it with every surface open in one window, before the design is approved. That is the last cheap moment to choose another shell. Afterwards the answer to a missed budget is tuning.
+Memory is the weak point, so [E18](IMPLEMENTATION_PLAN.md#before-m1) measures it before the design is approved. That is the last cheap moment to choose another shell. Afterwards the answer to a missed budget is tuning. The [first numbers](PERFORMANCE.md#first-numbers) stay inside the budget and give no reason to compare with Tauri.
 
 ### Interface library · React over Svelte and others
 
@@ -72,7 +72,7 @@ Three rules keep the door open for an always-on host in M6:
 2. It talks to the window through a small transport interface. Electron's message port is one adapter.
 3. CI runs the same module and its tests under plain Node.
 
-TypeScript wins over Go and Rust because provider protocols are JSON over standard streams, the domain is a set of state machines, and the window shares the schemas. Go's [creack/pty](https://github.com/creack/pty) package covers Unix pseudo-terminals only, and every contract would need a second implementation. Rust is the best choice for terminals and for memory, and the slowest route to a first daily build. It therefore stays inside one finished component, the terminal host below.
+TypeScript wins over Go and Rust because provider protocols are JSON over standard streams, the domain is a set of state machines, and the window shares the schemas. Go's [creack/pty](https://github.com/creack/pty) package covers Unix pseudo-terminals only, and every contract would need a second implementation. Rust is the best choice for memory, and the slowest route to a first daily build. It is only needed if the terminal owner below falls back to Orca's host.
 
 ### Storage · SQLite over PostgreSQL
 
@@ -80,22 +80,31 @@ One file, no service to install, transactions and full-text search in the same l
 
 Start with Node's built-in [`node:sqlite`](https://nodejs.org/api/sqlite.html). It is a release candidate, which is the main risk, and it removes a native addon. [Electron 45 bundles Node 24.24](https://releases.electronjs.org/releases.json), which carries SQLite 3.54.1. Its calls block the thread they run on, so storage gets a worker thread of its own from the start. Keep `better-sqlite3` as the fallback behind the same storage port. Either way, refuse to start on an SQLite build with the [WAL-reset corruption bug](https://sqlite.org/wal.html#the_wal_reset_bug). The fix is in 3.51.3, with backports in 3.50.7 and 3.44.6. [Schema, durability and recovery](DATABASE.md)
 
-### Text surfaces · CodeMirror for editing, Pierre for diffs
+### Text surfaces · CodeMirror for all of them
 
 One engine for notes and files means one set of keyboard, input-method and accessibility work. CodeMirror [renders only the visible part of a large document](https://codemirror.net/docs/guide/) and can restyle Markdown through decorations without rewriting the source. Monaco brings richer language features and [does not support mobile browsers](https://github.com/microsoft/monaco-editor), which matters for a later remote client.
 
-Review is where people will spend the most time, so the diff gets a specialist. [Pierre diffs](https://diffs.com/docs) documents virtualized files, split and stacked views, line comments and line selection, and both T3 Code and Orca ship it. Two rules keep it in its place. Edits always open in CodeMirror, because Pierre's own edit mode is marked beta. And the two must look the same: Pierre highlights with [Shiki](https://github.com/shikijs/shiki) and CodeMirror with its own parsers, so E18 checks that one theme covers both. If either fails, use [CodeMirror's merge view](https://github.com/codemirror/merge).
+**Diffs use it too.** We first chose [Pierre diffs](https://diffs.com/docs), which T3 Code and Orca ship. [A comparison on 1,004 changed files](../experiments/repos/diffs/RESULTS.md) changed that. Fixing a line inside the diff is central to our design, and after a keystroke in a 10,000-line file CodeMirror was ready in 7 ms and Pierre in 522 ms. It also used less memory and needs no second set of colors.
+
+The price is work of our own. CodeMirror's merge package compares characters and gave up on that large file, so the [prototype](../prototype/src/text/lines.ts) compares lines first. It has no list for many files, and its longest frame while scrolling was 108 ms against 25 ms. If our list cannot be made smooth, Pierre returns for reading and CodeMirror opens for editing.
 
 ### Terminal · xterm.js above, a small owner below
 
-The host keeps a [headless xterm.js](https://github.com/xtermjs/xterm.js) instance per terminal and serializes it to restore the screen after a window closes. Raw terminal bytes are never stored. One separate program owns the terminals and nothing else.
+One small helper process owns the terminals and nothing else. It keeps a [headless xterm.js](https://github.com/xtermjs/xterm.js) copy of each screen, answers programs while no window is open, and restores the screen later. Raw terminal bytes are never stored. [A trial with both candidates](../experiments/terminals/RESULTS.md) turned our first choice around.
 
 | Owner | For it | Against it |
 |---|---|---|
-| **[Orca's terminal host](https://github.com/stablyai/orca/blob/v1.4.323/native/orca-terminal-host/README.md)** · tried first | A finished Rust program with few dependencies. It runs as an ordinary child process in M1 and can run detached in M2, without a JavaScript runtime. | A Rust build, a second signed binary, and a pinned copy to maintain |
-| **[node-pty](https://github.com/microsoft/node-pty)** · fallback | One `npm` dependency on [Node-API](https://nodejs.org/api/n-api.html), whose stable binary interface should reduce rebuilds | Not thread safe. Terminals end with the process that holds them, so Claude sessions would never outlive the app. |
+| **[node-pty](https://github.com/microsoft/node-pty) in a helper of our own** · first choice | Every screen came back exactly after kills, quits and a long absence of the app. 115 lines of our own on one `npm` package. | Screens and terminals share a process, so a crash of the helper ends all terminals. Access checks on its socket are ours to write. |
+| **[Orca's terminal host](https://github.com/stablyai/orca/blob/v1.4.323/native/orca-terminal-host/README.md)** · fallback | A finished Rust program with a checked socket and a small footprint, 3 MB instead of 17 | It keeps programs alive but knows nothing about screens. It needs a private patch, and a program that prints more than the host keeps while the app is away can lose its modes. A Rust build and a second binary. |
 
-E18 decides. Either way the terminal owner sits behind one port. Windows needs version 1809 or later for ConPTY.
+Either way the terminal owner sits behind one port. Windows needs version 1809 or later for ConPTY.
+
+The trial also set four rules:
+
+- **Draw only visible terminals.** Eight idle ones cost 368 MB with the test app and 185 MB with seven of them disposed. A disposed one returns in about 50 ms.
+- **Write our own snapshots.** xterm.js's serializer never restored a screen exactly. Ours did, with [one small gap](../experiments/terminals/RESULTS.md#second-look-december-29) left to fix.
+- **Pass text to xterm.js, not bytes.** Version 6.0.0 loses some characters when a chunk of bytes ends inside them.
+- **Keep node-pty's files in a fixed place.** After the user moves the app, node-pty no longer finds its `spawn-helper` and cannot open new terminals. A copy outside the app should solve this and is not tested yet.
 
 xterm.js also lets an app [handle its own control sequences](https://xtermjs.org/docs/guides/hooks/). That makes the [program status protocol](https://www.superlogical.com/rex/docs/build/program-status) usable, in which a program reports that it is working, blocked, done or failed. Claude Code [sends these reports](https://code.claude.com/docs/en/terminal-config#see-session-status-in-your-terminal) from version 2.1.295 with nothing to configure. They carry the session's status, and [session hooks](PROVIDER_INTEGRATIONS.md#what-a-native-claude-session-can-report) add which files it edited. The protocol is at revision 0.4 and dates from September 2026, so [E3](IMPLEMENTATION_PLAN.md#first-in-m1) has to qualify both.
 
@@ -104,14 +113,15 @@ xterm.js also lets an app [handle its own control sequences](https://xtermjs.org
 | From | What survives | How |
 |---|---|---|
 | M1 | Closing every window | The app stays in the menu bar. Quitting names the running work and asks. After a quit or a crash, each session offers the provider's own resume. |
-| M2 | An app crash, or replacing the app with a new build | The terminal host runs detached and keeps Claude's terminals. Codex's app-server runs detached on [its own Unix socket](https://developers.openai.com/codex/app-server). The next launch reconnects. |
+| M2 | An app crash, or replacing the app with a new build | The terminal helper runs detached and keeps Claude's terminals. This worked in the trial, with stand-ins for agents and unsigned builds. Codex's app-server runs detached on [its own Unix socket](https://developers.openai.com/codex/app-server). The next launch reconnects. |
 | M6 | Nobody at the computer | The host module runs as a service |
 
 Quitting always ends the work, after asking. That way nothing runs without a menu bar item to show it, except between a crash and the next launch.
 
-E2 tests the M2 step for each agent on its own. If one half fails, that agent keeps the M1 behavior and nothing else changes. Four details need proof:
+E2 tests the M2 step for each agent on its own. If one half fails, that agent keeps the M1 behavior and nothing else changes. Five details need proof:
 
-- Orca's program ends its terminals 60 seconds after its controller crashes, unless told otherwise. Paradox needs a longer limit.
+- The helper needs a JavaScript runtime. Two ways worked: Electron started as Node, which needs the `runAsNode` fuse, and an Electron without a window, which does not but takes 45 MB instead of 17. Paradox ships with the fuse off, so plan with the second and test it in a signed build.
+- "Stop all" has to find programs that detached themselves. In the trial one kind stayed, a program that belongs to macOS. Finding it takes a private macOS call. Use that call or name what may stay.
 - If a detached process first asks for a protected folder while an update is replacing the app, macOS refuses, and the refusal lasts. Orca [starts a private signed copy through `launchd`](https://github.com/stablyai/orca/blob/v1.4.323/docs/agents-md-refs/macos-daemon-tcc-attribution.md) for this reason.
 - Codex documents no access check on its Unix socket. Put it in a folder only the user can open, never at Codex's default path, and refuse to connect if the folder's permissions are wrong.
 - Nothing documents what Codex does with an ordinary approval when no client is connected. Until tested, treat a request from before the crash as expired.
@@ -162,9 +172,21 @@ Recurring cost starts at Apple's developer membership, [99 USD per year](https:/
 | Electron | Stay within the latest two majors, one inside the support window. Upgrade every cycle. |
 | Node | Comes with Electron. CI runs the host module on the same major by itself. |
 | SQLite | 3.51.3 or a patched backport. Check at startup and in CI. |
-| Terminal owner, xterm.js, CodeMirror, Pierre diffs | Pin exact versions. Upgrade together with the terminal, editor and diff fixtures. |
+| Terminal owner, xterm.js, CodeMirror | Pin exact versions. Upgrade together with the terminal, editor and diff fixtures. |
 | Copied source | Pin the upstream commit and list local changes, by the [rules for reused code](decisions/0002-build-or-fork.md#rules-for-reused-code). |
 | Provider CLIs | User-installed. Record the version per session, and open the provider's own terminal interface outside the tested range. [Recheck the range every week.](IMPLEMENTATION_PLAN.md#working-rules) |
+
+## Measured in experiments
+
+All ran on the owner's Mac on December 26, 2026, in `experiments/`. Each page names its limits.
+
+| Experiment | What it decided |
+|---|---|
+| [Terminals](../experiments/terminals/RESULTS.md), checked again December 29 | node-pty in a helper before Orca's Rust host. Only visible terminals are drawn. |
+| [Diffs](../experiments/repos/diffs/RESULTS.md) | CodeMirror before Pierre |
+| [Worktrees](../experiments/repos/worktrees/RESULTS.md) | Removing and recovering worktrees stays experimental. It deleted files that Git did not report. |
+| [Notes](../experiments/notes/RESULTS.md) | `node:sqlite` in a worker is fast enough for 10,000 notes. [Search and saving rules](DATABASE.md#notes-files-and-database-together) |
+| [Codex](../experiments/providers/RESULTS.md) and [Claude Code](../experiments/providers/claude/RESULTS.md) | Both routes work so far. Real work in Claude Code still needs a person. |
 
 ## Observed in small probes
 
@@ -183,9 +205,9 @@ One Apple M3 Max, macOS 26.6.2, Node 26.15.0, Git 2.55.0, December 25, 2026. The
 
 | Result | Change |
 |---|---|
-| E18 rejects a part | Use the fallback named beside it in [ADR 0002](decisions/0002-build-or-fork.md#what-to-reuse). |
+| A part fails later than E18 | Use the fallback named beside it in [ADR 0002](decisions/0002-build-or-fork.md#what-to-reuse). |
 | E18 shows memory far above the budget with every surface open | Compare a Tauri window with the same surfaces before the design is approved. |
 | E2 fails for one agent | That agent ends with the app and offers its own resume. |
-| Orca's terminal host fails its trial | node-pty behind the same port. Claude sessions then end with the app. |
+| The terminal helper crashes in daily use, or fails in a signed build | Orca's terminal host behind the same port, with our snapshots kept in the host module |
 | `node:sqlite` breaks compatibility before it is stable | Switch the storage port to `better-sqlite3`. |
 | Paradox has to run with nobody at the Mac | Start the host module as a service (M6). |

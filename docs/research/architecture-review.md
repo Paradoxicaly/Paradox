@@ -59,7 +59,7 @@ The critic confirmed all eleven and attached conditions to three. All of these w
 | Suggestion | From | Why not |
 |---|---|---|
 | Codex as a plain terminal and notes as a plain text editor in M1 | Delivery | The owner made design and all three pillars core requirements. The first slice has to show whether the hard versions work, and E4 and E9 each have a fallback. |
-| node-pty first, Orca's Rust host as the fallback | Reuse | node-pty terminals end with the process that holds them, so Claude sessions could never survive a crash. E18 decides with both at hand. |
+| node-pty first, Orca's Rust host as the fallback | Reuse | node-pty terminals end with the process that holds them, so Claude sessions could never survive a crash. E18 decides with both at hand. **Later adopted after all:** the [trial](../../experiments/terminals/RESULTS.md) kept node-pty in a detached helper, and sessions survived. |
 | A two-day trial of T3's server behind our own interface | Reuse | Two sources of truth for sessions, and its Claude route is the one the owner postponed. It is the [first thing to compare again](../decisions/0002-build-or-fork.md#what-would-change-this) if our provider work stalls. |
 | `better-sqlite3` from the start | Reuse | It is a native part to rebuild with each Electron upgrade. It stays the fallback behind the storage interface. |
 | Skip the component trials | Deletion | They give the only memory number we get before the design is fixed on Electron. |

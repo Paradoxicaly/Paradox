@@ -35,12 +35,14 @@ Every pillar is designed in M0. Workspace and Knowledge become real in M1, and I
 | | Workspace | Intelligence | Knowledge | Continuity |
 |---|---|---|---|---|
 | **M0** | Designed | Designed | Designed | Designed |
-| **M1** | One project. Codex, Claude Code, a diff and a quick edit | Not visible yet | One vault, live editing, a note linked to a change | Work goes on with every window closed |
+| **M1** | One project. Codex, Claude Code, a diff and a quick edit | The manager reads, asks and proposes tasks. It starts nothing | One vault, live editing, a note linked to a change | Work goes on with every window closed |
 | **M2** | Many projects, worktrees, review, checks, editor, preview | Write a plan, start its tasks, track the evidence, ask for a second opinion | Links, backlinks, tags, search, history, notes and excerpts for agents | Agents survive a crash. Backup and restore |
 | **M3** | Combined branches, handoff, commit and push | A plan's branches are combined and checked together | Import, graph, timeline, export | All three spaces from a second computer |
 | **M4** | More agents. Structured Claude chat where supported | One approval, then isolated work with independent checks | Claims, suggested context, canvas | Same |
 | **M5** | Windows and Linux | Parallel work by default, only if proven | Semantic search, automatic context if proven | Notes offline on several machines, a browser client |
 | **M6** | Outside extensions | Trusted projects run unattended | Team spaces, if wanted | Task transfer, an always-on host |
+
+**Under review since December 29.** The owner wants the manager at the center of the app and working by itself, earlier than this table says. [Q33](OPEN_QUESTIONS.md#for-the-owner) proposes supervised orchestration in M2 and leaves unattended work in M4. The table changes when the owner has answered.
 
 **Design is part of done.** A feature ships with its finished design or waits. It never ships as a placeholder to be made beautiful later.
 
@@ -50,7 +52,7 @@ Every pillar is designed in M0. Workspace and Knowledge become real in M1, and I
 |---|---|
 | **Objective** | Agree on how Paradox looks and feels, and on which parts to write and which to reuse. |
 | **Delivers** | A [prototype in two rounds](DESIGN_PROTOTYPE.md) on realistic data, covering all three spaces. Component trials with a license record and a first memory number ([E18](IMPLEMENTATION_PLAN.md#before-m1)). A five-day log of the current workflow. |
-| **Depends on** | The owner's go-ahead to create files outside `docs/`. |
+| **Depends on** | The owner's go-ahead to create files outside `docs/`, given on December 26. |
 | **Exit** | The owner approves the design in writing. [ADR 0002](decisions/0002-build-or-fork.md) is accepted. The log covers five working days. |
 | **Main risk** | A prototype flatters. It hides slow output, long lists and odd data unless those are in it from the start. |
 | **Changes the plan** | Two rounds without a design the owner wants to use. Then change the layout idea before any feature code. Or memory far above the budget. Then compare with a Tauri window before approving anything. |
@@ -62,7 +64,7 @@ This is the first implementation milestone.
 | | |
 |---|---|
 | **Objective** | Put the approved design into a real Mac app and carry one change from an agent to a linked note. |
-| **Delivers** | One project, Claude Code in its own terminal, a Codex conversation, one diff with quick edits, one vault with a live editor. Work goes on with every window closed. [Exact scope](IMPLEMENTATION_PLAN.md#m1--first-slice) |
+| **Delivers** | One project, Claude Code in its own terminal, a Codex conversation, one diff with quick edits, one vault with a live editor, and a plan page on which the manager only reads and asks. Work goes on with every window closed. [Exact scope](IMPLEMENTATION_PLAN.md#m1--first-slice) |
 | **Depends on** | M0 exit. The owner signs in to Codex and Claude Code for the live tests. |
 | **Exit** | [A2, A22 and A23](PRODUCT_REQUIREMENTS.md#acceptance-scenarios) pass on a packaged build. E3, E4 and E9 have passed or their fallback is adopted. The owner has used it for real work on three of five working days. [ADR 0001](decisions/0001-technology-stack.md) is accepted. |
 | **Main risk** | The slice grows into the release. One project, one diff, one vault, and nothing else. |
@@ -95,8 +97,8 @@ This is the first implementation milestone.
 | | |
 |---|---|
 | **Objective** | Let the manager run approved work without weakening direct work. |
-| **Delivers** | Single approval, isolated attempts, independent checks, a separate integration decision. More agents through ACP. Structured Claude chat, if an officially supported route exists and the owner accepts its billing. Claims, suggested excerpts, canvas. A public repository with a license, security contact and compatibility table. |
-| **Depends on** | M3 exit. E11 runs first and decides whether anything is unattended. An outside review of isolation and local IPC. Decisions on [name and license](OPEN_QUESTIONS.md#for-the-owner). |
+| **Delivers** | Single approval, isolated attempts, independent checks, a separate integration decision. More agents through ACP. Structured Claude chat, if an officially supported route exists and the owner accepts its billing. Claims, suggested excerpts, canvas. A compatibility table. The public repository and its license are there since December 30, 2026. |
+| **Depends on** | M3 exit. E11 runs first and decides whether anything is unattended. An outside review of isolation and local IPC. A decision on the [name](OPEN_QUESTIONS.md#for-the-owner). |
 | **Exit** | A16 passes. The isolation denial tests pass on the shipped build. Twenty planted bad candidates produce no "ready". Four of five first-time users reach a first session and a first note without help. The outside review has no open critical finding. |
 | **Main risk** | Managing the manager costs more attention than doing the work. |
 | **Changes the plan** | E11 fails and all managed work stays supervised. E14 shows no benefit, so parallel work stays opt-in. |

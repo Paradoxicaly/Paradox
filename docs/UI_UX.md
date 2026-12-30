@@ -15,6 +15,8 @@ Paradox is for someone who moves between several projects, directs agents, revie
 
 ## One window: a sidebar and a pair
 
+**December 29:** the [prototype](DESIGN_PROTOTYPE.md#the-orchestrator) now opens on the orchestrator, a view this page does not describe yet. The pair of a session and its changes is unchanged. The files in the corner, the row for the orchestrator and the coin that changes the look are new in the sidebar. This page follows once the owner has judged them. Since December 30 the prototype also starts [empty and simple](DESIGN_PROTOTYPE.md#a-simple-start): the sidebar shows projects, files, help and settings, and everything else on this page appears with “Show more tools”.
+
 There is no title bar and no status bar. The sidebar carries everything that belongs to the whole window: search, the Inbox and the three spaces. Beside it, panes start at the top edge and give their full height to the work.
 
 | Part | What it holds |
@@ -248,10 +250,12 @@ Inside a terminal, keys go to the program by default. One reserved shortcut leav
 
 ## First run
 
+**For everyone, also without experience with AI.** The owner's wish of December 30. The window starts empty, with one button that leads through a first task and one that adds a project. The [prototype](DESIGN_PROTOTYPE.md#a-simple-start) shows it. Words such as worktree, orchestration or context do not appear there. The steps below stay valid for the app and follow after that screen.
+
 1. **Open a folder**, **clone a repository** or **open Knowledge**. No sign-in. All three spaces work before a provider exists.
 2. A chosen folder shows its path and Git state. Nothing from it runs.
 3. Paradox looks for installed agents and shows their sign-in state. This step can be skipped.
-4. **The trust question** comes before the first agent, not before browsing. It lists the files in this repository that can run commands or change what an agent may do, such as `.claude/`, `.codex/` and `.mcp.json`, and says in plain words that the agent works with your own permissions. It asks again when those files change.
+4. **The trust question** comes before the first agent, not before browsing. It lists the files in this repository that can run commands or change what an agent may do, such as `.claude/`, `.codex/` and `.mcp.json`, and says in plain words that the agent works with your own permissions and, [unless you change it](SECURITY.md#all-permissions-open), without asking. It asks again when those files change.
 5. A new session waits with one line: "What do you want to change?", next to the choice of agent.
 
 An error keeps what you entered and names the next step. A missing Git, a failed sign-in and a denied permission each have their own screen.

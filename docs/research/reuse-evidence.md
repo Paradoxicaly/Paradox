@@ -76,4 +76,4 @@ Versions and dates come from the public npm registry on the same day.
 
 ## Not checked
 
-No candidate was compiled, measured or reviewed for security. Licenses of indirect dependencies were not traced. Popularity and release dates show activity, not quality. [E18](../IMPLEMENTATION_PLAN.md#before-m1) covers what matters for the ones Paradox would ship.
+When this page was written, no candidate had been compiled or measured. Since then the [terminal](../../experiments/terminals/RESULTS.md) and [diff](../../experiments/repos/diffs/RESULTS.md) candidates have been. None was reviewed for security. Licenses of indirect dependencies were not traced. Popularity and release dates show activity, not quality. [E18](../IMPLEMENTATION_PLAN.md#before-m1) covers what matters for the ones Paradox would ship.

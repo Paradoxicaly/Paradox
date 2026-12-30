@@ -85,6 +85,12 @@ The Inbox is a query over approvals, sessions, checks and plans. Only what the u
 
 `index.db` holds `index_state`, full-text tables for notes and sessions, a [trigram table](https://sqlite.org/fts5.html) for paths, identifiers and error strings, and `link_edge`, `tag`, `alias` and `heading`.
 
+Three rules come from the [notes experiment](../experiments/notes/RESULTS.md):
+
+- **Notes use the `unicode61` tokenizer with Chinese and Japanese characters split one by one**, and a prefix index for two and three characters. Without the split, only 12% of two-character Chinese searches found their note. A trigram table for notes would take 1.7 times the space and miss one- and two-character searches.
+- **File watching is only a hint.** During a mass change the watcher reported between 52 and 89% of the files. Compare the folder with the index after every burst and at every start. Walking 10,000 notes took 47 ms.
+- **Size and time do not prove that a file is unchanged.** A tool that restores the exact time hides an edit. Compare digests now and then, which took 0.2 seconds for 10,000 notes.
+
 ## Invariants
 
 | # | Rule | Enforced by |
@@ -138,7 +144,9 @@ Saving touches a file the user owns and a database the host owns, and no transac
 4. It hashes the file that was swapped out. If that does not match the expected digest, another program wrote in between, so keep that text as an external revision and open a conflict. If it matches, set the file aside for a short time and hash it again before deleting it. An editor that still has the old file open could write to it after the swap, and that write would otherwise be lost.
 5. A transaction makes the revision current. Only now does the interface say Saved.
 
-Node does not expose the swap call. Without it, the host compares digests just before an ordinary rename and a small window remains in which another program's write could be lost. [E6](IMPLEMENTATION_PLAN.md#experiments) measures that window and decides whether a native helper ships in the first release.
+Node does not expose the swap call. Without it, the host compares digests just before an ordinary rename and a small window remains in which another program's write could be lost. [First trials](../experiments/notes/RESULTS.md) lost text that way in 20 to 22% of deliberate collisions, and none with the swap. So plan for a small native helper. [E6](IMPLEMENTATION_PLAN.md#experiments) has to confirm it with a real one.
+
+Files that are not valid UTF-8 open read-only, because a database text field would change their bytes.
 
 ### Project files
 

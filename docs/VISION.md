@@ -42,4 +42,4 @@ A full IDE with an extension ecosystem, a public remote shell service, unattende
 
 ### Open development
 
-Recommend Apache-2.0 for original application and self-hostable host, conditional on owner approval and dependency review. Keep local execution, vault format, export, protocol definitions and pairing interoperable and documented. Optional managed capacity can fund operations later. Publish a compatibility table, migration notes, reproducible fixtures and security contact before public beta. Do not copy branding or redistribute provider binaries by assumption. See [research](COMPETITIVE_RESEARCH.md) and [unresolved decisions](OPEN_QUESTIONS.md).
+Apache-2.0 for the original application and the self-hostable host, since December 30, 2026. Keep local execution, vault format, export, protocol definitions and pairing interoperable and documented. Optional managed capacity can fund operations later. Publish a compatibility table, migration notes, reproducible fixtures and security contact before public beta. Do not copy branding or redistribute provider binaries by assumption. See [research](COMPETITIVE_RESEARCH.md) and [unresolved decisions](OPEN_QUESTIONS.md).

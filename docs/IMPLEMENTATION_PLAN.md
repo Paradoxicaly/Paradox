@@ -1,6 +1,6 @@
 # Implementation plan
 
-**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** A plan for later work. No code has been written, and this document does not authorize any. Thresholds are proposals. The [roadmap](ROADMAP.md) holds each milestone's objective, exit, risk and complexity. This page holds the rules, experiments, technical choices, tasks, tests and parallel lanes.
+**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** A plan for later work. The design prototype and several experiments exist since December 26. The app's own code does not, and this document does not authorize it. Thresholds are proposals. The [roadmap](ROADMAP.md) holds each milestone's objective, exit, risk and complexity. This page holds the rules, experiments, technical choices, tasks, tests and parallel lanes.
 
 [Working rules](#working-rules) · [Which rules apply when](#which-rules-apply-when) · [Experiments](#experiments) · [M0](#m0--design-and-sourcing) · [M1](#m1--first-slice) · [M2](#m2--daily-switch) · [M3](#m3--private-alpha) · [M4](#m4--public-beta) · [M5](#m5--version-1) · [M6](#m6--long-term)
 
@@ -47,6 +47,17 @@ The contracts describe the whole product. Build only what the current milestone 
 
 Each one starts with the case most likely to fail and ends in a short written result.
 
+| Experiment | State on December 29, 2026 |
+|---|---|
+| E18 | Terminals and diffs decided, [first memory numbers](PERFORMANCE.md#first-numbers) written down. Open: the license record for parts other than the terminal, and written update paths. |
+| E2 | [Terminal half tried](../experiments/terminals/RESULTS.md) with stand-ins and unsigned builds. It passed kills, quits and new builds. Open: Codex's half, a signed build, folder access, logout, reboot, and one kind of program that "Stop all" misses. |
+| E3 | [Start, trust question, hooks and end seen](../experiments/providers/claude/RESULTS.md). Real work needs the owner for about ten minutes. |
+| E4 | [Passed](../experiments/providers/RESULTS.md) |
+| E6 | [First trials](../experiments/notes/RESULTS.md) favor the atomic swap: 0 of 300 texts missed in each case, against 20 to 22% with a comparison and an ordinary rename. The 10,000 saves, moves and a missing vault are open. |
+| E8 | Not started. It needs the real app. |
+| E9 | [Generated edits passed](../experiments/notes/RESULTS.md), 1,000 files with no byte changed outside the edit, and typing at about 3 ms. Open: input methods, tables and notes with many links on screen. |
+| Others | Not started |
+
 ### Before M1
 
 | Experiment | Method | Pass | If it fails |
@@ -65,11 +76,11 @@ Each one starts with the case most likely to fail and ends in a short written re
 
 | Experiment | Method | Pass | If it fails |
 |---|---|---|---|
-| **E2** Can agents outlive the app? | The terminal host and Codex's app-server, each running detached from a signed build. With an agent at work and an approval open, crash the app, replace it with a new build, log out, reboot. Launch 100 pairs of copies at once. | Both agents continue through a crash and a new build, and the next launch reconnects. The old approval is expired and nothing runs twice. Two copies never own one agent. Folder access still works and prompts name Paradox. Nothing remains after Stop all. | The agent that failed ends with the app and offers its own resume. Nothing else changes. |
+| **E2** Can agents outlive the app? | The terminal helper and Codex's app-server, each running detached from a signed build. With an agent at work and an approval open, crash the app, replace it with a new build, log out, reboot. Launch 100 pairs of copies at once. | Both agents continue through a crash and a new build, and the next launch reconnects. The old approval is expired and nothing runs twice. Two copies never own one agent. Folder access still works and prompts name Paradox. New terminals open after the user has moved the app. Nothing remains after Stop all, or Paradox names what does. | The agent that failed ends with the app and offers its own resume. Nothing else changes. |
 | **E5** What happens at a crash? | Kill the host at each [crash point](DATABASE.md#transactions-and-the-effect-outbox) for each repeat class, 20 seeded runs per pair on every change and 200 before a release. | No once-only action repeats. No committed decision is lost. Every unsettled case shows unknown. | Run one effect at a time until it passes. No managed work before then. |
 | **E6** Can two editors share a file? | 10,000 simultaneous saves by both [save methods](DATABASE.md#notes-files-and-database-together) and a second program. For notes, try a plain rename and an atomic swap. Add delete, move and a missing vault. | Every text that either program wrote still exists as a file, a revision or a stored copy. | If only the swap passes, ship its native helper in M2. If neither passes, redesign before notes hold real work. |
 | **E7** Do results expire correctly? | On the Daily fixture, pass a check, then edit, delete, rename, change a mode, lockfile, check or toolchain. Run a check that writes files. | No old result shows as current. A result names the ignored files it did not cover. Snapshot p95 is at most 1 s with 1,000 changed files. The user's repository is unchanged, and an agent can commit while a snapshot runs. | Only clean commits may carry a current result. |
-| **E8** Does it fit the budget? | The real app on the Daily fixture, [measured as planned](PERFORMANCE.md#measurement-contract) at the end of M1 and of every M2 release. | Interaction budgets hold. Idle total is at most 700 MB and 3% of one core. | Replace or unload the slow part. Record what the budget would cost the product before changing it. |
+| **E8** Does it fit the budget? | The real app on the Daily fixture, [measured as planned](PERFORMANCE.md#measurement-contract) at the end of M1 and of every M2 release. | Interaction budgets hold. Idle total is at most 700 MB of footprint and 3% of one core. | Replace or unload the slow part. Record what the budget would cost the product before changing it. |
 
 ### First in M3
 
@@ -154,7 +165,8 @@ The first implementation milestone. It puts the approved design into a real app 
 | M1-09 | Codex conversation with streaming, approval, stop and resume | 03, 07 | Part of PR-1 and WS-2 |
 | M1-10 | Uncommitted diff with quick edit | 07 | Part of WS-4 and WS-13 |
 | M1-11 | Vault folder, live and source editor, and a note linked to a line in a diff | 04, 10 | KN-3, part of KN-7 |
-| M1-12 | A2, A22, A23, measured budgets and the owner's five days. ADR 0001 accepted or replaced. | 08 to 11 | UX-2 |
+| M1-13 | First plan page: a goal, the manager's questions, and tasks from one read-only Codex turn. Nothing starts from it. | 09 | Part of IN-2 |
+| M1-12 | A2, A22, A23, measured budgets and the owner's five days. ADR 0001 accepted or replaced. | 08 to 11, 13 | UX-2 |
 
 ## M2 · Daily switch
 

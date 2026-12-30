@@ -6,7 +6,7 @@
 
 ## Overall system
 
-The host owns state, files and processes, and it lives inside the app. Codex and the terminal host start as children of the app. From M2 they can outlive a crash. [Architecture](../ARCHITECTURE.md)
+The host owns state, files and processes, and it lives inside the app. Codex and the terminal helper start as children of the app. From M2 they can outlive a crash. [Architecture](../ARCHITECTURE.md)
 
 ```mermaid
 flowchart LR
@@ -19,7 +19,7 @@ flowchart LR
     vault[("Vault<br/>Markdown files")]
     repos["Repositories<br/>and worktrees"]
     codex["Codex app-server"]
-    term["Terminal host<br/>holds every terminal"]
+    term["Terminal helper<br/>holds every terminal"]
     claude["Claude Code<br/>unmodified"]
   end
   openai["OpenAI"]
@@ -52,7 +52,7 @@ flowchart LR
     preview["Preview view<br/>own session, no bridge"]
   end
   subgraph kept["Can outlive the app from M2"]
-    term["Terminal host"]
+    term["Terminal helper"]
     codex["Codex app-server"]
   end
   creds[("OS credential store<br/>device keys, from M3")]
@@ -81,7 +81,7 @@ flowchart TB
     views["Queries and notices"]
   end
   state[("state.db")]
-  term["Terminal host"]
+  term["Terminal helper"]
   adapters["Provider adapters"]
   git["Git and checks"]
   vault["Notes<br/>files and index.db"]

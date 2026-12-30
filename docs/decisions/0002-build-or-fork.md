@@ -1,6 +1,6 @@
 # ADR 0002 · Build, fork, reuse or combine?
 
-**Proposed · December 25, 2026, revised December 26 after an [independent review](../research/architecture-review.md).** [Evidence](../research/reuse-evidence.md) · [Competitive research](../COMPETITIVE_RESEARCH.md)
+**Proposed · December 25, 2026, revised December 26 after an [independent review](../research/architecture-review.md), and December 29 after the terminal trial.** [Evidence](../research/reuse-evidence.md) · [Competitive research](../COMPETITIVE_RESEARCH.md)
 
 ## Question
 
@@ -17,7 +17,7 @@ Paradox will have its own identity, architecture, design language and direction.
 | Fork Orca | Mature terminals, splits, agents and delegation | About 4.6 million lines built around worktrees. No independent notes. | No |
 | T3's server behind our own interface | A published package with sign-in tokens and a versioned contract. Provider plumbing that already works. | Two sources of truth for sessions. A 0.1 contract that changes often. A framework that shapes all code near it. Claude runs through the Agent SDK, which is the route the owner postponed. | No, and the first thing to compare again if our own provider work stalls |
 | Reuse components | Saves the most work for each line owned | Needs an app to live in | Part of the decision |
-| **Own app plus reused components** | Own center, borrowed edges | Integration work, license records and possibly a Rust build | **Yes** |
+| **Own app plus reused components** | Own center, borrowed edges | Integration work and license records | **Yes** |
 
 ## Why not a fork
 
@@ -31,8 +31,8 @@ What a fork would really provide is speed in the first weeks. The component list
 
 | Need | First choice | License | If its trial fails |
 |---|---|---|---|
-| Diff and review | Pierre diffs | Apache-2.0 | CodeMirror's merge view |
-| Owning terminals | Orca's terminal host, as a pinned copy | MIT | node-pty. Claude sessions then end with the app. |
+| Diff and review | CodeMirror's merge package and our own line comparison | MIT | Pierre diffs, Apache-2.0 |
+| Owning terminals | node-pty in a detached helper of our own. [Chosen by its trial.](../../experiments/terminals/RESULTS.md) | MIT | Orca's terminal host, as a pinned copy with a patch of ours |
 | Drawing terminals | xterm.js | MIT | libghostty-vt with our own drawing code |
 | Accessible controls | Base UI | MIT | Radix |
 | Pane dividers | `react-resizable-panels` under our own layout model | MIT | `dockview` |
@@ -60,4 +60,4 @@ Paradox owns everything that makes it Paradox: the host and its records, the thr
 - **The first slice stalls twice on terminals, diffs or provider plumbing.** Compare again with T3's server as a separate process behind our own interface.
 - **Upstream publishes a stable, supported library.** Prefer it to a pinned copy.
 
-[E18](../IMPLEMENTATION_PLAN.md#before-m1) runs the trials. No source has been copied so far.
+[E18](../IMPLEMENTATION_PLAN.md#before-m1) runs the trials. Terminals and diffs are decided. The planned app contains no copied source. One copy of Orca's terminal host, with its license, commit and changes, lies in `experiments/terminals/vendor` for the trial.

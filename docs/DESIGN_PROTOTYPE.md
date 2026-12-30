@@ -1,8 +1,69 @@
 # Design prototype and approval
 
-**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** Not started. The owner wants to see, use and approve the design before full implementation begins. This page says what gets built for that, with which data, and what approval means.
+**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** **Built and ready to try since December 29.** The owner wants to see, use and approve the design before full implementation begins. This page says what was planned for that, with which data, and what approval means.
 
 [Layout and behavior](UI_UX.md) · [Tokens and components](DESIGN_SYSTEM.md) · [Milestone M0](ROADMAP.md#m0--design-and-sourcing)
+
+## State
+
+[`prototype/`](../prototype/README.md) holds one working prototype that covers both rounds. `npm start` opens the Mac window. The README lists what to try.
+
+- **Three looks instead of two.** Besides Instrument and Console there is **Blend**: Instrument's look with Console's density, as the owner leaned before seeing it. ⌥⌘\ switches between them.
+- **Checked by script** in all looks, both themes and three window sizes: 860 views and 18 tasks without a finding on December 30, with every ruler in light and dark on the Blend layout. The Mac window passed 22 checks, among them the first start, the lesson, a folder, a file dropped from the Mac, closing, coming back and quitting. A script finds clipped text, weak contrast and lost keyboard focus. It cannot say whether the design is good.
+- **Not checked:** VoiceOver by ear, and use by anyone but its builders.
+- **Rulers as the look.** Alexander, Qin Shi Huang, Caesar and Genghis Khan each bring an accent color and an engraving, in light and dark, to all three layouts. The first start asks for one, and “Something plainer” is an answer too. [Picture sources](../experiments/looks/rulers/SOURCES.md)
+- **Empty and simple since December 30.** [A tutorial](#a-simple-start) leads through the first task. The invented work described on this page appears with one switch in Settings.
+- **Next:** the owner tries the simple start, judges the orchestrator below and answers [Q29](OPEN_QUESTIONS.md#for-the-owner) and [Q33](OPEN_QUESTIONS.md#for-the-owner). The rulers are approved, and their new finish waits for the owner.
+
+## A better finish
+
+Changed on December 30. The owner liked the app but not its finish: flat boxes with maroon poured over them, plain type, and a practice page that “deters everyone”. As the level to reach they showed Orca's dialogs, to learn from and not to copy.
+
+| Before | Now |
+|---|---|
+| System font, with typewriter letters for titles and labels in Console | Geist everywhere, and monospace only for code and paths |
+| The ruler's color on every surface | Neutral layers. The ruler colors the wordmark, the engraving, focus, progress and switches. |
+| Square corners and hairlines | Cards, a raised message box and dialogs with round corners and a fine edge |
+| “Add a project” as a form with radio buttons | Three choices with an icon and one line each: choose a folder, start something new, practice first |
+| Settings and help as plain lists | Groups with icons, switches and one line of explanation |
+| A gray bakery page with a drawn loaf | A page with an idea of its own: the blue enamel sign with house number 12, lettering like a shop front, and a photograph of a loaf |
+| A small preview that always showed the top of the page | A larger one that opens where the page has changed, and “Open large” |
+
+[Colors, type and sizes](DESIGN_SYSTEM.md) · [Where the photo and the fonts come from](../prototype/src/mock/practice/SOURCES.md)
+
+## A simple start
+
+Added on December 30. The owner found a lot of things already on the screen, asked for a tutorial, and wants the app to be easy for people who do not know AI well.
+
+| The owner asked for | In the prototype |
+|---|---|
+| Nothing there already | The window starts empty. There is one button to learn and one to add a project. |
+| Not too much | The sidebar shows the orchestrator, the inbox, your projects, files, help and settings. Search, plans, notes, sessions, code and the terminal come with “Show more tools”. |
+| A tutorial | Five steps on a practice web page for a bakery: write what you want, add a picture, send it, answer one question, keep the result. The user does each step, and a button does it for whoever is stuck. It can be skipped and repeated. |
+| Easy words | No branch, worktree, diff or context on these screens. Help answers five questions, the first one being “What is an agent?” |
+| Agents never ask for permission | All permissions are open from the start. “Agents work without asking” in Settings turns that off, and requests then wait in the inbox. [What this means](SECURITY.md#all-permissions-open) |
+
+**Seeing instead of reading code.** A finished web page appears as a page, with Before and After. The user keeps it or not, and can undo that later without losing another result. “See every change” opens the diff for those who want it.
+
+**What only use can show.** Nobody new to AI has tried it. That is the test that counts ([UX-5](PRODUCT_REQUIREMENTS.md#design)).
+
+## The orchestrator
+
+Added on December 29 at the owner's request, on top of the Blend layout. The app opens on it, and ⌘0 returns to it.
+
+| The owner asked for | In the prototype |
+|---|---|
+| A dashboard with all projects | The right pane lists every project with what works there and what waits for you |
+| Tell one AI which project to work on | One message box on the left. A message may name several projects. Without a name it asks which one is meant. |
+| The project opens like a side tab | Each named project opens as a tab on the right, with its jobs and what each one waits for |
+| Agents that finish without reporting every step | An order is split into jobs. A job starts when the ones it needs are done. Finished parts are marked read, and the last job brings all of them into one copy. |
+| Work on a second project meanwhile | Orders run side by side, and each project has a box of its own for its lead |
+| No copying of file paths | Files in the corner with ⌘U, `@` in a message, or a file dragged from the Finder. Each becomes a chip. |
+| Approvals, questions and things to do in one inbox | Four groups: Allow or refuse, Answer, Do yourself, Look at. A finished result waits there until you keep it or not. |
+
+**What still asks.** With permissions open, only questions that the agent cannot answer. With “Agents work without asking” turned off, a database migration waits for the user too. An order counts as done only after the check has passed on the files of the final copy. The user's own checkout stays as it is until they take the result over.
+
+**What this does not show.** Scripts play the agents, and only two orders have one, besides three on the practice page. Any other order goes through honest steps that change nothing. Whether a real lead splits work well is open.
 
 ## The gate
 
@@ -70,7 +131,7 @@ Terminal recordings are written by hand in the style of a command-line agent. Th
 
 ## Built with
 
-React, Base UI, CodeMirror, Pierre diffs and xterm.js on Paradox's own tokens. These are the [stack's](TECH_STACK.md#component-decisions) own choices, so the prototype also shows whether they can look right together.
+React, Base UI, CodeMirror and xterm.js on Paradox's own tokens. These are the [stack's](TECH_STACK.md#component-decisions) own choices, so the prototype also shows whether they can look right together.
 
 It is written as the first version of the real `ui` package. The screens talk to a small typed client, and in the prototype that client answers with mock data. In M1 the host answers instead, and the screens do not change.
 
@@ -80,7 +141,7 @@ It is written as the first version of the real `ui` package. The screens talk to
 | Shared components and their state gallery | The losing direction |
 | Pair, grid and keyboard map | Any shortcut taken for speed |
 
-Proposed location: `prototype/` at the root of this repository, outside `docs/`. It needs the owner's go-ahead, because current work is limited to planning documents, and it needs open-source packages installed from npm. Neither costs money.
+It lives in `prototype/` at the root of this repository, with the owner's go-ahead of December 26 ([Q27](OPEN_QUESTIONS.md#settled)).
 
 ## Approval
 
@@ -89,6 +150,7 @@ The owner uses the round 2 prototype for at least two separate sittings, in both
 | Try this | Approve when |
 |---|---|
 | Open it cold | You can say within three seconds what needs you |
+| Give it to someone who has never used an AI agent | They finish the lesson and a first task of their own without your help |
 | Review a change across 20 files | You would rather do it here than in the tool you use now |
 | Leave for 20 minutes and come back | You know what happened without opening a session |
 | Look at a finished session after an edit | You can say what is still proven, and why not more |

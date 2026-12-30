@@ -1,6 +1,6 @@
 # Product requirements
 
-**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** Nothing is built. Every row is a target until its proof has run. [Vision](VISION.md) says why, [MVP](MVP.md) fixes the first release and the [roadmap](ROADMAP.md) orders the rest.
+**Proposed · December 25, 2026, revised December 26 after an [independent review](research/architecture-review.md).** The app is not built. Every row is a target until its proof has run. [Vision](VISION.md) says why, [MVP](MVP.md) fixes the first release and the [roadmap](ROADMAP.md) orders the rest.
 
 ## How to read this page
 
@@ -22,6 +22,7 @@ The three spaces, the providers, the platform order, the approval model, the des
 | UX-2 | Every screen ships finished, in both themes, with real content lengths and designed empty, loading, error, offline, stale and conflict states. | M1 | Must | A23 |
 | UX-3 | The three spaces share one set of tokens, components and pane behavior. Any object can open beside any other. | M1 | Must | A22, A23 |
 | UX-4 | Evidence looks the same everywhere: what changed, what was checked and whether the check still applies. It sits with the session, plan or note it belongs to, and it stays quiet while an agent works. | M2 | Must | A6, A24 |
+| UX-5 | Someone who has never used an AI agent finishes a first task alone. The window starts empty, a short lesson on a practice project explains each step while the user does it, and tools for developers stay hidden until asked for. | M2 | Must | A first task by someone new to AI, watched and without help |
 
 ## Workspace
 
@@ -133,6 +134,7 @@ The three spaces, the providers, the platform order, the approval model, the des
 | SE-6 | Revoking a device or permission stops its work and shows what had already happened. | M3 | Must | A17 |
 | SE-7 | Releases are signed and notarized. The app verifies an update, and installing it waits for running work or asks. | M3 | Must | [Release gate](SECURITY.md#operational-gates-and-incident-handling) |
 | SE-8 | Before the first agent starts in a project, Paradox lists the repository files that can run commands or change an agent's permissions, and asks. It asks again when they change. | M2 | Must | A15 |
+| SE-9 | Agents start with all permissions open. One setting makes them ask, the header names the mode, and Paradox says what the mode means before the first agent starts. | M1 | Must | [All permissions open](SECURITY.md#all-permissions-open) |
 
 ## Devices
 

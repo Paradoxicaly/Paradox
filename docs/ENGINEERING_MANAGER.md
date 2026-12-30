@@ -4,6 +4,8 @@
 
 ## What arrives when
 
+**The owner asked on December 29 for one orchestrator at the center**: name a project, say what should get done, and hear only about decisions. The [prototype](DESIGN_PROTOTYPE.md#the-orchestrator) shows it. [Q33](OPEN_QUESTIONS.md#for-the-owner) asks how much of it moves to M2. Until then this table stands.
+
 Intelligence starts useful and supervised, then earns independence. The same plan page grows through all of it. Only the M2 column is built for the first release. Everything after this section describes M4.
 
 | | First release, M2 | M3 | M4 |

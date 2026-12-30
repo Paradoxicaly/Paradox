@@ -36,7 +36,7 @@ Ask OpenAI in writing before M3 which route an open-source desktop app should sh
 
 ### What a native Claude session can report
 
-*Documented, not yet run.* The owner chose native Claude Code support over a separately billed chat. Paradox should therefore learn as much from the CLI as it officially offers. Two sources together answer what the frame around the terminal needs to know.
+*Start, trust question, hooks and end were [seen in the real program](../experiments/providers/claude/RESULTS.md) on December 26. Real work in it is not yet tested.* The owner chose native Claude Code support over a separately billed chat. Paradox should therefore learn as much from the CLI as it officially offers. Two sources together answer what the frame around the terminal needs to know.
 
 | Question | Source | Limits |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ Ask OpenAI in writing before M3 which route an open-source desktop app should sh
 - Each hook starts a small helper in the background with `async`, so a slow or stopped Paradox never holds up Claude. Background hooks have no enforced time limit, and the `Interrupt` hook ignores `async`, so the helper always gives up by itself after a second. It prints nothing.
 - The helper sends the kind of event, the tool name and file paths inside the project. It drops message text and command lines, which can carry secrets. [What a forged report could do](SECURITY.md#trusted-direct-sessions-and-unattended-execution)
 - From M2, a session can go on while the app is away. The helper then adds a line to a small private file, which the host reads when it returns.
+- A hook name that the installed version does not know stops the start with a warning. Paradox reads the version first and adds only hooks which that version has.
 - Hooks stay silent until the user accepts Claude's own workspace trust prompt. The user or an organization can also turn hooks off. Then only the status report remains.
 - Subagent hooks are not used, because `SubagentStop` also runs for Claude's internal agents.
 
@@ -72,6 +73,20 @@ The user then works in Claude's own interface and answers every permission reque
 **Matching colors.** The terminal's palette comes from Paradox's tokens. Claude Code's `auto` theme [follows the terminal's background](https://code.claude.com/docs/en/terminal-config), and custom themes can be added for the user to choose with `/theme`. Paradox adds one only after a click and never selects it. E3 tests how it looks.
 
 **Held back.** A `PermissionRequest` hook is also documented to allow or deny on the user's behalf. That could later let a person answer Claude from the Inbox or from a second computer. In the first release Claude's own prompt stays the only place to approve. [E3](IMPLEMENTATION_PLAN.md#first-in-m1) records whether the other way works. Claude Code [mods](https://code.claude.com/docs/en/plugins/mods/overview) could change its interface further. They run with the user's full permissions and can approve tool calls, so Paradox ships none.
+
+### With and without questions
+
+By the owner's [decision of December 30](SECURITY.md#all-permissions-open), agents start without asking, and a setting changes that. Read from the installed programs (Claude Code 2.1.334, codex-cli 0.180.0) and the documentation on December 30. Neither mode has been run by Paradox yet.
+
+| | All permissions open | With questions |
+|---|---|---|
+| **Claude Code** in its terminal | [`--permission-mode bypassPermissions`](https://code.claude.com/docs/en/permission-modes), the same as `--dangerously-skip-permissions` | `--permission-mode manual` |
+| **Codex** from the command line | [`--dangerously-bypass-approvals-and-sandbox`](https://developers.openai.com/codex/agent-approvals-security), also `--yolo` | `--sandbox workspace-write --ask-for-approval on-request` |
+| **Codex** through the app-server | `sandbox: danger-full-access` with `approvalPolicy: never`, to be confirmed in a test | `sandbox: workspace-write` with `approvalPolicy: on-request` |
+
+- **The switch cannot reach every running session.** Claude Code enters this mode only if the session was started with it enabled. Turning questions off therefore needs a restart of that session, and the setting has to say so. The prototype changes running agents at once, which the app cannot promise.
+- **`untrusted` is gone.** The Codex documentation no longer supports that approval policy. The [experiments](../experiments/providers/RESULTS.md) used it with 0.180.0, so tests have to move to `on-request`.
+- **Always send both values.** A thread that names no sandbox takes the user's own default.
 
 ### Which route is paid
 
@@ -113,7 +128,7 @@ A runtime profile identifies the executable or endpoint, adapter version, schema
 | Create, attach and transfer | Request a new session with explicit worktree, instructions, attachments and trust choices. Distinguish live reattach, native load with replay, native resume without replay, native fork, and portable handoff. Handoff creates a new session with the user's selected summary, file references, base revision and pending tests. It does not restore provider-private state or approvals. |
 | Submit, stream and steer | Assign local attempt and sequence IDs, preserve native correlation IDs, timestamps and per-provider order. Project public text deltas, tool call progress, diff, artifact, plan, reported context usage, provider-disclosed summary, child link and terminal result. Preserve allowed unknown extensions in a redacted local event envelope. Some providers send cumulative snapshots. Never concatenate them as token deltas. Only expose steer/queue when the active transport supports it. |
 | Approve and answer | Distinguish tool observation from an actual pre-execution decision channel. Save pending request ID, connection generation, session, turn, action details and the exact provider options. An approval resolves that request once. A stale or replayed request cannot authorize new work. Deny when unattended policy requires a reply and that native path can deny. Otherwise suspend the run or return it to its native UI. |
-| Stop and recover | `cancel requested` is separate from acknowledged, failed, completed or status unknown. Cancel outstanding permission requests. Interrupt the native turn, wait for confirmation, then terminate only owned processes if needed. Treat lost connectivity after prompt submission as ambiguous. Reconcile native history before retries; do not resubmit a side-effecting turn on timeout. A completed supervisor process alone cannot confirm a cloud job stopped. |
+| Stop and recover | `cancel requested` is separate from acknowledged, failed, completed or status unknown. Cancel outstanding permission requests. Interrupt the native turn, wait for confirmation, then terminate only owned processes if needed. In Codex 0.180.0 a stopped turn [can leave its command running](../experiments/providers/RESULTS.md). The experimental `thread/backgroundTerminals/clean` ends it, and after a crash only Paradox's own record still knows about it. Treat lost connectivity after prompt submission as ambiguous. Reconcile native history before retries; do not resubmit a side-effecting turn on timeout. A completed supervisor process alone cannot confirm a cloud job stopped. |
 | Context, tools and delegation | Track attachments, injected project instructions, exposed tools/MCP servers, context limits and compaction where reported. Host-launched cross-provider tasks get explicit parent/link, worktree, budget, completion contract and independently negotiated permissions. Native subagent views reflect only disclosed fields. Some child sessions are inspectable but cannot accept host prompts, independent cancellation or resume. |
 | Usage and retention | Keep input/output/cached/reasoning tokens, context occupancy, currency, rate-limit windows, credits and measurement source as distinct nullable quantities. Mark native/estimated/unknown with a time and scope. Avoid double-counting a child already included in its parent's total or valuing subscription tokens at retail API prices. Keep user-exportable artifacts and sanitized provider evidence within an explicit retention policy. PTY output may contain credentials and secrets, so durable raw capture is off by default. |
 

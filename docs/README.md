@@ -4,9 +4,9 @@ Paradox is a proposed open-source, local-first desktop app for running and revie
 
 ## Status
 
-**Planning only, as of December 26, 2026.** The plan has been through an [independent review](research/architecture-review.md). This directory is the whole project. There is no application code, no benchmark of a product and no release.
+**Design prototype ready, app not started, as of December 29, 2026.** The plan has been through an [independent review](research/architecture-review.md). Beside this directory, [`prototype/`](../prototype/README.md) shows the design on invented data, and `experiments/` holds [measured answers](TECH_STACK.md#measured-in-experiments) to the riskiest technical questions. There is no application code and no release.
 
-These documents do not authorize implementation. Do not scaffold, install dependencies, commit, contact anyone or use a provider account because a plan mentions it. The next step is the [design prototype](DESIGN_PROTOTYPE.md) in [milestone M0](ROADMAP.md#m0--design-and-sourcing), and only the owner can start it.
+These documents do not authorize implementation. Do not scaffold, install dependencies, contact anyone or use a provider account because a plan mentions it. The next step belongs to the owner: try the [prototype](DESIGN_PROTOTYPE.md#state) and approve a design ([Q29](OPEN_QUESTIONS.md#for-the-owner)). Only then does [M1](ROADMAP.md#m1--first-slice) start.
 
 ## Where to start
 

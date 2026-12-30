@@ -94,7 +94,7 @@ Frames are length-prefixed UTF-8 JSON of at most 1 MiB, with terminal data in ch
 2. **Find the agents.** Look for the user's `codex` and `claude` without running their shell startup files. A missing one never blocks Knowledge.
 3. **Close.** Closing a pane detaches its view. Closing the last window leaves the app in the menu bar, which shows what is running.
 4. **Quit.** With work running, the app names it and asks. Quitting ends it and records that. The next launch offers each session its provider's own resume.
-5. **Crash.** In M1 agents end with the app. From M2 a detached [terminal host and app-server](TECH_STACK.md#staying-alive--closed-windows-first-crashes-second) keep them, and the next launch reconnects. An approval that was open at the crash is expired, and the provider has to ask again. Paradox never claims to have revived a process that ended.
+5. **Crash.** In M1 agents end with the app. From M2 a detached [terminal helper and app-server](TECH_STACK.md#staying-alive--closed-windows-first-crashes-second) keep them, and the next launch reconnects. An approval that was open at the crash is expired, and the provider has to ask again. Paradox never claims to have revived a process that ended.
 6. **Update.** From M3 an update waits for running work or asks. An older app never writes to a newer store. It offers a read-only export.
 
 ## Workspace details

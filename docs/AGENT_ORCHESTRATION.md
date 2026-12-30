@@ -1,6 +1,6 @@
 # Runtime contract for managed work
 
-**Applies from M4. Build none of it earlier.** The first release starts every task by hand and needs no scheduler, claim, lease, fence or budget. This page exists so that the first release does nothing that would have to be undone. [What arrives when](ENGINEERING_MANAGER.md#what-arrives-when)
+**Applies from M4. Build none of it earlier**, unless the owner decides otherwise in [Q33](OPEN_QUESTIONS.md#for-the-owner). The first release starts every task by hand and needs no scheduler, claim, lease, fence or budget. This page exists so that the first release does nothing that would have to be undone. [What arrives when](ENGINEERING_MANAGER.md#what-arrives-when)
 
 One scheduler per host. One execution host per objective version initially. A direct session uses the same process supervision, storage and policy primitives without a plan or a planner. The scheduler is deterministic given recorded inputs including time, random jitter, approvals and model outputs. Replaying history must never invoke a tool.
 
@@ -67,7 +67,7 @@ Illustrative units, independent of currency. With 100 authorized, reserve 20 for
 - Create an integration candidate in a disposable checkout. Use a clean verifier with separate writable output and no worker credentials. Pin check definitions, fixtures and environment. Flag changes to tests and snapshots. Store exit status, discovered test count, skipped tests, stdout digest, duration and artifacts. Zero tests, unavailable checks or flaky retries stay visible. Browser proof uses a fresh profile and synthetic fixtures, assertions on state and a redacted trace on failure. [Playwright traces](https://playwright.dev/docs/trace-viewer) can include sensitive data.
 - Independent reviewer receives the original objective, criteria, combined change, risks and evidence. Require file-specific findings and unresolved uncertainty. Separate model/context helps but cannot guarantee independence. Critical work requires a human.
 - Integration grant binds plan, target repo/ref, old target OID, candidate tree/commit, check configuration, evidence set and policy version. Compare again after acquiring a per-repo writer lock. Prefer a new review branch. For an authorized non-checked-out ref use [conditional update-ref](https://git-scm.com/docs/git-update-ref). Never move a checked-out user's branch behind their working tree. Provide a guided clean fast-forward or handoff. Push and PR remain distinct effects. Changed base or edits invalidate the decision and require a fresh candidate.
-- Preserve checkpoints after failure. Review rollback as a new revert or recovery branch. Never force a reset of a user's checkout. Remove worktrees only after confirming ownership, no live processes, no unique unpreserved changes and explicit cleanup policy.
+- Preserve checkpoints after failure. Review rollback as a new revert or recovery branch. Never force a reset of a user's checkout. Remove worktrees only after confirming ownership, no live processes, no unique unpreserved changes and explicit cleanup policy. No check sees everything: [in a test](../experiments/repos/worktrees/RESULTS.md) edits hidden by `skip-worktree` and an ignored draft got past ours. So Paradox moves the folder to the Trash and never deletes it, and recovery after a crash never deletes a branch.
 
 ## Recovery table
 
