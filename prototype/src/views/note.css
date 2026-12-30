@@ -1,0 +1,144 @@
+.note { height: 100%; overflow-y: auto; overscroll-behavior: contain; cursor: text; }
+.page { max-width: 710px; margin: 0 auto; padding: 44px 40px 30vh; font-family: var(--serif); font-size: var(--text-note); line-height: var(--lead-note); }
+[data-density='dense'] .page { padding-top: 28px; max-width: 672px; }
+.note-title { display: block; width: 100%; resize: none; overflow-y: hidden; min-height: 1lh; border: 0; background: none; padding: 0; margin-bottom: 14px; field-sizing: content; font: 600 28px / 36px var(--serif); letter-spacing: -0.012em; overflow-wrap: anywhere; }
+[data-density='dense'] .note-title { font-size: 24px; line-height: 30px; margin-bottom: 10px; }
+.note-title:focus-visible { outline: none; }
+.note-body .cm-editor { outline: none; }
+.note-ask { font: var(--text-ui) / var(--lead-ui) var(--sans); border: 1px solid var(--divider); border-radius: var(--radius-l); padding: 11px 14px; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.note-ask ul { flex-basis: 100%; max-height: 25vh; overflow: auto; overflow-wrap: anywhere; }
+.note-ask code { display: block; }
+.note-ask li + li { margin-top: 6px; }
+
+/* Each serif gets its own optical correction. */
+:root[data-serif='newsreader'] { --serif: 'Newsreader Variable', Georgia, serif; --text-note: 17px; }
+:root[data-serif='literata'] { --serif: 'Literata Variable', Georgia, serif; --text-note: 15.5px; }
+:root[data-serif='system'] { --serif: var(--sans); --text-note: 15px; }
+
+/* Beside a note -------------------------------------------------------- */
+
+.side-page { overflow-wrap: anywhere; height: 100%; overflow-y: auto; padding: 18px var(--pad) 32px; }
+.side-page section + section { margin-top: 26px; }
+.side-page h3 { font-size: var(--text-ui); font-weight: 600; margin-bottom: 6px; }
+.side-page h4 { font-size: var(--text-ui); font-weight: 600; margin: 14px 0 4px; }
+.work-item { display: flex; gap: 11px; padding: 7px 0; }
+.work-item > .proof { height: auto; align-self: stretch; }
+/* Only code rows have a file path. Equality to a saved excerpt is not a check. */
+.work-item:has(.work-name[title]) > .proof { display: none; }
+.work-item > .proof[data-proof='stale'] { background: none; border-left: 3px dashed var(--stale); border-radius: 0; }
+.work-item > .proof[data-proof='failed'] { align-self: flex-start; margin-top: 2px; }
+.work-name { display: block; max-width: 100%; text-decoration: underline; text-decoration-color: var(--divider); text-underline-offset: 3px; }
+.work-name:hover { text-decoration-color: var(--ink); }
+.work-actions { display: flex; gap: 4px; margin: 7px 0 2px; }
+.excerpt { margin: 8px 0 4px; font: var(--text-code) / var(--lead-code) var(--mono); overflow-x: auto; }
+.excerpt > div { position: relative; padding: 0 10px 0 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.excerpt > div > span:first-child { position: absolute; left: 0; width: 22px; text-align: center; color: var(--ink-3); }
+.excerpt > [data-mark='add'] { background: var(--added-bg); }
+.excerpt > [data-mark='del'] { background: var(--removed-bg); }
+.excerpt > [data-mark='add'] > span:first-child { color: var(--added); }
+.excerpt > [data-mark='del'] > span:first-child { color: var(--removed); }
+.back { display: block; width: 100%; padding: 6px 8px; margin-left: -8px; border-radius: var(--radius); }
+.back:hover, .heading-link:hover { background: var(--hover); }
+.back > span { display: block; }
+.back-line { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.heading-link { display: block; width: 100%; padding: 3px 8px; margin-left: -8px; border-radius: var(--radius-s); }
+.reading { display: flex; gap: 8px; margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--divider-soft); }
+.reading svg { margin-top: 4px; }
+
+.history { height: 100%; display: flex; flex-direction: column; }
+.history-list { padding: 8px; max-height: 34%; overflow-y: auto; border-bottom: 1px solid var(--divider-soft); flex: none; }
+.history-bar { display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 16px; border-bottom: 1px solid var(--divider-soft); }
+
+.note .page:has(.lm-properties, .lm-properties-source) .note-title { margin-bottom: 0; }
+.title-error, .note-sent { font: var(--text-ui) / var(--lead-ui) var(--sans); color: var(--ink-2); margin-bottom: 12px; }
+.note-sent { padding-top: var(--pad); margin-top: var(--gap); border-top: 1px solid var(--divider-soft); }
+.note-conflict {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px;
+  padding: 8px var(--pad); background: var(--raised); cursor: default; border-bottom: 1px solid var(--divider);
+}
+.note-conflict span { color: var(--needs); font-weight: 500; }
+.pane-head .tools:has(.note-meta) { flex: 1 0 auto; gap: 2px; }
+.note-meta { margin-right: 8px; max-width: min(32cqw, 230px); }
+.app[data-sidebar='open'] .note-search { display: none; }
+@container pane (max-width: 640px) {
+  .page { padding-inline: 6cqw; }
+  .tools .note-meta { display: none; }
+}
+@container pane (max-width: 460px) {
+  .note .page { padding: 20px var(--pad) 25vh; }
+  .pane-head .tools:has(.note-meta) { gap: 0; }
+  .tools:has(.note-meta) .icon { width: 21px; }
+}
+
+/* Folders and tags ----------------------------------------------------- */
+.vault-actions { padding: 8px 0; border-block: 1px solid var(--divider-soft); margin-bottom: 8px; }
+.vault-actions .row-mark { color: var(--ink-3); }
+.sidebar .group-head.vault-head .icon { opacity: 1; }
+.sidebar .vault-head { margin: 4px 0; }
+.sidebar .vault-head .group-name { font: 500 var(--text-meta)/var(--lead-ui) var(--face-label); color: var(--ink-3); }
+.sidebar-list[data-space='knowledge'] .row[aria-current]::before { display: none; }
+.sidebar-list[data-space='knowledge'] .row-age { max-width: 40%; }
+.vault-folder-head { display: flex; align-items: center; position: relative; }
+.vault-folder-head .icon { position: absolute; right: 1px; opacity: 0; }
+.vault-folder-head:is(:hover, :focus-within) .icon { opacity: 1; }
+.vault-folder-head:is(:hover, :focus-within) .row-age { visibility: hidden; }
+.vault-folder-head .folder { font-weight: 500; }
+.sidebar .group + .vault-folder, .sidebar .vault-folder + .group { margin-top: 6px; }
+.sidebar .tag-list { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider-soft); }
+.sidebar .tag { max-width: 100%; }
+.sidebar .tag[aria-pressed='true'] { background: var(--selected); color: var(--ink); }
+.empty-vault { display: grid; gap: 7px; justify-items: start; padding: var(--pad) 8px; }
+
+/* Navigation ----------------------------------------------------------- */
+.note-modes { display: flex; gap: 4px; flex-wrap: wrap; }
+.note-modes button { color: var(--ink-2); padding: 3px 10px; border-radius: var(--radius-s); font: var(--text-ui)/var(--lead-ui) var(--face-label); }
+.note-modes button:hover { background: var(--hover); }
+.note-modes button[aria-pressed='true'] { color: var(--ink); font-weight: 600; background: var(--selected); }
+.note-finder .note-modes { padding: 8px 12px 0; }
+.note-finder .palette-list { height: 44vh; overflow-anchor: none; }
+.note-finder .palette-row { padding-block: 5px; }
+.note-finder .palette-row mark { background: transparent; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.note-finder .palette-field input { min-width: 0; }
+.hit-text { display: grid; overflow-wrap: anywhere; }
+.hit-text.single { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hit-text .quiet {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-size: var(--text-meta); color: var(--ink-2);
+}
+.hit-text.single .quiet { -webkit-line-clamp: 1; max-width: 48%; font-family: var(--face-meta); }
+
+/* Versions and work ---------------------------------------------------- */
+.version-note { color: var(--ink-2); margin: 4px 22px 14px; flex: none; }
+.version-key { display: flex; gap: 20px; padding: 8px 26px; border-block: 1px solid var(--divider-soft); flex: none; }
+.version-diff { flex: 1; min-height: 0; overflow: auto; padding: 8px 0 24px; font: var(--text-note)/var(--lead-note) var(--serif); }
+.history .version-diff { font-size: 15px; line-height: 23px; }
+.version-diff p { padding: 3px 26px; min-height: 1lh; position: relative; white-space: pre-wrap; overflow-wrap: anywhere; }
+.version-diff p > span { position: absolute; left: 8px; font-family: var(--mono); }
+.version-diff [data-change='add'] { background: var(--added-bg); }
+.version-diff [data-change='del'] { background: var(--removed-bg); }
+.version-diff mark { background: var(--added-word); color: inherit; }
+.version-diff [data-change='del'] mark { background: var(--removed-word); }
+.version-diff summary { padding: 4px var(--pad); color: var(--ink-3); font: var(--text-ui)/var(--lead-ui) var(--sans); }
+.version-actions { padding: 12px var(--pad); display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--divider-soft); flex: none; }
+.vault-form { display: flex; flex-direction: column; gap: 12px; overflow-wrap: anywhere; }
+.vault-form > * { flex: none; }
+.vault-form .form-end {
+  position: sticky; bottom: -18px; margin: 0 -22px -18px; padding: 10px 22px 14px; background: var(--raised);
+}
+.vault-form select.field { background-image: none; appearance: auto; }
+.vault-form .excerpt { max-height: 28vh; white-space: pre; }
+.review-path, .line-range { display: flex; align-items: center; gap: 10px; }
+.review-path .work-name { flex: 1; min-width: 0; font-family: var(--mono); }
+.line-range input { width: 90px; }
+.share-text { white-space: pre-wrap; overflow: auto; padding: 10px var(--pad); max-height: 24vh; background: var(--sidebar); font: var(--text-code)/var(--lead-code) var(--mono); }
+.sent-list summary { margin-top: 5px; color: var(--ink-2); }
+@media (max-height: 650px) {
+  .dialog:has(.vault-form) { top: 5vh; max-height: 90vh; }
+  .vault-form { gap: 8px; }
+  .vault-form .excerpt { max-height: 24vh; }
+}
+
+/* While the sidebar changes into an overlay, keep the note pair at its two pane minima. */
+@media (max-width: 1040px) {
+  .work:has([data-tabset-id='main'] .note) { min-width: min(100vw, 661px); }
+}

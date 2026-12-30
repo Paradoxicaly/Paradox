@@ -1,0 +1,12 @@
+.guide { position: fixed; z-index: 30; width: 328px; max-width: calc(100vw - 20px); padding: 15px 20px 18px; background: var(--raised); border-radius: 16px; box-shadow: var(--shadow); font: 14.5px / 22px var(--sans); -webkit-app-region: no-drag; transition: left var(--fast) var(--ease), top var(--fast) var(--ease); }
+.guide header { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+.guide h2 { margin-top: 8px; font: 600 18px / 25px var(--sans); letter-spacing: -0.017em; }
+.guide p { margin-top: 4px; color: var(--ink-2); }
+.guide-steps { display: flex; gap: 4px; }
+.guide-steps i { width: 18px; height: 4px; border-radius: 2px; background: var(--selected); }
+.guide-steps i[data-done] { background: var(--accent); }
+.guide-skip { margin-right: -8px; padding: 2px 8px; border-radius: 7px; font-size: 13px; color: var(--ink-2); }
+.guide-skip:hover { background: var(--hover); color: var(--ink); }
+.guide-end { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.guide .btn { height: 34px; padding: 0 14px; font-size: 14px; }
+.guide-ring { position: fixed; z-index: 29; border: 2px solid var(--accent); border-radius: 20px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent); pointer-events: none; transition: left var(--fast) var(--ease), top var(--fast) var(--ease), width var(--fast) var(--ease), height var(--fast) var(--ease); }

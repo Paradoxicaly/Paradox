@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="36" viewBox="0 0 460 36">
+<defs><pattern id="held" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="#d3cfc3"/></pattern></defs>
+<rect width="460" height="36" fill="#fbfaf6"/>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#1d2426"><rect x="0.5" y="2.5" width="47" height="31" rx="4" fill="#ffffff" stroke="#d3cfc3"/><text x="52" y="30">Free</text><rect x="106.9" y="2.5" width="47" height="31" rx="4" fill="url(#held)" stroke="#d3cfc3"/><text x="158.4" y="30">Held, may come back</text><rect x="327.3" y="2.5" width="47" height="31" rx="4" fill="#d3cfc3" stroke="#d3cfc3"/><text x="378.8" y="30">Sold</text></g>
+</svg>

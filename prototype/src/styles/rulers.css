@@ -1,0 +1,77 @@
+/* Four rulers of history. Each one is a set of colors, a drawing and one face for titles.
+   A ruler changes what Paradox looks like, never where things are. */
+
+@font-face { font-family: Gloock; src: url('./fonts/gloock-latin-400-normal.woff2') format('woff2'); }
+
+:root { --accent: var(--ink); --word: var(--ink); --fill: var(--ink); --on-fill: var(--canvas); --grand: var(--sans); --tint: var(--ink); }
+
+/* A ruler colors what you choose, what moves on, and the drawing. The surfaces stay neutral, light ones take a breath of it. */
+:root[data-ruler] {
+  --grand: Gloock, 'Songti SC', serif;
+  --selected: color-mix(in srgb, var(--tint) 12%, #f3f3f4);
+  --hover: color-mix(in srgb, var(--tint) 3%, #f3f3f4);
+  --sidebar: color-mix(in srgb, var(--tint) 2%, #f8f8f9);
+  --well: color-mix(in srgb, var(--tint) 2%, #f6f6f7);
+}
+:root[data-ruler][data-theme='dark'] {
+  --selected: color-mix(in srgb, var(--tint) 7%, #2b2b2f);
+  --hover: #242427;
+  --sidebar: #151517;
+  --well: #0b0b0c;
+}
+:root[data-ruler='alexander'] { --tint: #e0a200; --accent: #8f5e00; --word: #a36c00; --fill: #efb21e; --on-fill: #241600; }
+:root[data-ruler='qin'] { --tint: #c23417; --accent: #b8310f; --word: #cf3a1e; --fill: #c23417; --on-fill: #ffffff; }
+:root[data-ruler='caesar'] { --tint: #a01a4c; --accent: #8c1541; --word: #7a1038; --fill: #8c1541; --on-fill: #ffffff; }
+:root[data-ruler='genghis'] { --tint: #0e7490; --accent: #0b647d; --word: #0e7490; --fill: #0e7490; --on-fill: #ffffff; }
+:root[data-ruler='alexander'][data-theme='dark'] { --accent: #f2be3e; --word: #f2be3e; }
+:root[data-ruler='qin'][data-theme='dark'] { --accent: #ff8d74; --word: #f0583a; }
+:root[data-ruler='caesar'][data-theme='dark'] { --tint: #c23566; --accent: #f08cb2; --word: #e0567f; --fill: #b9305f; }
+:root[data-ruler='genghis'][data-theme='dark'] { --tint: #1c8daa; --accent: #74cfe7; --word: #3aa9c6; --fill: #12718c; }
+
+/* The sidebar has a color of its own here, so the Mac's own material stays out. */
+[data-ruler][data-window='mac'][data-look='instrument'] :is(.app, .sidebar-panel) { background: var(--canvas); }
+:root[data-ruler][data-window='mac'][data-look='instrument'] .sidebar { background: var(--sidebar); --hover: inherit; --selected: inherit; }
+[data-ruler][data-window='mac'][data-look='instrument'] body { background: var(--canvas); }
+[data-ruler][data-window='mac'][data-look='instrument'] .sidebar :is(.row[aria-current]) { background: var(--selected); }
+
+/* One drawing, in the color of the text around it. */
+.engraving { background: var(--accent); mask: var(--art) center / contain no-repeat; }
+.coin { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--fill); position: relative; overflow: hidden; flex: none; }
+.coin::after { content: ''; position: absolute; inset: 0; background: var(--on-fill); mask: var(--art) var(--face) / var(--face-size) no-repeat; }
+
+/* First start ------------------------------------------------------------ */
+
+.launch { position: absolute; inset: 0; z-index: 30; display: flex; background: #1c0a10; font: 14px / 20px var(--sans); user-select: none; }
+.app[data-launch] > .split { visibility: hidden; }
+.launch-drag { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 40px; -webkit-app-region: drag; }
+.launch-plain { -webkit-app-region: no-drag; }
+.poster { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; clip-path: inset(0); color: #fff4e8; background: var(--poster); transition: flex-grow 420ms var(--ease); }
+.poster + .poster { margin-left: -1px; }
+.poster[data-on='true'] { flex-grow: 2.1; }
+.poster[data-poster='alexander'] { --poster: #efb21e; color: #241600; }
+.poster[data-poster='qin'] { --poster: #cf3a1e; }
+.poster[data-poster='caesar'] { --poster: #7a1038; }
+.poster[data-poster='genghis'] { --poster: #0e7490; }
+.poster .engraving { position: absolute; left: 50%; translate: -50% 0; background: currentColor; }
+.poster[data-poster='alexander'] .engraving { height: 64vh; aspect-ratio: 1; top: 11vh; }
+.poster[data-poster='qin'] .engraving { height: 74vh; aspect-ratio: 1100 / 1189; top: 7vh; left: 47%; }
+.poster[data-poster='caesar'] .engraving { height: 100vh; aspect-ratio: 1100 / 1368; top: -4vh; left: 47%; }
+.poster[data-poster='genghis'] .engraving { height: 84vh; aspect-ratio: 1100 / 1522; top: 5vh; left: 49%; }
+.poster-shade { position: absolute; inset: 0; background: linear-gradient(transparent 44%, var(--poster) 72%); }
+/* One word across all four. Each poster cuts out its own part and gives it its own color. */
+.poster-word { position: fixed; left: 0; right: 0; bottom: 152px; text-align: center; font: 19.6vw / 0.74 Gloock, serif; letter-spacing: -0.012em; white-space: nowrap; pointer-events: none; }
+.poster-hit { position: absolute; inset: 0; width: 100%; }
+.poster-hit:focus-visible { outline: 3px solid currentColor; outline-offset: -8px; }
+.poster-caption { position: absolute; left: 0; bottom: 0; width: 100%; height: 152px; padding: 18px clamp(14px, 1.9vw, 26px); pointer-events: none; }
+.poster-caption h2 { font: 400 clamp(17px, 1.7vw, 26px) / 28px Gloock, 'Songti SC', serif; white-space: nowrap; }
+.poster-own { font: 14px / 20px 'Times New Roman', 'Songti SC', serif; letter-spacing: 0.02em; }
+.poster-line { margin-top: 10px; max-width: min(36ch, calc(100% - 128px)); }
+.poster-go { position: absolute; right: 26px; bottom: 26px; pointer-events: auto; background: #fff4e8; color: #1c0a10; font-weight: 600; padding: 9px 20px; border-radius: 6px; }
+[data-poster='alexander'] .poster-go { background: #241600; color: #fbe3a4; }
+.poster-go:focus-visible { outline-color: currentColor; outline-offset: 3px; }
+.launch h1 { position: absolute; left: clamp(14px, 1.9vw, 26px); top: 22px; font: 400 clamp(17px, 1.7vw, 26px) / 1.2 Gloock, serif; color: #241600; pointer-events: none; max-width: min(8.2em, 17vw); }
+[data-window='mac'] .launch h1 { top: 48px; }
+.launch-plain { position: absolute; z-index: 4; right: 26px; top: 18px; color: #fff4e8; line-height: 28px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.launch-plain:focus-visible { outline-color: currentColor; }
+@media (max-width: 900px) { .poster-line { display: none; } .poster-caption h2 { white-space: normal; line-height: 20px; } }
+@media (prefers-reduced-motion: reduce) { .poster { transition: none; } }

@@ -1,0 +1,164 @@
+/* Tokens. Every color, size and face in the app comes from here.
+   Values start from docs/DESIGN_SYSTEM.md and are what round 1 decides.
+
+   Three attributes on <html> choose a set:
+     data-theme    light | dark
+     data-look     instrument | console     what it looks like
+     data-density  regular | dense          how much fits
+   "Blend" is the instrument look at dense spacing. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces from back to front: a well, the page, the sidebar, and whatever floats. */
+  --well: #f5f5f6;
+  --canvas: #ffffff;
+  --sidebar: #f7f7f8;
+  --raised: #ffffff;
+  --hover: #efeff1;
+  --selected: #e5e5e8;
+  --divider: #dcdce0;
+  --divider-soft: #ebebee;
+  --ink: #18181b;
+  --ink-2: #4e4e57;
+  --ink-3: #666670;
+
+  /* A check that applies to what you see. Nothing else, ever. */
+  --proof: #2b55b0;
+  --needs: #7a5300;
+  --failed: #a62d36;
+  --stale: #596069;
+
+  /* Diffs only. */
+  --added: #176b45;
+  --removed: #a62d36;
+  --added-bg: #edf6f0;
+  --added-word: #cfe8d8;
+  --removed-bg: #fcf0f0;
+  --removed-word: #f5d3d4;
+
+  --rim: rgb(24 24 27 / 0.1);
+  --shadow: 0 0 0 1px var(--rim), 0 2px 6px rgb(24 24 27 / 0.06), 0 16px 48px rgb(24 24 27 / 0.16);
+  --scrim: rgb(24 24 27 / 0.28);
+
+  --sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --serif: 'Source Serif 4 Variable', 'New York', Georgia, serif;
+  /* Titles, labels and small data. Monospace is for code, commands and paths. */
+  --face-title: var(--sans);
+  --face-label: var(--sans);
+  --face-meta: var(--sans);
+
+  --text-meta: 12.5px;
+  --text-ui: 14px;
+  --text-chat: 15px;
+  --text-code: 12.5px;
+  --text-title: 14px;
+  --text-page: 24px;
+  --text-note: 16px;
+  --lead-ui: 21px;
+  --lead-chat: 24px;
+  --lead-code: 20px;
+  --lead-note: 26px;
+
+  --header: 48px;
+  --tabs: 38px;
+  --foot: 34px;
+  --row: 34px;
+  --pad: 20px;
+  --gap: 28px;
+  --control: 34px;
+  --radius: 9px;
+  --radius-s: 6px;
+  --radius-l: 13px;
+  --radius-xl: 18px;
+
+  --fast: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --well: #0b0b0c;
+  --canvas: #111113;
+  --sidebar: #17171a;
+  --raised: #1c1c1f;
+  --hover: #242428;
+  --selected: #303035;
+  --divider: #313136;
+  --divider-soft: #242428;
+  --ink: #f4f4f5;
+  --ink-2: #b9b9c0;
+  --ink-3: #96969f;
+
+  --proof: #9bbeff;
+  --needs: #f0ca72;
+  --failed: #ffadb2;
+  --stale: #b0b5bf;
+
+  --added: #8ad6ad;
+  --removed: #ffadb2;
+  --added-bg: #16241d;
+  --added-word: #234234;
+  --removed-bg: #2a1b1d;
+  --removed-word: #4c2c30;
+
+  --rim: rgb(255 255 255 / 0.12);
+  --shadow: 0 0 0 1px var(--rim), 0 24px 70px rgb(0 0 0 / 0.55);
+  --scrim: rgb(0 0 0 / 0.5);
+}
+
+:root[data-density='dense'] {
+  --text-ui: 13px;
+  --text-meta: 12px;
+  --text-chat: 14px;
+  --text-code: 12px;
+  --text-title: 13px;
+  --text-page: 21px;
+  --text-note: 15px;
+  --lead-ui: 19px;
+  --lead-chat: 22px;
+  --lead-code: 18px;
+  --lead-note: 24px;
+  --header: 40px;
+  --tabs: 34px;
+  --foot: 30px;
+  --row: 29px;
+  --pad: 16px;
+  --gap: 22px;
+  --control: 30px;
+  --radius: 8px;
+  --radius-l: 12px;
+}
+
+:root[data-look='console'] {
+  --canvas: #ffffff;
+  --sidebar: #f2f2f3;
+  --hover: #eaeaec;
+  --selected: #dfdfe3;
+  --divider: #d2d2d7;
+  --radius: 7px;
+  --radius-l: 10px;
+}
+
+:root[data-look='console'][data-theme='dark'] {
+  --well: #050506;
+  --canvas: #0a0a0b;
+  --sidebar: #131315;
+  --raised: #19191b;
+  --hover: #212124;
+  --selected: #2c2c30;
+  --divider: #2d2d31;
+  --divider-soft: #202023;
+}
+
+/* Follow the system's own setting for stronger contrast. */
+@media (prefers-contrast: more) {
+  :root { --divider: #8a8a93; --divider-soft: #aaaab2; --ink-2: #33333a; --ink-3: #3f3f47; }
+  :root[data-theme='dark'] { --divider: #808089; --divider-soft: #66666f; --ink-2: #e2e2e6; --ink-3: #d0d0d6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0ms; }
+}
