@@ -37,6 +37,7 @@ The owner added [later decisions](VISION.md#decisions-from-discovery) on Decembe
 | December 30 | The owner found the window too full and too hard for people new to AI, and wants agents to work without asking by default. The prototype now starts empty, teaches the first task on a practice page, hides developer tools behind a switch, and has a setting for permissions. |
 | December 30, later | The owner liked it but found its finish and the practice page too plain, and showed Orca's dialogs as the level to reach. Type, colors, corners, dialogs and the bakery page were redone. The layout is the same. |
 | December 30, night | The owner asked to commit everything, to make it open source, and for a browser inside Paradox. Local paths were removed from the results, and a license, a front page and a [list of borrowed parts](../THIRD_PARTY.md) were added. Then the [browser](DESIGN_PROTOTYPE.md#the-browser) was built into the prototype, with pointing at a part of a page. It is the first piece that really works, and [its rules](SECURITY.md#trusted-direct-sessions-and-unattended-execution) apply to the app as well. |
+| December 30, later still | The owner asked for issues and for people to join. There are [14 issues](https://github.com/Paradoxicaly/Paradox/issues), a [guide for contributors](../CONTRIBUTING.md) and a clip on the front page. Read new comments there before you change something they are about. |
 
 ## What the review changed
 

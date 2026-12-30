@@ -1,0 +1,16 @@
+name: Something is wrong
+description: It broke, looks odd, or you got stuck.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect instead? A picture helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did you run it?
+      placeholder: For example macOS 26, npm start
